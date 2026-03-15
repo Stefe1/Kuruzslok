@@ -1,0 +1,16 @@
+Képernyők amik kellenek majd:
+
+játék indítása,
+hozzávalók kiválasztása:
+	-itt úgy gondoltam a kinézetét, hogy felül a header hogy szabály-set1-2-3-4, és alatta meg egy görgetős listában az adott hozzávaló típusuk. A hozzávaló típusukon rajta kéne, hogy legyen a név, kép, leírás. 
+
+győzelmi tábláról egy képernyő
+
+húzó képernyő:
+	-itt maga az üst, akár egy kis zsák, ami kiírja, hogy hány hozzávaló van még a zsákban, egy gomb a húzásra, leállásra, idk akár lerakás (nem lenne rossz, mert akkor az már egy véglegesítés műveletnek számít ezért az mehet is majd fel a db-be, visszarakakás, ha van még a lombik.
+
+kell egy a kockadobásra, ami csak akkor jelenik meg, ha első lettél
+kellenek a jutalmakra egy:
+	-Itt egy listára gondoltam, ami majd 4 szubszekcióra jön le (a hozzávalónként egy-egy)
+aztán egy opciónális képernyő amit akkor dob fel, ha meghalt az ember. Döntse el, hogy a győzelmi pontot vagy a hozzávaló vásárlást szeretné választani.
+

@@ -1,0 +1,9 @@
+A db-be nem is kell mindenkinek feltöltenie az összes hozzávalóját. Csakis azokara a dolgokra van szükségünk ami a többi játékost is akár befolyásolhatja, tehát készen áll, mennyi az össz győzelmi pontja stb.
+
+FireBase-nek a real time db-jét szeretném
+
+Adatb úgy működik, hogy amikor létrehozzuk a szobát, akkor létrehozza a .... azonosítójú szobát, és a többiek pedig erre csatlakoznak rá.
+
+Maga a db-ben fölösleges mindenkinek a hozzávalóit, stb-jeit letárolni, hanem csakis azok az információkra van szükségünk, ami a többiek játékát is képes befolyásolni, Ide lehet érteni, hogy van olyan hozzávaló amiből ha neked van a legtöbb akkor kapsz valami jutalmat. 
+
+célszerű a navigation 3-t használni majd

@@ -1,0 +1,43 @@
+package hu.bme.aut.android.quacks.ui.screens.Ingredients
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import hu.bme.aut.android.quacks.R
+import hu.bme.aut.android.quacks.ui.components.Board
+import hu.bme.aut.android.quacks.ui.components.MedievalButton
+import hu.bme.aut.android.quacks.ui.screens.Menu.MenuScreen
+
+@Composable
+fun IngredientsScreen(){
+    Box(){
+        Image(painter = painterResource(id=R.drawable.tent), contentDescription = "a Button",
+            contentScale = ContentScale.FillBounds,
+            modifier = Modifier.fillMaxSize())
+        Column(modifier = Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+            Board(icon =painterResource(id=R.drawable.buborek_nagy), width = 500, height = 200)
+        }
+    }
+}
+
+@Preview(
+    name = "Landscape Mode",
+    showBackground = true,
+    device = "spec:parent=pixel_5,orientation=landscape" // Itt kérjük a fekvő nézetet
+)
+@Composable
+fun IngredientsScreenPreview(){
+    IngredientsScreen()
+}

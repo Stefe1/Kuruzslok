@@ -29,6 +29,19 @@ fun ArrowButton(width: Int = 100, height: Int = 100,left: Boolean=true, onClick:
 
 }
 
+@Composable
+fun ArrowButton(modifier: Modifier,left: Boolean=true, onClick: () -> Unit = {}){
+
+
+    Box(modifier = modifier.clickable(onClick = onClick),
+        contentAlignment = Alignment.Center)
+    {
+        Image(modifier = Modifier.fillMaxSize(),painter =  if (left) painterResource(id=R.drawable.arrow_left) else painterResource(id=R.drawable.arrow_right), contentDescription = "Medieval Button", contentScale = ContentScale.FillBounds,)
+
+    }
+
+}
+
 @Preview
 @Composable
 fun ArrowButtonPreview(){

@@ -27,7 +27,10 @@ fun IngredientsScreen(){
             contentScale = ContentScale.FillBounds,
             modifier = Modifier.fillMaxSize())
         Column(modifier = Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-            Board(icon =painterResource(id=R.drawable.buborek_nagy), width = 500, height = 200)
+            Board(icon =painterResource(id=R.drawable.buborek_nagy), width = 500, height = 250)
+        }
+        Column(modifier = Modifier.fillMaxSize(), horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.Bottom) {
+            MedievalButton(inputString = "Continue", width = 150, height = 80, fontSize=40) {  }
         }
     }
 }

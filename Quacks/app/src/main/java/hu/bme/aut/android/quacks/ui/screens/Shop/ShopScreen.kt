@@ -6,7 +6,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -25,14 +27,14 @@ fun ShopScreen(){
             contentScale = ContentScale.FillBounds,
             modifier = Modifier.fillMaxSize())
         Column(modifier = Modifier.fillMaxSize().padding(start =10.dp), horizontalAlignment = Alignment.Start, verticalArrangement = Arrangement.Bottom) {
-            MedievalButton(inputString = "Purchase", width = 150, height = 80, fontSize=40) {  }
+            MedievalButton(inputString = "Purchase", modifier = Modifier.width(150.dp).height(80.dp), fontSize=40) {  }
         }
 
         Column(modifier = Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
             Board(icon =painterResource(id=R.drawable.buborek_nagy), width = 500, height = 250)
         }
         Column(modifier = Modifier.fillMaxSize().padding(end =10.dp), horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.Bottom) {
-            MedievalButton(inputString = "Continue", width = 150, height = 80, fontSize=40) {  }
+            MedievalButton(inputString = "Continue", modifier = Modifier.width(150.dp).height(80.dp), fontSize=40) {  }
         }
     }
 }

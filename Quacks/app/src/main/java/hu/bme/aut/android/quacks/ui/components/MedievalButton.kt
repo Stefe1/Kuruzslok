@@ -1,6 +1,8 @@
 package hu.bme.aut.android.quacks.ui.components
 
+import android.R.attr.onClick
 import android.R.attr.text
+import android.util.Log.e
 import android.widget.Button
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -17,6 +19,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 
@@ -33,25 +36,25 @@ import hu.bme.aut.android.quacks.R
 
 
 @Composable
-fun MedievalButton(width: Int = 1000, height: Int = 100, fontSize: Int = 50, inputString: String = "", onClick: () -> Unit = {}){
+fun MedievalButton(modifier: Modifier = Modifier,
+                   fontSize: Int = 50,
+                   inputString: String = "",
+                   isEnabled: Boolean = true,
+                   onClick: () -> Unit = {}
+                   ){
 
+    val buttonAlpha = if (isEnabled) 1f else 0.6f
 
-    Box(modifier = Modifier.width(width.dp).height(height.dp).clickable(onClick = onClick),
-        contentAlignment = Alignment.Center)
-    {
-        Image(modifier = Modifier.fillMaxSize(),painter = painterResource(id=R.drawable.tabla), contentDescription = "Medieval Button", contentScale = ContentScale.FillBounds,)
-        MedievalText(inputString = inputString,
-            color = Color.White,
-            fontSize = fontSize,
-            textAlign = TextAlign.Center,
-        )
-    }
+    MedievalBoard(modifier = modifier.clickable(enabled = isEnabled,onClick= onClick).alpha(buttonAlpha),
+        fontSize=fontSize,
+        inputString=inputString
+        ) {  }
 
 }
 
 @Preview
 @Composable
 fun MedievalButtonPreview(){
-    MedievalButton(inputString = "E", height = 200)
+    MedievalButton(inputString = "E", modifier = Modifier.height(200.dp))
 }
 

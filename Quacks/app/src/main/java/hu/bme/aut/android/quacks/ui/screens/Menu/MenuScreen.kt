@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -27,9 +28,9 @@ fun MenuScreen(singlePlayer: ()-> Unit, multiPlayer: ()-> Unit){
             contentScale = ContentScale.FillBounds,
             modifier = Modifier.fillMaxSize())
         Column(modifier = Modifier.fillMaxSize().padding(top = 70.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-            MedievalButton(inputString = "Start a single player game", width = 500, height = 80, fontSize=40)
+            MedievalButton(inputString = "Start a single player game", modifier = Modifier.width(500.dp).height(80.dp), fontSize=40)
             Spacer(modifier = Modifier.height(10.dp))
-            MedievalButton(inputString = "Start a multiplayer game", width = 500, height = 80, fontSize=40)
+            MedievalButton(inputString = "Start a multiplayer game", modifier = Modifier.width(500.dp).height(80.dp), fontSize=40)
         }
     }
 }

@@ -29,16 +29,7 @@ fun MedievalSwitchableText(modifier: Modifier=Modifier, fontSize: Int = 50, inpu
 
     Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
         ArrowButton(modifier = Modifier.fillMaxWidth(0.125f).fillMaxHeight(0.4f), onClick= leftArrow)
-        Box(modifier = Modifier.fillMaxWidth((6f/7f)).fillMaxHeight(),
-            contentAlignment = Alignment.Center)
-        {
-            Image(modifier = Modifier.fillMaxSize(),painter = painterResource(id=R.drawable.tabla), contentDescription = "Medieval Button", contentScale = ContentScale.FillBounds,)
-            MedievalText(inputString = inputString,
-                color = Color.White,
-                fontSize = fontSize,
-                textAlign = TextAlign.Center,
-            )
-        }
+        MedievalBoard(modifier = Modifier.fillMaxWidth((6f/7f)).fillMaxHeight())
         ArrowButton(modifier = Modifier.fillMaxWidth().fillMaxHeight(0.4f), left = false, onClick= rightArrow)
     }
 

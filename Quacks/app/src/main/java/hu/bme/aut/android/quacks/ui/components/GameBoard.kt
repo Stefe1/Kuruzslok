@@ -1,5 +1,7 @@
-package hu.bme.aut.android.quacks.ui.screens.Cauldron
+package hu.bme.aut.android.quacks.ui.components
 
+import android.R.attr.maxHeight
+import android.R.attr.maxWidth
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -16,12 +18,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import hu.bme.aut.android.quacks.R
-import hu.bme.aut.android.quacks.ui.components.Bubble
 import kotlin.math.cos
 import kotlin.math.sin
 
 @Composable
-fun GameBoard(modifier: Modifier = Modifier,bubblesData: List<BubbleInfo>) {
+fun GameBoard(modifier: Modifier = Modifier, bubblesData: List<BubbleInfo>) {
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
 
         Image(

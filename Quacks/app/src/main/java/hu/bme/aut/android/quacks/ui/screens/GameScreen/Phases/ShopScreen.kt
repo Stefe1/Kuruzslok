@@ -1,6 +1,5 @@
-package hu.bme.aut.android.quacks.ui.screens.Shop
+package hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases
 
-import android.R.attr.left
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -21,7 +20,7 @@ import hu.bme.aut.android.quacks.ui.components.Board
 import hu.bme.aut.android.quacks.ui.components.MedievalButton
 
 @Composable
-fun ShopScreen(){
+fun ShopScreen(roomId : String){
     Box(){
         Image(painter = painterResource(id=R.drawable.tent), contentDescription = "a Button",
             contentScale = ContentScale.FillBounds,
@@ -46,5 +45,5 @@ fun ShopScreen(){
 )
 @Composable
 fun ShopScreenPreview(){
-    ShopScreen()
+    ShopScreen("")
 }

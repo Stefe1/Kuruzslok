@@ -12,15 +12,19 @@ interface Screen : NavKey {
     data object Rules : Screen
 
     @Serializable
-    data object Cauldron : Screen
+    data class Cauldron (val roomId: String) : Screen
 
     @Serializable
-    data object Rewards : Screen
+    data class Rewards (val roomId: String) : Screen
 
     @Serializable
-    data object Explosion : Screen
+    data class Explosion (val roomId: String) : Screen
 
+    @Serializable
+    data object LobbyHost : Screen
 
+    @Serializable
+    data object LobbyJoining : Screen
 
 
 }

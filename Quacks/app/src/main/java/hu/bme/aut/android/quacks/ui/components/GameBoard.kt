@@ -18,11 +18,12 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import hu.bme.aut.android.quacks.R
+import hu.bme.aut.android.quacks.data.Field
 import kotlin.math.cos
 import kotlin.math.sin
 
 @Composable
-fun GameBoard(modifier: Modifier = Modifier, bubblesData: List<BubbleInfo>) {
+fun GameBoard(modifier: Modifier = Modifier, bubblesData: List<Field>) {
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
 
         Image(
@@ -59,14 +60,16 @@ fun GameBoard(modifier: Modifier = Modifier, bubblesData: List<BubbleInfo>) {
                     y = centerY + yOffset - 14.dp
                 )
             ) {
-                Bubble(
-                    width = 28,
-                    height = 28,
-                    fontSize = 20, // Kicsit kisebb betű, hogy elférjen
-                    score = data.score,
-                    victoryPoint = data.score,
-                    hasRuby = data.hasRuby
-                )
+                if (data.ingredient==null){
+                    Bubble(
+                        width = 28,
+                        height = 28,
+                        fontSize = 20, // Kicsit kisebb betű, hogy elférjen
+                        score = data.score,
+                        victoryPoint = data.victoryPoint,
+                        hasRuby = data.hasRuby
+                    )
+                }
             }
             currentAngle += chordLength / radius
         }
@@ -79,13 +82,35 @@ data class BubbleInfo(val score: Int, val victoryPoint: Int, val hasRuby: Boolea
 @Preview( widthDp = 1000, heightDp = 600)
 @Composable
 fun SpiralBoardPreview() {
+    val victoryPointIncreases = intArrayOf(6, 10, 14, 18, 22, 26, 29, 32, 35, 38, 41, 44, 48, 51, 53)
+    // List helyett Set a villámgyors keresésért
+    val rubies = setOf(5, 9, 13, 16, 20, 24, 28, 30, 34, 36, 40, 42, 46, 50, 52)
+
+    var currentBuyingPower = 0 // A Java kódban ez volt a "value"
+    var currentVictoryPoint = 0 // A Java kódban ez volt a "victoryPoint"
+
     // 1. Generálunk néhány tesztadatot (0-tól 35-ig)
     val testBubbles = remember {
-        List(55) { i ->
-            BubbleInfo(
-                score = i,
-                victoryPoint = if (i % 5 == 0) i + 10 else 0, // Minden 5. kap pontot
-                hasRuby = i % 7 == 0 // Minden 7. kap rubintot
+        List(54) { i ->
+            // 1. Győzelmi pont növelése, ha elértük a határértéket
+            if (currentVictoryPoint < victoryPointIncreases.size && i == victoryPointIncreases[currentVictoryPoint]) {
+                currentVictoryPoint++
+            }
+
+            // 2. Vásárlóerő növelése a megadott logika alapján
+            if ((i > 0 && i < 15) || i % 2 == 1) {
+                currentBuyingPower += if (i == 53) 2 else 1
+            }
+
+            // 3. Mező létrehozása
+            Field(
+                ingredient = null, // Alapból üres minden mező
+                hasRuby = rubies.contains(i),
+
+                // Kérlek, ellenőrizd, hogy a Kotlin data class-odban melyik paraméter mit jelent!
+                // Itt a "score"-nak adom a győzelmi pontot (VP), és a "victoryPoint"-nak a vásárlóerőt.
+                score = currentBuyingPower,
+                victoryPoint = currentVictoryPoint
             )
         }
     }

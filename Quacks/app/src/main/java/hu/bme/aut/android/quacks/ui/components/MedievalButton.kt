@@ -36,20 +36,22 @@ import hu.bme.aut.android.quacks.R
 
 
 @Composable
-fun MedievalButton(modifier: Modifier = Modifier,
-                   fontSize: Int = 50,
-                   inputString: String = "",
-                   isEnabled: Boolean = true,
-                   onClick: () -> Unit = {}
-                   ){
-
+fun MedievalButton(
+    modifier: Modifier = Modifier,
+    fontSize: Int = 50,
+    inputString: String = "",
+    isEnabled: Boolean = true,
+    onClick: () -> Unit = {}
+) {
     val buttonAlpha = if (isEnabled) 1f else 0.6f
 
-    MedievalBoard(modifier = modifier.clickable(enabled = isEnabled,onClick= onClick).alpha(buttonAlpha),
-        fontSize=fontSize,
-        inputString=inputString
-        ) {  }
-
+    MedievalBoard(
+        modifier = modifier.alpha(buttonAlpha), // Csak az alphát hagyjuk itt!
+        fontSize = fontSize,
+        inputString = inputString,
+        isEnabled = isEnabled,  // Továbbadjuk
+        onClick = onClick       // Továbbadjuk a valódi navigációt!
+    )
 }
 
 @Preview

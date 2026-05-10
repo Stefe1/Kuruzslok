@@ -1,4 +1,4 @@
-package hu.bme.aut.android.quacks.ui.screens.Death
+package hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -10,8 +10,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.width
-import androidx.compose.material3.AlertDialog
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -21,11 +19,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import hu.bme.aut.android.quacks.R
 import hu.bme.aut.android.quacks.ui.components.MedievalBoard
-import hu.bme.aut.android.quacks.ui.components.MedievalButton
-import hu.bme.aut.android.quacks.ui.screens.Cauldron.IngredientsScreen
 
 @Composable
-fun DeathScreen(){
+fun DeathScreen(roomId : String){
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center){
         Image(painter = painterResource(id=R.drawable.tent), contentDescription = "a Button",
             contentScale = ContentScale.FillBounds,
@@ -53,5 +49,5 @@ fun DeathScreen(){
 )
 @Composable
 fun DeathScreenPreview(){
-    DeathScreen()
+    DeathScreen("")
 }

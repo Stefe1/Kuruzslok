@@ -22,7 +22,7 @@ import hu.bme.aut.android.quacks.ui.components.MedievalButton
 import hu.bme.aut.android.quacks.ui.screens.Menu.MenuScreen
 
 @Composable
-fun IngredientsScreen(){
+fun IngredientsScreen(back: ()-> Unit, continueButton: ()-> Unit){
     Box(){
         Image(painter = painterResource(id=R.drawable.tent), contentDescription = "a Button",
             contentScale = ContentScale.FillBounds,
@@ -31,7 +31,10 @@ fun IngredientsScreen(){
             Board(icon =painterResource(id=R.drawable.buborek_nagy), width = 500, height = 250)
         }
         Column(modifier = Modifier.fillMaxSize(), horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.Bottom) {
-            MedievalButton(inputString = "Continue", modifier = Modifier.width(150.dp).height(80.dp), fontSize=40) {  }
+            MedievalButton(inputString = "Continue", modifier = Modifier.width(150.dp).height(80.dp), fontSize=40, onClick = continueButton)
+        }
+        Column(modifier = Modifier.fillMaxSize(), horizontalAlignment = Alignment.Start, verticalArrangement = Arrangement.Bottom) {
+            MedievalButton(inputString = "Back", modifier = Modifier.width(150.dp).height(80.dp), fontSize=40, onClick = back)
         }
     }
 }
@@ -43,5 +46,5 @@ fun IngredientsScreen(){
 )
 @Composable
 fun IngredientsScreenPreview(){
-    IngredientsScreen()
+    IngredientsScreen(back = {}, continueButton = {})
 }

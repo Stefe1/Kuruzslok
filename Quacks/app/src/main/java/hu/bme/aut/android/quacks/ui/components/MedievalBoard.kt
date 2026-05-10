@@ -35,25 +35,31 @@ import hu.bme.aut.android.quacks.R
 
 
 @Composable
-fun MedievalBoard(modifier: Modifier = Modifier,
-                   fontSize: Int = 50,
-                   inputString: String = "",
-                   isEnabled: Boolean = true,
-                   onClick: () -> Unit = {}
-){
-
-
-    Box(modifier = modifier.clickable(onClick= {if (isEnabled) onClick()}),
-        contentAlignment = Alignment.Center)
-    {
-        Image(modifier = Modifier.fillMaxSize(),painter = painterResource(id=R.drawable.tabla), contentDescription = "Medieval Button", contentScale = ContentScale.FillBounds,)
-        MedievalText(inputString = inputString,
+fun MedievalBoard(
+    modifier: Modifier = Modifier,
+    fontSize: Int = 50,
+    inputString: String = "",
+    isEnabled: Boolean = true,
+    onClick: () -> Unit = {}
+) {
+    Box(
+        // A Compose clickable megoldja nekünk az engedélyezés ellenőrzését!
+        modifier = modifier.clickable(enabled = isEnabled, onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        Image(
+            modifier = Modifier.fillMaxSize(),
+            painter = painterResource(id=R.drawable.tabla),
+            contentDescription = "Medieval Button",
+            contentScale = ContentScale.FillBounds
+        )
+        MedievalText(
+            inputString = inputString,
             color = Color.White,
             fontSize = fontSize,
             textAlign = TextAlign.Center,
         )
     }
-
 }
 
 @Preview

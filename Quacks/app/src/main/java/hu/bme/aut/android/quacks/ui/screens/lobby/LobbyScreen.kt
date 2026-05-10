@@ -1,0 +1,75 @@
+package hu.bme.aut.android.quacks.ui.screens.lobby
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import hu.bme.aut.android.quacks.R
+import hu.bme.aut.android.quacks.ui.components.MedievalBoard
+import hu.bme.aut.android.quacks.ui.components.MedievalButton
+import hu.bme.aut.android.quacks.ui.components.MedievalTextField
+
+
+@Composable
+fun LobbyScreen(backButton: ()-> Unit, continueButton: ()-> Unit, isHost: Boolean = false    ){
+
+    var userName by remember { mutableStateOf("") }
+    var lobbyCode by remember { mutableStateOf("") }
+
+
+    Box(){
+        Image(painter = painterResource(id=R.drawable.menu_screen), contentDescription = "a Button",
+            contentScale = ContentScale.FillBounds,
+            modifier = Modifier.fillMaxSize())
+        Column(modifier = Modifier.fillMaxSize().padding(top = 20.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+            MedievalTextField(inputString = userName,
+                modifier = Modifier.width(500.dp).height(80.dp),
+                fontSize=40, placeholder = "Username",
+                onValueChange = { userName=it}
+            )
+            Spacer(modifier = Modifier.height(50.dp))
+
+            if (!isHost){
+                MedievalTextField(inputString = lobbyCode,
+                    modifier = Modifier.width(500.dp).height(80.dp),
+                    fontSize=40, placeholder = "Lobby Code",
+                    onValueChange = {lobbyCode=it}
+                )
+            }
+        }
+        Row(modifier = Modifier.fillMaxSize().padding(start = 10.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.Start) {
+            MedievalButton(inputString = "Back", modifier = Modifier.width(150.dp).height(80.dp) , fontSize=40, onClick = backButton)
+        }
+        Row(modifier = Modifier.fillMaxSize().padding(start = 10.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.End) {
+            MedievalButton(inputString = "Continue", modifier = Modifier.width(150.dp).height(80.dp) , fontSize=40, onClick = continueButton)
+        }
+    }
+
+}
+
+@Preview(
+    name = "Landscape Mode",
+    showBackground = true,
+    device = "spec:parent=pixel_5,orientation=landscape" // Itt kérjük a fekvő nézetet
+)
+@Composable
+fun LobbyScreenPreview(){
+    LobbyScreen(backButton = {}, continueButton = {})
+}

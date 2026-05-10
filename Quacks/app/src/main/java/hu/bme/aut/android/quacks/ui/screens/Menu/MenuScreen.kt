@@ -27,10 +27,14 @@ fun MenuScreen(singlePlayer: ()-> Unit, multiPlayer: ()-> Unit){
         Image(painter = painterResource(id=R.drawable.menu_screen), contentDescription = "a Button",
             contentScale = ContentScale.FillBounds,
             modifier = Modifier.fillMaxSize())
-        Column(modifier = Modifier.fillMaxSize().padding(top = 70.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-            MedievalButton(inputString = "Start a single player game", modifier = Modifier.width(500.dp).height(80.dp), fontSize=40)
+        Column(modifier = Modifier.fillMaxSize().padding(top = 70.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center) {
+            MedievalButton(inputString = "Start a single player game",
+                modifier = Modifier.width(500.dp).height(80.dp),
+                fontSize=40, onClick = {singlePlayer()})
             Spacer(modifier = Modifier.height(10.dp))
-            MedievalButton(inputString = "Start a multiplayer game", modifier = Modifier.width(500.dp).height(80.dp), fontSize=40)
+            MedievalButton(inputString = "Start a multiplayer game", modifier = Modifier.width(500.dp).height(80.dp), fontSize=40, onClick = multiPlayer)
         }
     }
 }

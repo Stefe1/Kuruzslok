@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "360837635275",
+    "firebase_url": "https://quacks-a6cbc-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "quacks-a6cbc",
+    "storage_bucket": "quacks-a6cbc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:360837635275:android:b07f134316492034cc8f4e",
+        "android_client_info": {
+          "package_name": "hu.bme.aut.android.quacks"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDDK85WJ76h0yjEufuFOEFU4OQMPZKnsb4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

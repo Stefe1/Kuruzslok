@@ -7,7 +7,7 @@ import hu.bme.aut.android.quacks.data.ingredients.Mushroom
 import hu.bme.aut.android.quacks.data.ingredients.MushroomSet1Rule
 import hu.bme.aut.android.quacks.data.ingredients.Pumpkin
 import hu.bme.aut.android.quacks.data.ingredients.Skull
-import hu.bme.aut.android.quacks.data.ingredients.WhiteChip
+import hu.bme.aut.android.quacks.data.ingredients.White
 import kotlin.reflect.KClass
 
 object RuleFactory {
@@ -24,11 +24,11 @@ object RuleFactory {
 
     fun createIngredient(type: String, value: Int): Ingredient {
         return when (type) {
-            "White" -> WhiteChip(value)
+            "White" -> White(value)
             "Pumpkin" -> Pumpkin(value)
             "Mushroom" -> Mushroom(value)
             "Skull" -> Skull(value)
-            else -> WhiteChip(1)
+            else -> White(1)
         }
     }
 }

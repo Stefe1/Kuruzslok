@@ -26,22 +26,15 @@ fun Nav(){
                 MenuScreen(singlePlayer = {backStack.add(Screen.Rules)}, multiPlayer = {backStack.add(Screen.LobbyJoining)})
             }
             entry<Screen.Rules> {
-                IngredientsScreen(back = {backStack.removeLastOrNull()}, continueButton = {backStack.add(Screen.LobbyHost)})
+                IngredientsScreen(back = {backStack.removeLastOrNull()}, continueButton = {config -> backStack.add(Screen.LobbyHost(config))})
             }
-            entry<Screen.LobbyHost> {
+            entry<Screen.LobbyHost> { screen ->
                 LobbyScreen(backButton = {backStack.removeLastOrNull()}, continueButton = {}, isHost = true)
             }
             entry<Screen.LobbyJoining> {
                 LobbyScreen(backButton = {backStack.removeLastOrNull()}, continueButton = {})
             }
-            entry<Screen.Cauldron> { roomId ->
-
-            }
-
-            entry<Screen.Rewards> { roomId ->
-
-            }
-            entry<Screen.Explosion> { roomId ->
+            entry<Screen.GameScreen> { roomId ->
 
             }
         }

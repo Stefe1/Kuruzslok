@@ -1,6 +1,7 @@
 package hu.bme.aut.android.quacks.ui.navigation
 
 import androidx.navigation3.runtime.NavKey
+import hu.bme.aut.android.quacks.data.database.entity.GameConfig
 import kotlinx.serialization.Serializable
 
 interface Screen : NavKey {
@@ -12,16 +13,10 @@ interface Screen : NavKey {
     data object Rules : Screen
 
     @Serializable
-    data class Cauldron (val roomId: String) : Screen
+    data class GameScreen (val roomId: String) : Screen
 
     @Serializable
-    data class Rewards (val roomId: String) : Screen
-
-    @Serializable
-    data class Explosion (val roomId: String) : Screen
-
-    @Serializable
-    data object LobbyHost : Screen
+    data class LobbyHost (val config: GameConfig) : Screen
 
     @Serializable
     data object LobbyJoining : Screen

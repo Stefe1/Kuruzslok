@@ -61,7 +61,7 @@ fun MedievalTextField(modifier: Modifier = Modifier,
                     )
                 }
             }
-        )// 2. JAVÍTÁS: Ez a zárójel hiányzott!
+        )
     }
 
 }

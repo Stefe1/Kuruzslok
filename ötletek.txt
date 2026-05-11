@@ -1,0 +1,3 @@
+Ahhoz, hogy megcsináljam a backendet, vhogy úgy kellene, hogy a zsák az fent legyen majd a db-ben. Talán a szabály rendszernek is fent kéne, hogy legyen és akkor nem kell mindig meghatározni.
+
+A java-s megoldás-tól annyiban különböző, hogy kb minden ami benne van a roundContex-tben az megvan a CauldronScreen handlerjében.

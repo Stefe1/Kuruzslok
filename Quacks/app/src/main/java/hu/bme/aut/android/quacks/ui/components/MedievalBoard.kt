@@ -43,7 +43,6 @@ fun MedievalBoard(
     onClick: () -> Unit = {}
 ) {
     Box(
-        // A Compose clickable megoldja nekünk az engedélyezés ellenőrzését!
         modifier = modifier.clickable(enabled = isEnabled, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {

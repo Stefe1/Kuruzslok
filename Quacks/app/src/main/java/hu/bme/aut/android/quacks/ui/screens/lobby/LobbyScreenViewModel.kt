@@ -53,4 +53,9 @@ class LobbyScreenViewModel(private val config: GameConfig?,
         return success
     }
 
+    fun clearFields() {
+        _username.update { "" }
+        _lobbyCode.update { "" }
+    }
+
 }

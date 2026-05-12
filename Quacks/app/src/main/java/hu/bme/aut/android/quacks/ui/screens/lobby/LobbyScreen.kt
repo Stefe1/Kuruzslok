@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,6 +37,10 @@ fun LobbyScreen(backButton: ()-> Unit, continueButton: (String)-> Unit, isHost: 
 
     val userName by viewModel.uiUsername.collectAsState()
     val lobbyCode by viewModel.uiLobbyCode.collectAsState()
+
+    LaunchedEffect(Unit) {
+        viewModel.clearFields()
+    }
 
     Box(){
         Image(painter = painterResource(id=R.drawable.menu_screen), contentDescription = "a Button",
@@ -75,7 +80,16 @@ fun LobbyScreen(backButton: ()-> Unit, continueButton: (String)-> Unit, isHost: 
             .padding(start = 10.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.End) {
             MedievalButton(inputString = "Continue", modifier = Modifier
                 .width(150.dp)
-                .height(80.dp) , fontSize=40, onClick = {if (isHost) continueButton(viewModel.createLobby()) else viewModel.joinLobby(); continueButton(lobbyCode)
+                .height(80.dp) , fontSize=40, onClick = {
+                    if (isHost){
+
+                        val roomId= viewModel.createLobby()
+                        continueButton(roomId)
+                    }
+                    else {
+                        viewModel.joinLobby()
+                        continueButton(lobbyCode)
+                    }
 
                 })
         }

@@ -65,8 +65,8 @@ class GameRepository {
     }
 
     private  fun generateRandomRoomId(): String {
-        val charPool: List<Char> = ('a'..'z') + ('A'..'Z') + ('0'..'9')
-        return (1..12)
+        val charPool: List<Char> = ('a'..'z')  + ('0'..'9')
+        return (1..4)
             .map { Random.nextInt(0, charPool.size) }
             .map(charPool::get)
             .joinToString("")
@@ -80,6 +80,11 @@ class GameRepository {
         )
 
         playerRef.updateChildren(updates)
+    }
+
+    fun updateRoomStatus(roomId: String, newStatus: String) {
+        val roomRef = database.child("rooms").child(roomId)
+        roomRef.child("status").setValue(newStatus)
     }
 
 }

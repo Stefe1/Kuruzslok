@@ -7,6 +7,7 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import hu.bme.aut.android.quacks.ui.screens.Ingredients.IngredientsScreen
 import hu.bme.aut.android.quacks.ui.screens.Menu.MenuScreen
+import hu.bme.aut.android.quacks.ui.screens.inLobby.InLobbyScreen
 import hu.bme.aut.android.quacks.ui.screens.lobby.LobbyScreen
 
 
@@ -29,13 +30,13 @@ fun Nav(){
                 IngredientsScreen(back = {backStack.removeLastOrNull()}, continueButton = {config -> backStack.add(Screen.LobbyHost(config))})
             }
             entry<Screen.LobbyHost> { screen ->
-                LobbyScreen(backButton = {backStack.removeLastOrNull()}, continueButton = {roomId -> }, isHost = true, config = screen.config)
+                LobbyScreen(backButton = {backStack.removeLastOrNull()}, continueButton = {roomId -> backStack.add(Screen.inLobby(roomId))}, isHost = true, config = screen.config)
             }
             entry<Screen.LobbyJoining> {
-                LobbyScreen(backButton = {backStack.removeLastOrNull()}, continueButton = {})
+                LobbyScreen(backButton = {backStack.removeLastOrNull()}, continueButton = {roomId -> backStack.add(Screen.inLobby(roomId))})
             }
-            entry<Screen.inLobby>{roomId ->
-
+            entry<Screen.inLobby>{screen ->
+                InLobbyScreen(backButton = {backStack.clear(); backStack.add(Screen.Menu)}, continueButton = {roomId -> backStack.add(Screen.Menu)},roomId = screen.roomId )
             }
             entry<Screen.GameScreen> { roomId ->
 

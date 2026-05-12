@@ -18,14 +18,14 @@ class IngredientsScreenViewModel(
     val uiSetValue = _setValue.asStateFlow()
 
     private val _ingredientList= MutableStateFlow(listOf<DisplayIngredient>(
-        DisplayIngredient(1,"Mushroom", icon = R.drawable.ingredient_mushroom),
-        DisplayIngredient(1,"Pumpkin", icon = R.drawable.ingredient_pumpkin),
-        DisplayIngredient(1,"Skull", icon = R.drawable.ingredient_skull),
-        DisplayIngredient(1,"White", icon = R.drawable.ingredient_white),
-        DisplayIngredient(1,"Spider", icon = R.drawable.ingredient_spider),
-        DisplayIngredient(1,"Butterfly", icon = R.drawable.ingredient_butterfly),
-        DisplayIngredient(1,"Ghost", icon = R.drawable.ingredient_ghost),
-        DisplayIngredient(1,"Mandrake", icon = R.drawable.ingredient_mandrake)
+        DisplayIngredient(1,"mushroom", icon = R.drawable.ingredient_mushroom),
+        DisplayIngredient(1,"pumpkin", icon = R.drawable.ingredient_pumpkin),
+        DisplayIngredient(1,"skull", icon = R.drawable.ingredient_skull),
+        DisplayIngredient(1,"white", icon = R.drawable.ingredient_white),
+        DisplayIngredient(1,"spider", icon = R.drawable.ingredient_spider),
+        DisplayIngredient(1,"butterfly", icon = R.drawable.ingredient_butterfly),
+        DisplayIngredient(1,"ghost", icon = R.drawable.ingredient_ghost),
+        DisplayIngredient(1,"mandrake", icon = R.drawable.ingredient_mandrake)
     ))
 
     val uiIngredientList = _ingredientList.asStateFlow()
@@ -35,9 +35,6 @@ class IngredientsScreenViewModel(
     val uiChoosenIngredient = _choosenIngredient.asStateFlow()
 
     private val _individualSet = MutableStateFlow(1)
-
-    val uiIndividualSet = _choosenIngredient.asStateFlow()
-
 
     fun increaseSetValue(){
         _setValue.update { if (it < 5) it + 1 else 1 }
@@ -73,8 +70,21 @@ class IngredientsScreenViewModel(
         else{_ingredientList.update { it.map { ingredient -> ingredient.copy(set = 1) } }}
     }
 
-    fun getIngredientIcon(){
+    fun createGameConfig(): GameConfig{
+        val ingredientMap = _ingredientList.value.associate {
+            it.name to "SET_${it.set}"
+        }
 
+        return GameConfig(
+            whiteSet = ingredientMap["white"] ?: "SET_1",
+            pumpkinSet = ingredientMap["pumpkin"] ?: "SET_1",
+            mushroomSet = ingredientMap["mushroom"] ?: "SET_1",
+            skullSet = ingredientMap["skull"] ?: "SET_1",
+            spiderSet = ingredientMap["spider"] ?: "SET_1",
+            butterflySet = ingredientMap["butterfly"] ?: "SET_1",
+            ghostSet = ingredientMap["ghost"] ?: "SET_1",
+            mandrakeSet = ingredientMap["mandrake"] ?: "SET_1"
+        )
     }
 
 

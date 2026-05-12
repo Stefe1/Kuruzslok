@@ -42,40 +42,9 @@ class MainActivity : ComponentActivity() {
         auth.signInAnonymously()
         requestedOrientation= ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
 
+
         setContent {
             Nav()
-        }
-    }
-}
-
-@Composable
-fun FirebaseTestScreen() {
-    // Egy változó, ami a képernyőn lévő szöveget tárolja
-    var statusText by remember { mutableStateOf("Kattints a gombra a teszthez!") }
-
-    Column(
-        modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text(text = statusText, modifier = Modifier.padding(bottom = 16.dp))
-
-        Button(onClick = {
-            statusText = "Küldés folyamatban..."
-
-            // 4. Lépés: Csatlakozás az adatbázishoz
-            val database = Firebase.database.reference
-
-            // Írás egy "test_message" nevű mezőbe
-            database.child("test_message").setValue("Hello Kuruzslók a Firebase-ből!")
-                .addOnSuccessListener {
-                    statusText = "Sikeres írás! Nézd meg a Firebase Console-t!"
-                }
-                .addOnFailureListener { error ->
-                    statusText = "Hiba történt: ${error.message}"
-                }
-        }) {
-            Text("Teszt üzenet küldése")
         }
     }
 }

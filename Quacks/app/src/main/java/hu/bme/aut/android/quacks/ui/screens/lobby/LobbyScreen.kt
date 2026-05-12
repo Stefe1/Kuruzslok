@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -21,44 +22,62 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import hu.bme.aut.android.quacks.R
+import hu.bme.aut.android.quacks.data.database.entity.GameConfig
 import hu.bme.aut.android.quacks.ui.components.MedievalBoard
 import hu.bme.aut.android.quacks.ui.components.MedievalButton
 import hu.bme.aut.android.quacks.ui.components.MedievalTextField
 
 
 @Composable
-fun LobbyScreen(backButton: ()-> Unit, continueButton: ()-> Unit, isHost: Boolean = false    ){
+fun LobbyScreen(backButton: ()-> Unit, continueButton: (String)-> Unit, isHost: Boolean = false, config: GameConfig? = null, viewModel: LobbyScreenViewModel = viewModel {
+    LobbyScreenViewModel(config)}    ){
 
-    var userName by remember { mutableStateOf("") }
-    var lobbyCode by remember { mutableStateOf("") }
-
+    val userName by viewModel.uiUsername.collectAsState()
+    val lobbyCode by viewModel.uiLobbyCode.collectAsState()
 
     Box(){
         Image(painter = painterResource(id=R.drawable.menu_screen), contentDescription = "a Button",
             contentScale = ContentScale.FillBounds,
             modifier = Modifier.fillMaxSize())
-        Column(modifier = Modifier.fillMaxSize().padding(top = 20.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+        Column(modifier = Modifier
+            .fillMaxSize()
+            .padding(top = 20.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
             MedievalTextField(inputString = userName,
-                modifier = Modifier.width(500.dp).height(80.dp),
+                modifier = Modifier
+                    .width(500.dp)
+                    .height(80.dp),
                 fontSize=40, placeholder = "Username",
-                onValueChange = { userName=it}
+                onValueChange = {viewModel.changeUsername(it)}
             )
             Spacer(modifier = Modifier.height(50.dp))
 
             if (!isHost){
                 MedievalTextField(inputString = lobbyCode,
-                    modifier = Modifier.width(500.dp).height(80.dp),
+                    modifier = Modifier
+                        .width(500.dp)
+                        .height(80.dp),
                     fontSize=40, placeholder = "Lobby Code",
-                    onValueChange = {lobbyCode=it}
+                    onValueChange = {viewModel.changeLobbyCode(it)}
                 )
             }
         }
-        Row(modifier = Modifier.fillMaxSize().padding(start = 10.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.Start) {
-            MedievalButton(inputString = "Back", modifier = Modifier.width(150.dp).height(80.dp) , fontSize=40, onClick = backButton)
+        Row(modifier = Modifier
+            .fillMaxSize()
+            .padding(start = 10.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.Start) {
+            MedievalButton(inputString = "Back", modifier = Modifier
+                .width(150.dp)
+                .height(80.dp) , fontSize=40, onClick = backButton)
         }
-        Row(modifier = Modifier.fillMaxSize().padding(start = 10.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.End) {
-            MedievalButton(inputString = "Continue", modifier = Modifier.width(150.dp).height(80.dp) , fontSize=40, onClick = continueButton)
+        Row(modifier = Modifier
+            .fillMaxSize()
+            .padding(start = 10.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.End) {
+            MedievalButton(inputString = "Continue", modifier = Modifier
+                .width(150.dp)
+                .height(80.dp) , fontSize=40, onClick = {if (isHost) continueButton(viewModel.createLobby()) else viewModel.joinLobby(); continueButton(lobbyCode)
+
+                })
         }
     }
 
@@ -67,7 +86,7 @@ fun LobbyScreen(backButton: ()-> Unit, continueButton: ()-> Unit, isHost: Boolea
 @Preview(
     name = "Landscape Mode",
     showBackground = true,
-    device = "spec:parent=pixel_5,orientation=landscape" // Itt kérjük a fekvő nézetet
+    device = "spec:parent=pixel_5,orientation=landscape"
 )
 @Composable
 fun LobbyScreenPreview(){

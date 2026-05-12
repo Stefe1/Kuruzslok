@@ -48,15 +48,15 @@ fun IngredientsScreen(back: ()-> Unit, continueButton: (GameConfig)-> Unit, view
                 topBoardLeft = {viewModel.decreaseChoosenIngredient()},
                 topBoardRight = {viewModel.increaseChoosenIngredient()},
                 boardButtonsAllowed = setValue==5 &&
-                        (ingredientList.get(choosenIngredient).name!="Pumpkin"
-                                &&ingredientList.get(choosenIngredient).name!="White"
-                                &&ingredientList.get(choosenIngredient).name!="Butterfly"),
+                        (ingredientList.get(choosenIngredient).name!="pumpkin"
+                                &&ingredientList.get(choosenIngredient).name!="white"
+                                &&ingredientList.get(choosenIngredient).name!="butterfly"),
                 boardLeft = {viewModel.decreaseIndividualSet()},
                 boardRight = {viewModel.increaseIndividualSet()}
             )
         }
         Column(modifier = Modifier.fillMaxSize(), horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.Bottom) {
-            MedievalButton(inputString = "Continue", modifier = Modifier.width(150.dp).height(80.dp), fontSize=40, onClick = {continueButton(GameConfig())})
+            MedievalButton(inputString = "Continue", modifier = Modifier.width(150.dp).height(80.dp), fontSize=40, onClick = {continueButton(viewModel.createGameConfig())})
         }
         Column(modifier = Modifier.fillMaxSize(), horizontalAlignment = Alignment.Start, verticalArrangement = Arrangement.Bottom) {
             MedievalButton(inputString = "Back", modifier = Modifier.width(150.dp).height(80.dp), fontSize=40, onClick = back)

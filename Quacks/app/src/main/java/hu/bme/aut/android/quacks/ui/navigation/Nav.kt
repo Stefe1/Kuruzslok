@@ -29,10 +29,13 @@ fun Nav(){
                 IngredientsScreen(back = {backStack.removeLastOrNull()}, continueButton = {config -> backStack.add(Screen.LobbyHost(config))})
             }
             entry<Screen.LobbyHost> { screen ->
-                LobbyScreen(backButton = {backStack.removeLastOrNull()}, continueButton = {}, isHost = true)
+                LobbyScreen(backButton = {backStack.removeLastOrNull()}, continueButton = {roomId -> }, isHost = true, config = screen.config)
             }
             entry<Screen.LobbyJoining> {
                 LobbyScreen(backButton = {backStack.removeLastOrNull()}, continueButton = {})
+            }
+            entry<Screen.inLobby>{roomId ->
+
             }
             entry<Screen.GameScreen> { roomId ->
 

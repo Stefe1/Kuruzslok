@@ -21,5 +21,6 @@ interface Screen : NavKey {
     @Serializable
     data object LobbyJoining : Screen
 
-
+    @Serializable
+    data class inLobby (val roomId: String) : Screen
 }

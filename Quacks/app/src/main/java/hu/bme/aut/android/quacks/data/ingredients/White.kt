@@ -22,7 +22,7 @@ class WhiteSet1Rule : IngredientRule<White> {
             currentPosition = newPosition,
             cauldron = newCauldron,
             whitePoints = newWhitePoints,
-            exploded = newWhitePoints >= 7
+            exploded = newWhitePoints > 7
         )
     }
 }

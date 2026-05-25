@@ -1,0 +1,65 @@
+package hu.bme.aut.android.quacks.data.ingredients
+
+import android.R.attr.onClick
+import hu.bme.aut.android.quacks.data.gamemodel.LocalGameState
+import hu.bme.aut.android.quacks.data.ingredients.display.DisplayChoice
+import hu.bme.aut.android.quacks.data.ingredients.display.Enum.ContentType
+import hu.bme.aut.android.quacks.factory.IconFactory
+import kotlin.math.min
+
+class SkullSet1Rule : IngredientRule<Skull> {
+    override fun execute(currentState: LocalGameState, ingredient: Skull): LocalGameState {
+        val maxIndex = currentState.cauldron.lastIndex
+        val newPosition = min(currentState.currentPosition + ingredient.value, maxIndex)
+
+        val newCauldron = currentState.cauldron.mapIndexed { index, field ->
+            if (index == newPosition) field.copy(ingredient = ingredient) else field
+        }
+
+        val drawnIngredients = currentState.currentBag.take(ingredient.value)
+        val remainingBag = currentState.currentBag.drop(ingredient.value)
+
+        if (drawnIngredients.isEmpty()) {
+            return currentState.copy(currentPosition = newPosition, cauldron = newCauldron)
+        }
+        val choices = mutableListOf<DisplayChoice>()
+
+        drawnIngredients.forEach { chosenIngredient ->
+            choices.add(
+                DisplayChoice(
+                    contentType = ContentType.Icon,
+                    content = "${IconFactory.buildIconId(chosenIngredient)}",
+                    value = chosenIngredient.value,
+                    onClick = { latestState ->
+                        val unchosen = drawnIngredients.filter { it !== chosenIngredient }
+
+                        val newBag = (latestState.currentBag + unchosen).shuffled()
+
+                        latestState.copy(
+                            currentBag = newBag,
+                            nextIngredient = chosenIngredient
+                        )
+                    }
+                )
+            )
+        }
+
+        choices.add(
+            DisplayChoice(
+                contentType = ContentType.String,
+                content = "Put them back",
+                onClick = { latestState ->
+                    val newBag = (latestState.currentBag + drawnIngredients).shuffled()
+                    latestState.copy(currentBag = newBag)
+                }
+            )
+        )
+
+        return currentState.copy(
+            currentPosition = newPosition,
+            cauldron = newCauldron,
+            currentBag = remainingBag, // FONTOS: Azért a remainingBag-et adjuk, mert a húzottak most "a kezünkben" vannak!
+            pendingChoices = choices
+        )
+    }
+}

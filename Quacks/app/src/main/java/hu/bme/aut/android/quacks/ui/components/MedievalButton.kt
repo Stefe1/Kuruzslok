@@ -46,11 +46,11 @@ fun MedievalButton(
     val buttonAlpha = if (isEnabled) 1f else 0.6f
 
     MedievalBoard(
-        modifier = modifier.alpha(buttonAlpha), // Csak az alphát hagyjuk itt!
+        modifier = modifier.alpha(buttonAlpha),
         fontSize = fontSize,
         inputString = inputString,
-        isEnabled = isEnabled,  // Továbbadjuk
-        onClick = onClick       // Továbbadjuk a valódi navigációt!
+        isEnabled = isEnabled,
+        onClick = onClick
     )
 }
 

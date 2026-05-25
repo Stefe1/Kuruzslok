@@ -103,14 +103,13 @@ class GameViewModel(
         )
     }
 
-    fun placeIngredient() {
+    fun placeIngredient(ingredientToPlace: Ingredient? = _uiState.value.selectedIngredient){
         val currentState = _uiState.value
-        val drawnChip = currentState.selectedIngredient
 
         @Suppress("UNCHECKED_CAST")
-        val rule = activeRules[drawnChip!!::class] as? IngredientRule<Ingredient>
+        val rule = activeRules[ingredientToPlace!!::class] as? IngredientRule<Ingredient>
 
-        val newState = rule?.execute(currentState, drawnChip)
+        val newState = rule?.execute(currentState, ingredientToPlace)
 
         if (newState != null) {
             _uiState.value = newState.copy(selectedIngredient = null)
@@ -155,6 +154,28 @@ class GameViewModel(
         return masterBag.map { ingredientEntity ->
             RuleFactory.createIngredient(ingredientEntity.type, ingredientEntity.value)
         }.shuffled()
+    }
+
+    fun applyPopUpChoice(stateTransformer: (LocalGameState) -> LocalGameState) {
+
+        _uiState.update { currentState ->
+            val newState = stateTransformer(currentState)
+            newState.copy(pendingChoices = null)
+        }
+
+        val comboIngredient = _uiState.value.nextIngredient
+
+        if (comboIngredient != null) {
+            _uiState.update { it.copy(nextIngredient = null) }
+
+            placeIngredient(comboIngredient)
+        } else {
+            repository.updatePlayerPosition(
+                roomId = roomId,
+                playerId = playerId,
+                newPosition = _uiState.value.currentPosition
+            )
+        }
     }
 
 

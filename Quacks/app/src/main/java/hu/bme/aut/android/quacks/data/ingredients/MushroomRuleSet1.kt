@@ -4,7 +4,7 @@ import hu.bme.aut.android.quacks.data.gamemodel.LocalGameState
 import kotlin.math.min
 
 
-class MushroomSet1Rule : IngredientRule<Mushroom> {
+class MushroomRuleSet1 : IngredientRule<Mushroom> {
 
     override fun execute(currentState: LocalGameState, ingredient: Mushroom): LocalGameState {
 

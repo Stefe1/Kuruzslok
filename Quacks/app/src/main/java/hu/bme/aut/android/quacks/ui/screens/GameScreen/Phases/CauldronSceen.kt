@@ -6,7 +6,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -26,6 +28,7 @@ import hu.bme.aut.android.quacks.ui.components.BubbleInfo
 import hu.bme.aut.android.quacks.ui.components.Flask
 import hu.bme.aut.android.quacks.ui.components.GameBoard
 import hu.bme.aut.android.quacks.ui.components.MedievalButton
+import hu.bme.aut.android.quacks.ui.components.PopUp
 import hu.bme.aut.android.quacks.ui.components.SelectedIngredient
 import hu.bme.aut.android.quacks.ui.screens.GameScreen.GameViewModel
 
@@ -67,6 +70,12 @@ fun CauldronScreen( viewModel: GameViewModel){
         }
         Row(modifier = Modifier.fillMaxSize().padding(end = 10.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.End) {
             Flask(active = state.hasFlask, onClick = {viewModel.putBackIngredient()})
+        }
+        Row(modifier = Modifier.fillMaxSize().padding(start = 10.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
+           if (!state.pendingChoices.isNullOrEmpty()){
+               PopUp(choices = state.pendingChoices?: emptyList(), onChoiceClicked = {viewModel.applyPopUpChoice(it)}, modifier = Modifier.fillMaxWidth(0.7f).fillMaxHeight(0.7f))
+           }
+
         }
     }
 }

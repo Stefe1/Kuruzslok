@@ -1,8 +1,13 @@
 package hu.bme.aut.android.quacks.ui.screens.GameScreen
 
+import android.R.attr.type
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.google.firebase.Firebase
+import com.google.firebase.auth.auth
 import hu.bme.aut.android.quacks.data.Field
+import hu.bme.aut.android.quacks.data.database.entity.IngredientEntity
+import hu.bme.aut.android.quacks.data.database.entity.Room
 import hu.bme.aut.android.quacks.data.database.repository.GameRepository
 import hu.bme.aut.android.quacks.data.gamemodel.LocalGameState
 import hu.bme.aut.android.quacks.data.ingredients.Ingredient
@@ -15,34 +20,44 @@ import kotlinx.coroutines.launch
 import kotlin.reflect.KClass
 
 class GameViewModel(
-    private val activeRules: Map<KClass<out Ingredient>, IngredientRule<out Ingredient>>,
-    private val repository: GameRepository,
+    private val repository: GameRepository= GameRepository(),
     private val roomId: String,
-    private val playerId: String
 ) : ViewModel() {
 
 
     private val _uiState = MutableStateFlow(LocalGameState())
+    private var activeRules: Map<KClass<out Ingredient>, IngredientRule<out Ingredient>> = emptyMap()
     val uiState = _uiState.asStateFlow()
+
+    private val roomState = MutableStateFlow(Room())
+    val _uiRoomState = roomState.asStateFlow()
+
+    private val playerId = Firebase.auth.currentUser?.uid ?: throw Exception("No user logged in")
+
+    private var isBagInitialized = false
 
     init {
 
         _uiState.update { it.copy(cauldron = generateEmptyBoard()) }
 
         viewModelScope.launch {
+
             repository.observeRoom(roomId).collect { room ->
                 if (room != null) {
-                    val myPlayerData = room.players[playerId]
+                    roomState.update { room }
 
+                    val myPlayerData = room.players[playerId]
+                    if (activeRules.isEmpty()){
+                        activeRules= RuleFactory.buildRules(room.gameConfig)
+                    }
                     if (myPlayerData != null) {
                         _uiState.update { it.copy(remotePlayerData = myPlayerData) }
 
+                        val isPullingPhase = room.status == "PULLING"
 
-                        val isPullingPhase = room.status == "PULLING_CHIPS"
-                        val isBagEmpty = _uiState.value.currentBag.isEmpty()
-
-                        if (isPullingPhase && isBagEmpty) {
+                        if (isPullingPhase && !isBagInitialized) {
                             startRound()
+                            isBagInitialized = true
                         }
                     }
                 }
@@ -83,7 +98,8 @@ class GameViewModel(
 
         _uiState.value = currentState.copy(
             currentBag = newBag,
-            selectedIngredient = null
+            selectedIngredient = null,
+            hasFlask = false
         )
     }
 
@@ -135,9 +151,9 @@ class GameViewModel(
         }
     }
 
-    private fun initBag(masterBag: Map<String, List<Int>>): List<Ingredient> {
-        return masterBag.flatMap { (type, values) ->
-            values.map { RuleFactory.createIngredient(type, it) }
+    private fun initBag(masterBag: List<IngredientEntity>): List<Ingredient> {
+        return masterBag.map { ingredientEntity ->
+            RuleFactory.createIngredient(ingredientEntity.type, ingredientEntity.value)
         }.shuffled()
     }
 

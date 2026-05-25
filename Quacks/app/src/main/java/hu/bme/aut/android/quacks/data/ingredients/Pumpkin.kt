@@ -4,8 +4,8 @@ import hu.bme.aut.android.quacks.data.gamemodel.LocalGameState
 import kotlin.math.min
 
 
-class PumpkinSet1 : IngredientRule<Mushroom> {
-    override fun execute(currentState: LocalGameState, ingredient: Mushroom): LocalGameState {
+class PumpkinSet1Rule : IngredientRule<Pumpkin> {
+    override fun execute(currentState: LocalGameState, ingredient: Pumpkin): LocalGameState {
         val maxIndex = currentState.cauldron.lastIndex
         val newPosition = min(currentState.currentPosition + ingredient.value, maxIndex)
 

@@ -32,18 +32,7 @@ import hu.bme.aut.android.quacks.ui.screens.GameScreen.GameViewModel
 @Composable
 fun CauldronScreen( viewModel: GameViewModel){
 
-    val selected = remember { mutableStateOf(true) }
     val state by viewModel.uiState.collectAsState()
-
-    val testBubbles = remember {
-        List(55) { i ->
-            BubbleInfo(
-                score = i,
-                victoryPoint = if (i % 5 == 0) i + 10 else 0,
-                hasRuby = i % 7 == 0
-            )
-        }
-    }
 
 
     Box(){
@@ -58,22 +47,26 @@ fun CauldronScreen( viewModel: GameViewModel){
             }
         }
         Row(modifier = Modifier.fillMaxSize().padding(start = 10.dp, top = 10.dp), verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.Start) {
-            if (selected.value){
-                SelectedIngredient(modifier = Modifier.width(100.dp).height(100.dp))
+            if (state.selectedIngredient!=null){
+                SelectedIngredient(modifier = Modifier.width(100.dp).height(100.dp), ingredient = state.selectedIngredient!!)
             }
         }
         Row(modifier = Modifier.fillMaxSize().padding(start = 10.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.Start) {
-            if (selected.value) {
-                MedievalButton(inputString = "Place", modifier = Modifier.width(150.dp).height(80.dp) , fontSize=40)
+            if (state.selectedIngredient!=null) {
+                MedievalButton(inputString = "Place", modifier = Modifier.width(150.dp).height(80.dp) , fontSize=40, onClick = { viewModel.placeIngredient() })
             }
             else{
-                MedievalButton(inputString = "Pull", modifier = Modifier.width(150.dp).height(80.dp), fontSize=40)
+                MedievalButton(inputString = "Pull",
+                    modifier = Modifier.width(150.dp).height(80.dp),
+                    fontSize=40, onClick = {viewModel.drawIngredient()},
+                    isEnabled = state.currentBag.isNotEmpty() && !state.exploded
+                )
             }
             Spacer(modifier = Modifier.width(10.dp))
-            MedievalButton(inputString = "End Round", modifier = Modifier.width(180.dp).height(80.dp), fontSize=40, isEnabled = !selected.value)
+            MedievalButton(inputString = "End Round", modifier = Modifier.width(180.dp).height(80.dp), fontSize=40, isEnabled = state.selectedIngredient==null)
         }
         Row(modifier = Modifier.fillMaxSize().padding(end = 10.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.End) {
-            Flask()
+            Flask(active = state.hasFlask, onClick = {viewModel.putBackIngredient()})
         }
     }
 }

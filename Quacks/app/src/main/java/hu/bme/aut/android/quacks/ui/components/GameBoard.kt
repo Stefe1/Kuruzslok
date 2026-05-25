@@ -19,6 +19,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import hu.bme.aut.android.quacks.R
 import hu.bme.aut.android.quacks.data.Field
+import hu.bme.aut.android.quacks.factory.IconFactory
 import kotlin.math.cos
 import kotlin.math.sin
 
@@ -69,6 +70,13 @@ fun GameBoard(modifier: Modifier = Modifier, bubblesData: List<Field>) {
                         victoryPoint = data.victoryPoint,
                         hasRuby = data.hasRuby
                     )
+                }
+                else{
+                    IngredientIcon(value = data.ingredient!!.value,
+                        modifier = Modifier.width(28.dp).height(28.dp),
+                        fontSize = 20, // Kicsit kisebb betű, hogy elférjen
+                        iconId = IconFactory.buildIconId(data.ingredient!!)
+                        )
                 }
             }
             currentAngle += chordLength / radius

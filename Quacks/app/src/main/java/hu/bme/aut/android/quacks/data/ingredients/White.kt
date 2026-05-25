@@ -3,7 +3,7 @@ package hu.bme.aut.android.quacks.data.ingredients
 import hu.bme.aut.android.quacks.data.gamemodel.LocalGameState
 import kotlin.math.min
 
-class WhiteSet1 : IngredientRule<White> {
+class WhiteSet1Rule : IngredientRule<White> {
     override fun execute(currentState: LocalGameState, ingredient: White): LocalGameState {
         val maxIndex = currentState.cauldron.lastIndex
         val newPosition = min(currentState.currentPosition + ingredient.value, maxIndex)

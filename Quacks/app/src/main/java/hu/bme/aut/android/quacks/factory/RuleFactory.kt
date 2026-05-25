@@ -1,13 +1,20 @@
 package hu.bme.aut.android.quacks.factory
 
 import hu.bme.aut.android.quacks.data.database.entity.GameConfig
+import hu.bme.aut.android.quacks.data.ingredients.Butterfly
+import hu.bme.aut.android.quacks.data.ingredients.Ghost
 import hu.bme.aut.android.quacks.data.ingredients.Ingredient
 import hu.bme.aut.android.quacks.data.ingredients.IngredientRule
+import hu.bme.aut.android.quacks.data.ingredients.Mandrake
+import hu.bme.aut.android.quacks.data.ingredients.MandrakeSet1Rule
 import hu.bme.aut.android.quacks.data.ingredients.Mushroom
 import hu.bme.aut.android.quacks.data.ingredients.MushroomSet1Rule
 import hu.bme.aut.android.quacks.data.ingredients.Pumpkin
+import hu.bme.aut.android.quacks.data.ingredients.PumpkinSet1Rule
 import hu.bme.aut.android.quacks.data.ingredients.Skull
+import hu.bme.aut.android.quacks.data.ingredients.Spider
 import hu.bme.aut.android.quacks.data.ingredients.White
+import hu.bme.aut.android.quacks.data.ingredients.WhiteSet1Rule
 import kotlin.reflect.KClass
 
 object RuleFactory {
@@ -17,6 +24,18 @@ object RuleFactory {
         rules[Mushroom::class] = when (config.mushroomSet) {
             "SET_1" -> MushroomSet1Rule()
             else -> MushroomSet1Rule()
+        }
+        rules[Pumpkin::class] = when (config.pumpkinSet) {
+            "SET_1" -> PumpkinSet1Rule()
+            else -> PumpkinSet1Rule()
+        }
+        rules[Mandrake::class] = when (config.mandrakeSet) {
+            "SET_1" -> MandrakeSet1Rule()
+            else -> MandrakeSet1Rule()
+        }
+        rules[White::class] = when (config.whiteSet) {
+            "SET_1" -> WhiteSet1Rule()
+            else -> WhiteSet1Rule()
         }
         // Itt jön a többi (Skull, Spider, stb.)
         return rules
@@ -28,6 +47,11 @@ object RuleFactory {
             "Pumpkin" -> Pumpkin(value)
             "Mushroom" -> Mushroom(value)
             "Skull" -> Skull(value)
+            "Spider" -> Spider(value)
+            "Butterfly" -> Butterfly(value)
+            "Ghost" -> Ghost(value)
+            "Mandrake" -> Mandrake(value)
+
             else -> White(1)
         }
     }

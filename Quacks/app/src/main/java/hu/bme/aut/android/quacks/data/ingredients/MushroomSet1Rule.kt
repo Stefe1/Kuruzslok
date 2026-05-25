@@ -14,7 +14,7 @@ class MushroomSet1Rule : IngredientRule<Mushroom> {
         val totalMove = ingredient.value + additional
 
         val maxIndex = currentState.cauldron.lastIndex
-        val newPosition = min(currentState.currentPosition + ingredient.value, maxIndex)
+        val newPosition = min(currentState.currentPosition + totalMove, maxIndex)
 
 
         val newCauldron = currentState.cauldron.mapIndexed { index, field ->

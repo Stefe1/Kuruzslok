@@ -57,5 +57,8 @@ class LobbyScreenViewModel(private val config: GameConfig?,
         _username.update { "" }
         _lobbyCode.update { "" }
     }
+    fun leaveRoom(){
+        repository.leaveRoom(_lobbyCode.value, uuid)
+    }
 
 }

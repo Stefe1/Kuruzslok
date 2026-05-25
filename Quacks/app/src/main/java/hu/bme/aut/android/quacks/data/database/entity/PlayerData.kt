@@ -6,7 +6,5 @@ data class PlayerData(
     val isReady: Boolean = false,
 
     val currentPosition: Int = 0,
-
-
-    val masterBag: Map<String, List<Int>> = emptyMap()
+    val masterBag: List<IngredientEntity> = emptyList(),
 )

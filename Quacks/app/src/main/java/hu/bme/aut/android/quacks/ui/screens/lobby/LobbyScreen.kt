@@ -14,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -32,7 +33,7 @@ import hu.bme.aut.android.quacks.ui.components.MedievalTextField
 
 
 @Composable
-fun LobbyScreen(backButton: ()-> Unit, continueButton: (String)-> Unit, isHost: Boolean = false, config: GameConfig? = null, viewModel: LobbyScreenViewModel = viewModel {
+fun LobbyScreen(backButton: ()-> Unit, continueButton: (String)-> Unit, isHost: Boolean = false, config: GameConfig? = null, viewModel: LobbyScreenViewModel = viewModel(key = "${isHost}_${config?.hashCode()}") {
     LobbyScreenViewModel(config)}    ){
 
     val userName by viewModel.uiUsername.collectAsState()
@@ -73,7 +74,12 @@ fun LobbyScreen(backButton: ()-> Unit, continueButton: (String)-> Unit, isHost: 
             .padding(start = 10.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.Start) {
             MedievalButton(inputString = "Back", modifier = Modifier
                 .width(150.dp)
-                .height(80.dp) , fontSize=40, onClick = backButton)
+                .height(80.dp) , fontSize=40, onClick = {
+                    if (!isHost){
+                        viewModel.leaveRoom()
+                    }
+                    backButton()
+            })
         }
         Row(modifier = Modifier
             .fillMaxSize()

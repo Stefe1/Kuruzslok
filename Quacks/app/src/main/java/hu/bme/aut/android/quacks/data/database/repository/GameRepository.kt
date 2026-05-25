@@ -7,8 +7,12 @@ import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.ValueEventListener
 import com.google.firebase.database.database
 import hu.bme.aut.android.quacks.data.database.entity.GameConfig
+import hu.bme.aut.android.quacks.data.database.entity.IngredientEntity
 import hu.bme.aut.android.quacks.data.database.entity.PlayerData
 import hu.bme.aut.android.quacks.data.database.entity.Room
+import hu.bme.aut.android.quacks.data.ingredients.Pumpkin
+import hu.bme.aut.android.quacks.data.ingredients.Spider
+import hu.bme.aut.android.quacks.data.ingredients.White
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
@@ -26,7 +30,17 @@ class GameRepository {
             hostId = hostUid,
             status = "IN_LOBBY",
             players = mapOf(
-                hostUid to PlayerData(name = hostName)
+                hostUid to PlayerData(name = hostName, masterBag = listOf(
+                    IngredientEntity("Mushroom", 1),
+                    IngredientEntity("Pumpkin", 1),
+                    IngredientEntity("White", 1),
+                    IngredientEntity("White", 1),
+                    IngredientEntity("White", 1),
+                    IngredientEntity("White", 1),
+                    IngredientEntity("White", 2),
+                    IngredientEntity("White", 2),
+                    IngredientEntity("White", 3),
+                ))
             ),
             gameConfig = config
         )
@@ -36,8 +50,23 @@ class GameRepository {
     }
 
     fun joinRoom(roomId: String, playerUid: String, playerName: String) {
-        val newPlayer = PlayerData(name = playerName)
+        val newPlayer = PlayerData(name = playerName, masterBag =
+            listOf(
+                IngredientEntity("Mushroom", 1),
+                IngredientEntity("Pumpkin", 1),
+                IngredientEntity("White", 1),
+                IngredientEntity("White", 1),
+                IngredientEntity("White", 1),
+                IngredientEntity("White", 1),
+                IngredientEntity("White", 2),
+                IngredientEntity("White", 2),
+                IngredientEntity("White", 3),
+            ))
         database.child("rooms").child(roomId).child("players").child(playerUid).setValue(newPlayer)
+    }
+
+    fun leaveRoom(roomId: String, playerUid: String) {
+        database.child("rooms").child(roomId).child("players").child(playerUid).removeValue()
     }
 
     fun observeRoom(roomId: String): Flow<Room?> = callbackFlow {

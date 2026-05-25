@@ -5,6 +5,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
+import hu.bme.aut.android.quacks.ui.screens.GameScreen.GameScreen
 import hu.bme.aut.android.quacks.ui.screens.Ingredients.IngredientsScreen
 import hu.bme.aut.android.quacks.ui.screens.Menu.MenuScreen
 import hu.bme.aut.android.quacks.ui.screens.inLobby.InLobbyScreen
@@ -36,10 +37,10 @@ fun Nav(){
                 LobbyScreen(backButton = {backStack.removeLastOrNull()}, continueButton = {roomId -> backStack.add(Screen.inLobby(roomId))})
             }
             entry<Screen.inLobby>{screen ->
-                InLobbyScreen(backButton = {backStack.clear(); backStack.add(Screen.Menu)}, continueButton = {roomId -> backStack.add(Screen.Menu)},roomId = screen.roomId )
+                InLobbyScreen(backButton = {backStack.clear(); backStack.add(Screen.Menu)}, continueButton = {roomId -> backStack.add(Screen.GameScreen(roomId))},roomId = screen.roomId )
             }
-            entry<Screen.GameScreen> { roomId ->
-
+            entry<Screen.GameScreen> { screen ->
+                GameScreen(backButton = {backStack.clear(); backStack.add(Screen.Menu)}, continueButton = {backStack.clear(); backStack.add(Screen.Menu)}, roomId = screen.roomId)
             }
         }
     )

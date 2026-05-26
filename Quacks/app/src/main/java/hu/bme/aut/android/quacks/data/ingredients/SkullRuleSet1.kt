@@ -58,7 +58,7 @@ class SkullSet1Rule : IngredientRule<Skull> {
         return currentState.copy(
             currentPosition = newPosition,
             cauldron = newCauldron,
-            currentBag = remainingBag, // FONTOS: Azért a remainingBag-et adjuk, mert a húzottak most "a kezünkben" vannak!
+            currentBag = remainingBag,
             pendingChoices = choices
         )
     }

@@ -1,0 +1,52 @@
+package hu.bme.aut.android.quacks.data.ingredients
+
+import hu.bme.aut.android.quacks.data.gamemodel.LocalGameState
+import hu.bme.aut.android.quacks.data.ingredients.display.DisplayChoice
+import hu.bme.aut.android.quacks.data.ingredients.display.Enum.ContentType
+import kotlin.math.min
+
+class MandrakeRuleSet1 : IngredientRule<Mandrake> {
+    override fun execute(currentState: LocalGameState, ingredient: Mandrake): LocalGameState {
+        val maxIndex = currentState.cauldron.lastIndex
+        val newPosition = min(currentState.currentPosition + ingredient.value, maxIndex)
+
+        val choices = mutableListOf<DisplayChoice>()
+
+
+
+        if(currentState.cauldron.get(currentState.currentPosition).ingredient is White){
+            val whiteIndex = currentState.currentPosition
+
+            choices.add(DisplayChoice(content = "Put back the last white in the cauldron", contentType = ContentType.String, onClick = {
+                localGameState ->
+                localGameState.copy(whitePoints =localGameState.whitePoints - currentState.cauldron.get(whiteIndex).ingredient!!.value,
+                    cauldron = localGameState.cauldron.mapIndexed { index, field ->
+                        if (index == whiteIndex) {
+                            field.copy(ingredient = null)
+                        } else {
+                            field
+                        }
+                    })
+            }))
+            choices.add(DisplayChoice(content = "Keep the last white in the cauldron", contentType = ContentType.String, onClick = {
+                localGameState ->
+                localGameState
+            }))
+        }
+
+
+        val newCauldron = currentState.cauldron.mapIndexed { index, field ->
+            if (index == newPosition) {
+                field.copy(ingredient = ingredient) // A célmező új másolata a zsetonnal
+            } else {
+                field // A többi mező marad érintetlen
+            }
+        }
+
+        return currentState.copy(
+            currentPosition = newPosition,
+            cauldron = newCauldron,
+            pendingChoices = if(choices.isEmpty()) null else choices
+        )
+    }
+}

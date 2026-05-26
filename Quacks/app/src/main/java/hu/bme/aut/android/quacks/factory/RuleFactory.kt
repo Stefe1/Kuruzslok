@@ -6,7 +6,7 @@ import hu.bme.aut.android.quacks.data.ingredients.Ghost
 import hu.bme.aut.android.quacks.data.ingredients.Ingredient
 import hu.bme.aut.android.quacks.data.ingredients.IngredientRule
 import hu.bme.aut.android.quacks.data.ingredients.Mandrake
-import hu.bme.aut.android.quacks.data.ingredients.MandrakeSet1Rule
+import hu.bme.aut.android.quacks.data.ingredients.MandrakeRuleSet1
 import hu.bme.aut.android.quacks.data.ingredients.Mushroom
 import hu.bme.aut.android.quacks.data.ingredients.MushroomRuleSet1
 import hu.bme.aut.android.quacks.data.ingredients.Pumpkin
@@ -31,8 +31,8 @@ object RuleFactory {
             else -> PumpkinSet1Rule()
         }
         rules[Mandrake::class] = when (config.mandrakeSet) {
-            "SET_1" -> MandrakeSet1Rule()
-            else -> MandrakeSet1Rule()
+            "SET_1" -> MandrakeRuleSet1()
+            else -> MandrakeRuleSet1()
         }
         rules[White::class] = when (config.whiteSet) {
             "SET_1" -> WhiteSet1Rule()

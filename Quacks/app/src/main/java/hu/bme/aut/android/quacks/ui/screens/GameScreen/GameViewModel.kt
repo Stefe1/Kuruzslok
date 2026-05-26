@@ -1,6 +1,7 @@
 package hu.bme.aut.android.quacks.ui.screens.GameScreen
 
 import android.R.attr.type
+import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.firebase.Firebase
@@ -36,6 +37,10 @@ class GameViewModel(
 
     private var isBagInitialized = false
 
+    private val isReady = MutableStateFlow(false)
+
+    val _uiIsReady = isReady.asStateFlow()
+
     init {
 
         _uiState.update { it.copy(cauldron = generateEmptyBoard()) }
@@ -52,6 +57,13 @@ class GameViewModel(
                     }
                     if (myPlayerData != null) {
                         _uiState.update { it.copy(remotePlayerData = myPlayerData) }
+                        isReady.update { myPlayerData.ready }
+
+                        val isEveryoneReady = room.players.values.all { it.ready }
+
+                        if (isEveryoneReady && room.hostId==playerId) {
+                            repository.updateRoomStatus(roomId, "REWARDS")
+                        }
 
                         val isPullingPhase = room.status == "PULLING"
 
@@ -103,6 +115,10 @@ class GameViewModel(
         )
     }
 
+    fun changePlayerToReady(){
+        repository.updatePlayerStatus(roomId, playerId, true)
+    }
+
     fun placeIngredient(ingredientToPlace: Ingredient? = _uiState.value.selectedIngredient){
         val currentState = _uiState.value
 
@@ -113,11 +129,15 @@ class GameViewModel(
 
         if (newState != null) {
             _uiState.value = newState.copy(selectedIngredient = null)
+
             repository.updatePlayerPosition(
                 roomId = roomId,
                 playerId = playerId,
                 newPosition = newState.currentPosition
             )
+            if (newState.exploded || newState.currentBag.isEmpty()) {
+                changePlayerToReady()
+            }
         }
 
     }

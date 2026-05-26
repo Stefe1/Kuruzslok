@@ -110,6 +110,14 @@ class GameRepository {
 
         playerRef.updateChildren(updates)
     }
+    fun updatePlayerStatus(roomId: String, playerId: String, isReady: Boolean) {
+        val playerRef = database.child("rooms").child(roomId).child("players").child(playerId)
+        val updates = mapOf(
+            "ready" to isReady
+        )
+
+        playerRef.updateChildren(updates)
+    }
 
     fun updateRoomStatus(roomId: String, newStatus: String) {
         val roomRef = database.child("rooms").child(roomId)

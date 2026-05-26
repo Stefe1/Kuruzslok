@@ -46,7 +46,7 @@ fun CauldronScreen( viewModel: GameViewModel){
         Column(modifier = Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
 
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center){
-                GameBoard(modifier = Modifier.width(500.dp).height(400.dp),bubblesData = state.cauldron)
+                GameBoard(modifier = Modifier.width(500.dp).height(400.dp),bubblesData = state.cauldron, startingPosition = state.startingPosition, ratBonus = state.ratBonus)
             }
         }
         Row(modifier = Modifier.fillMaxSize().padding(start = 10.dp, top = 10.dp), verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.Start) {
@@ -56,7 +56,7 @@ fun CauldronScreen( viewModel: GameViewModel){
         }
         Row(modifier = Modifier.fillMaxSize().padding(start = 10.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.Start) {
             if (state.selectedIngredient!=null) {
-                MedievalButton(inputString = "Place", modifier = Modifier.width(150.dp).height(80.dp) , fontSize=40, onClick = { viewModel.placeIngredient() })
+                MedievalButton(inputString = "Place", modifier = Modifier.width(150.dp).height(80.dp) , fontSize=40, onClick = { viewModel.placeIngredient() } , isEnabled = state.pendingChoices.isNullOrEmpty())
             }
             else{
                 MedievalButton(inputString = "Pull",
@@ -66,7 +66,7 @@ fun CauldronScreen( viewModel: GameViewModel){
                 )
             }
             Spacer(modifier = Modifier.width(10.dp))
-            MedievalButton(inputString = "End Round", modifier = Modifier.width(180.dp).height(80.dp), fontSize=40, isEnabled = state.selectedIngredient==null)
+            MedievalButton(inputString = "End Round", modifier = Modifier.width(180.dp).height(80.dp), fontSize=40, isEnabled = state.selectedIngredient==null&&state.pendingChoices.isNullOrEmpty())
         }
         Row(modifier = Modifier.fillMaxSize().padding(end = 10.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.End) {
             Flask(active = state.hasFlask, onClick = {viewModel.putBackIngredient()})

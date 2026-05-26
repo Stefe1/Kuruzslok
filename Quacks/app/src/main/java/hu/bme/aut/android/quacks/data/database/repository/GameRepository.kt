@@ -32,12 +32,12 @@ class GameRepository {
             players = mapOf(
                 hostUid to PlayerData(name = hostName, masterBag = listOf(
                     IngredientEntity("Mushroom", 1),
-                    IngredientEntity("Pumpkin", 1),
                     IngredientEntity("White", 1),
-                    IngredientEntity("Skull", 1),
-                    IngredientEntity("Skull", 2),
-                    IngredientEntity("Skull", 1),
-                    IngredientEntity("Skull", 4),
+                    IngredientEntity("White", 1),
+                    IngredientEntity("Mandrake", 1),
+                    IngredientEntity("Mandrake", 2),
+                    IngredientEntity("Mandrake", 1),
+                    IngredientEntity("Mandrake", 4),
                     IngredientEntity("White", 2),
                     IngredientEntity("White", 3),
                 ))

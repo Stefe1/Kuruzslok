@@ -11,7 +11,9 @@ data class LocalGameState(
     val pendingChoices: List<DisplayChoice>? = null,// A felugró ablakhozÍ
     val evalFunctions: List<Ingredient>? = null,
     val cauldron: List<Field> = emptyList(), // A letett zsetonok listája
-    val currentPosition: Int = 0,
+    val startingPosition: Int =0,
+    val ratBonus: Int = 1,
+    val currentPosition: Int = startingPosition+ratBonus,
     val exploded: Boolean = false,
     val whitePoints: Int = 0,
     val selectedIngredient: Ingredient? = null,

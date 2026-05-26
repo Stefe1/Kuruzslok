@@ -24,7 +24,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 @Composable
-fun GameBoard(modifier: Modifier = Modifier, bubblesData: List<Field>) {
+fun GameBoard(modifier: Modifier = Modifier, bubblesData: List<Field>, startingPosition: Int = 0, ratBonus: Int = 0) {
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
 
         Image(
@@ -62,14 +62,22 @@ fun GameBoard(modifier: Modifier = Modifier, bubblesData: List<Field>) {
                 )
             ) {
                 if (data.ingredient==null){
-                    Bubble(
-                        width = 28,
-                        height = 28,
-                        fontSize = 20, // Kicsit kisebb betű, hogy elférjen
-                        score = data.score,
-                        victoryPoint = data.victoryPoint,
-                        hasRuby = data.hasRuby
-                    )
+                    if (bubblesData.indexOf(data)==startingPosition){
+                        StartingFieldIcon(modifier = Modifier.width(28.dp).height(28.dp))
+                    }
+                    else if(bubblesData.indexOf(data)==startingPosition+ ratBonus&&ratBonus!=0){
+                        RatBonusFieldIcon(modifier = Modifier.width(28.dp).height(28.dp))
+                    }
+                    else{
+                        Bubble(
+                            width = 28,
+                            height = 28,
+                            fontSize = 20, // Kicsit kisebb betű, hogy elférjen
+                            score = data.score,
+                            victoryPoint = data.victoryPoint,
+                            hasRuby = data.hasRuby
+                        )
+                    }
                 }
                 else{
                     IngredientIcon(value = data.ingredient!!.value,
@@ -123,6 +131,6 @@ fun SpiralBoardPreview() {
         }
     }
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center){
-        GameBoard(modifier = Modifier.width(500.dp).height(400.dp),bubblesData = testBubbles)
+        GameBoard(modifier = Modifier.width(500.dp).height(400.dp),bubblesData = testBubbles, ratBonus = 1)
     }
 }

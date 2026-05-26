@@ -63,6 +63,7 @@ class GameViewModel(
 
                         if (isEveryoneReady && room.hostId==playerId) {
                             repository.updateRoomStatus(roomId, "REWARDS")
+                            room.players.forEach { string, data ->  repository.updatePlayerStatus(roomId, string, false)}
                         }
 
                         val isPullingPhase = room.status == "PULLING"

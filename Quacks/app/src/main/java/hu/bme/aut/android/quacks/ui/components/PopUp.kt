@@ -1,6 +1,5 @@
 package hu.bme.aut.android.quacks.ui.components
 
-import android.R.attr.description
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -12,26 +11,20 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.input.key.Key.Companion.I
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import hu.bme.aut.android.quacks.R
-import hu.bme.aut.android.quacks.data.gamemodel.LocalGameState
-import hu.bme.aut.android.quacks.data.ingredients.display.DisplayChoice
-import hu.bme.aut.android.quacks.data.ingredients.display.Enum.ContentType
-import hu.bme.aut.android.quacks.factory.IconFactory
+import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
+import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.DisplayChoice
+import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.Enum.ContentType
 
 @Composable
 fun PopUp(modifier: Modifier = Modifier, choices: List<DisplayChoice>, onChoiceClicked: ((LocalGameState) -> LocalGameState) -> Unit

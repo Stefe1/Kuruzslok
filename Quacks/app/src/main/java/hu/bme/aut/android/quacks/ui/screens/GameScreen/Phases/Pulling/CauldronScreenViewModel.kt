@@ -5,11 +5,10 @@ import androidx.lifecycle.viewModelScope
 import com.google.firebase.Firebase
 import com.google.firebase.auth.auth
 import hu.bme.aut.android.quacks.data.database.entity.IngredientEntity
-import hu.bme.aut.android.quacks.data.database.entity.Room
 import hu.bme.aut.android.quacks.data.database.repository.GameRepository
-import hu.bme.aut.android.quacks.data.gamemodel.LocalGameState
-import hu.bme.aut.android.quacks.data.ingredients.Ingredient
-import hu.bme.aut.android.quacks.data.ingredients.IngredientRule
+import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Ingredient
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.IngredientRule
 import hu.bme.aut.android.quacks.factory.BoardFactory.generateEmptyBoard
 import hu.bme.aut.android.quacks.factory.RuleFactory
 import kotlinx.coroutines.flow.MutableStateFlow

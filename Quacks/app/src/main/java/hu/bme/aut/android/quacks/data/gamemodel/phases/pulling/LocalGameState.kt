@@ -1,9 +1,7 @@
-package hu.bme.aut.android.quacks.data.gamemodel
+package hu.bme.aut.android.quacks.data.gamemodel.phases.pulling
 
-import hu.bme.aut.android.quacks.data.Field
 import hu.bme.aut.android.quacks.data.database.entity.PlayerData
-import hu.bme.aut.android.quacks.data.ingredients.Ingredient
-import hu.bme.aut.android.quacks.data.ingredients.display.DisplayChoice
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Ingredient
 
 data class LocalGameState(
     val remotePlayerData: PlayerData = PlayerData(), // A netes adat

@@ -1,6 +1,6 @@
 package hu.bme.aut.android.quacks.factory
 
-import hu.bme.aut.android.quacks.data.Field
+import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.Field
 
 object BoardFactory {
     fun generateEmptyBoard(): List<Field> {

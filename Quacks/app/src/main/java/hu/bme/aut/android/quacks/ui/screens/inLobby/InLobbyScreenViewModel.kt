@@ -4,10 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.firebase.Firebase
 import com.google.firebase.auth.auth
-import hu.bme.aut.android.quacks.data.database.entity.GameConfig
 import hu.bme.aut.android.quacks.data.database.entity.Room
 import hu.bme.aut.android.quacks.data.database.repository.GameRepository
-import hu.bme.aut.android.quacks.data.gamemodel.LocalGameState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update

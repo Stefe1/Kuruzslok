@@ -1,16 +1,15 @@
 package hu.bme.aut.android.quacks.factory
 
 import hu.bme.aut.android.quacks.R
-import hu.bme.aut.android.quacks.data.Field
-import hu.bme.aut.android.quacks.data.ingredients.Butterfly
-import hu.bme.aut.android.quacks.data.ingredients.Ghost
-import hu.bme.aut.android.quacks.data.ingredients.Ingredient
-import hu.bme.aut.android.quacks.data.ingredients.Mandrake
-import hu.bme.aut.android.quacks.data.ingredients.Mushroom
-import hu.bme.aut.android.quacks.data.ingredients.Pumpkin
-import hu.bme.aut.android.quacks.data.ingredients.Skull
-import hu.bme.aut.android.quacks.data.ingredients.Spider
-import hu.bme.aut.android.quacks.data.ingredients.White
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Butterfly
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Ghost
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Ingredient
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Mandrake
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Mushroom
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Pumpkin
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Skull
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Spider
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.White
 
 object IconFactory {
     fun buildIconId(ingredient: Ingredient): Int {

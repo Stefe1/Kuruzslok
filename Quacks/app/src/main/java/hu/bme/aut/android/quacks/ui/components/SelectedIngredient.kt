@@ -6,16 +6,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import hu.bme.aut.android.quacks.R
-import hu.bme.aut.android.quacks.data.ingredients.Ingredient
-import hu.bme.aut.android.quacks.data.ingredients.Mushroom
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Ingredient
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Mushroom
 import hu.bme.aut.android.quacks.factory.IconFactory
 
 @Composable

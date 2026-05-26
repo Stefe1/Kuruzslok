@@ -1,6 +1,6 @@
-package hu.bme.aut.android.quacks.data.ingredients
+package hu.bme.aut.android.quacks.data.gamemodel.ingredients
 
-import hu.bme.aut.android.quacks.data.gamemodel.LocalGameState
+import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
 import kotlin.math.min
 
 class WhiteSet1Rule : IngredientRule<White> {

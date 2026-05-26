@@ -1,6 +1,5 @@
 package hu.bme.aut.android.quacks.data.database.repository
 
-import android.system.Os.close
 import com.google.firebase.Firebase
 import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
@@ -10,9 +9,6 @@ import hu.bme.aut.android.quacks.data.database.entity.GameConfig
 import hu.bme.aut.android.quacks.data.database.entity.IngredientEntity
 import hu.bme.aut.android.quacks.data.database.entity.PlayerData
 import hu.bme.aut.android.quacks.data.database.entity.Room
-import hu.bme.aut.android.quacks.data.ingredients.Pumpkin
-import hu.bme.aut.android.quacks.data.ingredients.Spider
-import hu.bme.aut.android.quacks.data.ingredients.White
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow

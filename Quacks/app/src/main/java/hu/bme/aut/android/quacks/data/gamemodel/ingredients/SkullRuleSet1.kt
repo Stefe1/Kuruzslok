@@ -1,9 +1,8 @@
-package hu.bme.aut.android.quacks.data.ingredients
+package hu.bme.aut.android.quacks.data.gamemodel.ingredients
 
-import android.R.attr.onClick
-import hu.bme.aut.android.quacks.data.gamemodel.LocalGameState
-import hu.bme.aut.android.quacks.data.ingredients.display.DisplayChoice
-import hu.bme.aut.android.quacks.data.ingredients.display.Enum.ContentType
+import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
+import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.DisplayChoice
+import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.Enum.ContentType
 import hu.bme.aut.android.quacks.factory.IconFactory
 import kotlin.math.min
 

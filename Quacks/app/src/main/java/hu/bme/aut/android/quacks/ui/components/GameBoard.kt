@@ -1,7 +1,5 @@
 package hu.bme.aut.android.quacks.ui.components
 
-import android.R.attr.maxHeight
-import android.R.attr.maxWidth
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -18,7 +16,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import hu.bme.aut.android.quacks.R
-import hu.bme.aut.android.quacks.data.Field
+import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.Field
 import hu.bme.aut.android.quacks.factory.IconFactory
 import kotlin.math.cos
 import kotlin.math.sin

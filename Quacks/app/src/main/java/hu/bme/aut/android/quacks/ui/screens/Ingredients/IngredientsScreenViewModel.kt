@@ -1,11 +1,9 @@
 package hu.bme.aut.android.quacks.ui.screens.Ingredients
 
-import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.res.painterResource
 import androidx.lifecycle.ViewModel
 import hu.bme.aut.android.quacks.R
 import hu.bme.aut.android.quacks.data.database.entity.GameConfig
-import hu.bme.aut.android.quacks.data.ingredients.display.DisplayIngredient
+import hu.bme.aut.android.quacks.data.gamemodel.display.DisplayIngredient
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update

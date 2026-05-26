@@ -17,7 +17,11 @@ data class Ghost(override val value: Int) : Ingredient
 
 data class Mandrake(override val value: Int) : Ingredient
 
-// A Szabály Interfész
 interface IngredientRule<T : Ingredient> {
     fun execute(currentState: LocalGameState, ingredient: T): LocalGameState
+}
+
+
+interface EvaluateRule<T : Ingredient> : IngredientRule<T> {
+    fun evaluateAtEnd(state: LocalGameState, ingredient: T): LocalGameState
 }

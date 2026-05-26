@@ -1,6 +1,7 @@
 package hu.bme.aut.android.quacks.factory
 
 import hu.bme.aut.android.quacks.R
+import hu.bme.aut.android.quacks.data.Field
 import hu.bme.aut.android.quacks.data.ingredients.Butterfly
 import hu.bme.aut.android.quacks.data.ingredients.Ghost
 import hu.bme.aut.android.quacks.data.ingredients.Ingredient
@@ -25,3 +26,5 @@ object IconFactory {
         }
     }
 }
+
+

@@ -54,9 +54,13 @@ class RewardsScreenViewModel(
 
                         val isEveryoneReady = room.players.values.all { it.ready }
 
-                        if (isEveryoneReady && room.hostId==playerId) {
-                            repository.updateRoomStatus(roomId, "PULLING")
+                        if (isEveryoneReady && room.hostId==playerId&&room.status=="REWARDS") {
+
                             room.players.forEach { string, data ->  repository.updatePlayerStatus(roomId, string, false)}
+
+                            repository.updateRoomStatus(roomId, "PULLING")
+                            repository.increaseRoundCount(roomId, playerId,room.round+1)
+
                         }
 
                         if ( !isEvaluated) {

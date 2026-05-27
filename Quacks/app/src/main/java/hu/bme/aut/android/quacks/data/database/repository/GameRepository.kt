@@ -76,6 +76,15 @@ class GameRepository {
 
         playerRef.updateChildren(updates)
     }
+    fun increaseRoundCount(roomId: String, playerId: String, value: Int) {
+        val roomRef = database.child("rooms").child(roomId)
+
+        val updates = mapOf(
+            "round" to value
+        )
+
+        roomRef.updateChildren(updates)
+    }
 
     fun observeRoom(roomId: String): Flow<Room?> = callbackFlow {
         val ref = database.child("rooms").child(roomId)

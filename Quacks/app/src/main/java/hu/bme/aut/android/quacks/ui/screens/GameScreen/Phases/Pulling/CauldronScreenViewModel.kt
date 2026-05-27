@@ -56,9 +56,10 @@ class CauldronScreenViewModel(
 
                         val isEveryoneReady = room.players.values.all { it.ready }
 
-                        if (isEveryoneReady && room.hostId==playerId) {
-                            repository.updateRoomStatus(roomId, "REWARDS")
+                        if (isEveryoneReady && room.hostId==playerId&&room.status=="PULLING") {
                             room.players.forEach { string, data ->  repository.updatePlayerStatus(roomId, string, false)}
+
+                            repository.updateRoomStatus(roomId, "REWARDS")
                         }
 
                         val isPullingPhase = room.status == "PULLING"

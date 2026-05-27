@@ -32,11 +32,18 @@ class GameRepository {
                     IngredientEntity("Spider", 1),
                     IngredientEntity("Ghost", 1),
                     IngredientEntity("Ghost", 1),
-                    IngredientEntity("Ghost", 2),
-                    IngredientEntity("Ghost", 1),
-                    IngredientEntity("Ghost", 4),
                     IngredientEntity("White", 2),
-                    IngredientEntity("White", 3),
+                    IngredientEntity("Skull", 4),
+                    IngredientEntity("Skull", 3),
+                    IngredientEntity("Mandrake", 3),
+                    IngredientEntity("Mandrake", 3),
+                    IngredientEntity("Butterfly", 3),
+                    IngredientEntity("Butterfly", 3),
+                    IngredientEntity("Butterfly", 3),
+                    IngredientEntity("Pumpkin", 1),
+                    IngredientEntity("Pumpkin", 1),
+                    IngredientEntity("Pumpkin", 1),
+                    IngredientEntity("Pumpkin", 1),
                 ))
             ),
             gameConfig = config
@@ -65,6 +72,7 @@ class GameRepository {
     fun leaveRoom(roomId: String, playerUid: String) {
         database.child("rooms").child(roomId).child("players").child(playerUid).removeValue()
     }
+
 
     fun addRubies(roomId: String, playerId: String, amountToAdd: Int) {
         val playerRef = database.child("rooms").child(roomId).child("players").child(playerId)
@@ -150,6 +158,14 @@ class GameRepository {
             "ready" to isReady
         )
 
+        playerRef.updateChildren(updates)
+    }
+
+    fun updateBlackChips(roomId: String, playerId: String, count: Int) {
+        val playerRef = database.child("rooms").child(roomId).child("players").child(playerId)
+        val updates = mapOf(
+            "blackChips" to count
+        )
         playerRef.updateChildren(updates)
     }
 

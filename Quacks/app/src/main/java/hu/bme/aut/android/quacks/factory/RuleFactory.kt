@@ -2,6 +2,7 @@ package hu.bme.aut.android.quacks.factory
 
 import hu.bme.aut.android.quacks.data.database.entity.GameConfig
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Butterfly
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ButterflyRuleSet1
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Ghost
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.GhostRuleSet1
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Ingredient
@@ -51,6 +52,10 @@ object RuleFactory {
         rules[Ghost::class] = when (config.ghostSet) {
             "SET_1" -> GhostRuleSet1()
             else -> GhostRuleSet1()
+        }
+        rules[Butterfly::class] = when (config.butterflySet) {
+            "SET_1" -> ButterflyRuleSet1()
+            else -> ButterflyRuleSet1()
         }
         return rules
     }

@@ -6,6 +6,7 @@ import com.google.firebase.Firebase
 import com.google.firebase.auth.auth
 import hu.bme.aut.android.quacks.data.database.entity.IngredientEntity
 import hu.bme.aut.android.quacks.data.database.repository.GameRepository
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Butterfly
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Ingredient
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.IngredientRule
@@ -126,6 +127,10 @@ class CauldronScreenViewModel(
 
     fun changePlayerToReady(){
         onScreenSwitch(_uiState.value)
+
+        val myBlackChips = _uiState.value.cauldron.mapNotNull { it.ingredient }.count { it is Butterfly }
+        repository.updateBlackChips(roomId, playerId, myBlackChips)
+
         repository.updatePlayerStatus(roomId, playerId, true)
     }
 

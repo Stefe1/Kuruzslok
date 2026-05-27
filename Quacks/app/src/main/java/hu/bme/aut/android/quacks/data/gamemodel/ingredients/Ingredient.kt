@@ -38,5 +38,3 @@ interface EvaluateRule<T : Ingredient> : IngredientRule<T> {
     ): RewardsState
 }
 
-
-

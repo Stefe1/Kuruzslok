@@ -10,4 +10,5 @@ data class PlayerData(
     val startingPosition: Int = 0,
     val ratBonus: Int = 1,
     val rubies: Int = 1,
+    val blackChips: Int = 0
 )

@@ -70,11 +70,11 @@ fun RewardsBook(modifier: Modifier = Modifier, butterflyRewards: List<Evaluation
                     Spacer(modifier = Modifier.fillMaxWidth(0.2f))
                     Column(modifier = Modifier.fillMaxWidth().fillMaxHeight()) {
                         MedievalText(inputString = "Ghost Rewards", fontSize = 40)
-                        if (butterflyRewards.isNotEmpty()){
+                        if (ghostRewards.isNotEmpty()){
                             LazyColumn(modifier= Modifier.fillMaxWidth().fillMaxHeight()
                             ) {
                                 items(ghostRewards.size) {
-                                    Reward(modifier= Modifier.fillMaxHeight(0.2f), reward = ghostRewards[it])
+                                    Reward(modifier= Modifier.fillMaxHeight(0.1f), reward = ghostRewards[it])
                                 }
                             }
                         }

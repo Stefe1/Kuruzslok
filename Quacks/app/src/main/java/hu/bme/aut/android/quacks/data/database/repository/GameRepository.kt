@@ -30,11 +30,11 @@ class GameRepository {
                 hostUid to PlayerData(name = hostName, masterBag = listOf(
                     IngredientEntity("Mushroom", 1),
                     IngredientEntity("Spider", 1),
-                    IngredientEntity("Spider", 1),
-                    IngredientEntity("Mandrake", 1),
-                    IngredientEntity("Mandrake", 2),
-                    IngredientEntity("Mandrake", 1),
-                    IngredientEntity("Mandrake", 4),
+                    IngredientEntity("Ghost", 1),
+                    IngredientEntity("Ghost", 1),
+                    IngredientEntity("Ghost", 2),
+                    IngredientEntity("Ghost", 1),
+                    IngredientEntity("Ghost", 4),
                     IngredientEntity("White", 2),
                     IngredientEntity("White", 3),
                 ))
@@ -76,6 +76,23 @@ class GameRepository {
 
         playerRef.updateChildren(updates)
     }
+
+    fun addScore(roomId: String, playerId: String, amountToAdd: Int) {
+        val playerRef = database.child("rooms").child(roomId).child("players").child(playerId)
+        val updates = mapOf(
+            "score" to ServerValue.increment(amountToAdd.toLong())
+        )
+        playerRef.updateChildren(updates)
+    }
+
+    fun addStartingPosition(roomId: String, playerId: String, amountToAdd: Int) {
+        val playerRef = database.child("rooms").child(roomId).child("players").child(playerId)
+        val updates = mapOf(
+            "startingPosition" to ServerValue.increment(amountToAdd.toLong())
+        )
+        playerRef.updateChildren(updates)
+    }
+
     fun increaseRoundCount(roomId: String, playerId: String, value: Int) {
         val roomRef = database.child("rooms").child(roomId)
 

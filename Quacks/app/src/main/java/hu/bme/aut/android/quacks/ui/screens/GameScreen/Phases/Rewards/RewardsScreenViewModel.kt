@@ -64,8 +64,9 @@ class RewardsScreenViewModel(
                         }
 
                         if ( !isEvaluated) {
-                            evaluateRewards(room.players)
                             isEvaluated = true
+                            evaluateRewards(room.players)
+
                         }
                     }
                 }

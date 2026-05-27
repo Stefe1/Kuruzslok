@@ -3,6 +3,7 @@ package hu.bme.aut.android.quacks.factory
 import hu.bme.aut.android.quacks.data.database.entity.GameConfig
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Butterfly
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Ghost
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.GhostRuleSet1
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Ingredient
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.IngredientRule
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Mandrake
@@ -47,7 +48,10 @@ object RuleFactory {
             "SET_1" -> SpiderRuleSet1()
             else -> SpiderRuleSet1()
         }
-
+        rules[Ghost::class] = when (config.ghostSet) {
+            "SET_1" -> GhostRuleSet1()
+            else -> GhostRuleSet1()
+        }
         return rules
     }
 

@@ -65,6 +65,20 @@ class CauldronScreenViewModel(
                         val isPullingPhase = room.status == "PULLING"
 
                         if (isPullingPhase && !isBagInitialized) {
+                            val actualStartPos = myPlayerData.startingPosition + myPlayerData.ratBonus
+                            _uiState.update { currentState ->
+                                currentState.copy(
+                                    startingPosition = myPlayerData.startingPosition,
+                                    ratBonus = myPlayerData.ratBonus,
+                                    currentPosition = actualStartPos
+                                )
+                            }
+
+                            repository.updatePlayerPosition(
+                                roomId = roomId,
+                                playerId = playerId,
+                                newPosition = actualStartPos
+                            )
                             startRound()
                             isBagInitialized = true
                         }

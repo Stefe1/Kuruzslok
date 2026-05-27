@@ -1,0 +1,106 @@
+package hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Rewards
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.google.firebase.Firebase
+import com.google.firebase.auth.auth
+import hu.bme.aut.android.quacks.data.database.entity.IngredientEntity
+import hu.bme.aut.android.quacks.data.database.entity.PlayerData
+import hu.bme.aut.android.quacks.data.database.repository.GameRepository
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.EvaluateRule
+import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Ingredient
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.IngredientRule
+import hu.bme.aut.android.quacks.data.gamemodel.phases.rewards.RewardsState
+import hu.bme.aut.android.quacks.factory.BoardFactory.generateEmptyBoard
+import hu.bme.aut.android.quacks.factory.RuleFactory
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlin.collections.map
+import kotlin.reflect.KClass
+
+class RewardsScreenViewModel(
+    private val repository: GameRepository = GameRepository(),
+    private val gameState: LocalGameState,
+    private val roomId: String,
+) : ViewModel() {
+
+    private val _uiState = MutableStateFlow(RewardsState())
+    val uiState = _uiState.asStateFlow()
+
+    private var activeRules: Map<KClass<out Ingredient>, IngredientRule<out Ingredient>> = emptyMap()
+
+    private val playerId = Firebase.auth.currentUser?.uid ?: throw Exception("No user logged in")
+
+    private var isEvaluated = false
+
+    private val isReady = MutableStateFlow(false)
+
+    val _uiIsReady = isReady.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+
+            repository.observeRoom(roomId).collect { room ->
+                if (room != null) {
+                    if (activeRules.isEmpty()){
+                        activeRules= RuleFactory.buildRules(room.gameConfig)
+                    }
+                    val myPlayerData = room.players[playerId]
+                    if (myPlayerData != null) {
+                        isReady.update { myPlayerData.ready }
+
+                        val isEveryoneReady = room.players.values.all { it.ready }
+
+                        if (isEveryoneReady && room.hostId==playerId) {
+                            repository.updateRoomStatus(roomId, "PULLING")
+                            room.players.forEach { string, data ->  repository.updatePlayerStatus(roomId, string, false)}
+                        }
+
+                        if ( !isEvaluated) {
+                            evaluateRewards(room.players)
+                            isEvaluated = true
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+
+    private fun evaluateRewards(allPlayers: Map<String, PlayerData>) {
+
+        var accumulatedRewards = RewardsState()
+
+        gameState.evalFunctions.forEach { ingredient ->
+            val rule = activeRules[ingredient::class]
+
+            if (rule is EvaluateRule<*>) {
+                @Suppress("UNCHECKED_CAST")
+                val evalRule = rule as EvaluateRule<Ingredient>
+
+
+                accumulatedRewards = evalRule.evaluateAtEnd(
+                    state = gameState,
+                    ingredient = ingredient,
+                    repository = repository,
+                    roomId = roomId,
+                    playerId = playerId,
+                    allPlayers = allPlayers,
+                    currentRewards = accumulatedRewards
+                )
+            }
+        }
+
+
+        _uiState.value = accumulatedRewards
+    }
+
+    fun changePlayerToReady(){
+        repository.updatePlayerStatus(roomId, playerId, true)
+    }
+
+
+}

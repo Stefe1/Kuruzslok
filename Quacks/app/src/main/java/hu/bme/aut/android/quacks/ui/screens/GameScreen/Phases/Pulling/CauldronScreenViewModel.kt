@@ -21,6 +21,7 @@ import kotlin.reflect.KClass
 class CauldronScreenViewModel(
     private val repository: GameRepository = GameRepository(),
     private val roomId: String,
+    private val onScreenSwitch: (LocalGameState)-> Unit
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(LocalGameState())
@@ -109,6 +110,7 @@ class CauldronScreenViewModel(
     }
 
     fun changePlayerToReady(){
+        onScreenSwitch(_uiState.value)
         repository.updatePlayerStatus(roomId, playerId, true)
     }
 
@@ -162,4 +164,6 @@ class CauldronScreenViewModel(
             )
         }
     }
+
+
 }

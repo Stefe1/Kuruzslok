@@ -15,7 +15,7 @@ kotlinxSerializationCore = "1.9.0"
 ycharts = "2.1.0"
 lifecycleVersion = "2.9.4"
 
-ksp = "2.2.10-2.0.2"
+ksp = "2.2.20-2.0.3"
 room = "2.8.2"
 
 [libraries]

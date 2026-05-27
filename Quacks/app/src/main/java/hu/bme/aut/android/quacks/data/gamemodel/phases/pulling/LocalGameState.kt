@@ -7,7 +7,7 @@ data class LocalGameState(
     val remotePlayerData: PlayerData = PlayerData(), // A netes adat
     val currentBag: List<Ingredient> = emptyList(),  // A jelenlegi (kevert) zsák
     val pendingChoices: List<DisplayChoice>? = null,// A felugró ablakhozÍ
-    val evalFunctions: List<Ingredient>? = null,
+    val evalFunctions: List<Ingredient> = emptyList(),
     val cauldron: List<Field> = emptyList(), // A letett zsetonok listája
     val startingPosition: Int =0,
     val ratBonus: Int = 1,

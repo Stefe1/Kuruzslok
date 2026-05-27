@@ -7,4 +7,7 @@ data class PlayerData(
 
     val currentPosition: Int = 0,
     val masterBag: List<IngredientEntity> = emptyList(),
+    val startingPosition: Int = 0,
+    val ratBonus: Int = 1,
+    val rubies: Int = 1,
 )

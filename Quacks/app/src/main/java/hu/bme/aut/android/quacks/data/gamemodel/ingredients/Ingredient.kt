@@ -1,6 +1,10 @@
 package hu.bme.aut.android.quacks.data.gamemodel.ingredients
 
+import hu.bme.aut.android.quacks.data.database.entity.PlayerData
+import hu.bme.aut.android.quacks.data.database.repository.GameRepository
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
+import hu.bme.aut.android.quacks.data.gamemodel.phases.rewards.EvaluationReward
+import hu.bme.aut.android.quacks.data.gamemodel.phases.rewards.RewardsState
 
 
 sealed interface Ingredient { val value: Int }
@@ -23,5 +27,14 @@ interface IngredientRule<T : Ingredient> {
 
 
 interface EvaluateRule<T : Ingredient> : IngredientRule<T> {
-    fun evaluateAtEnd(state: LocalGameState, ingredient: T): LocalGameState
+    fun evaluateAtEnd(
+        state: LocalGameState,
+        ingredient: T,
+        repository: GameRepository,
+        roomId: String,
+        playerId: String,
+        allPlayers: Map<String, PlayerData>,
+        currentRewards: RewardsState // <-- ÚJ PARAMÉTER: Az eddig összegyűlt jutalmak
+    ): RewardsState
 }
+

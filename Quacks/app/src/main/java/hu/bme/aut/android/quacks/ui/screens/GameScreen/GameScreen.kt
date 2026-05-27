@@ -7,6 +7,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Pulling.CauldronScreen
 import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.DeathScreen
 import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Pulling.CauldronScreenViewModel
+import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Rewards.RewardsScreen
+import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Rewards.RewardsScreenViewModel
 
 @Composable
 fun GameScreen(backButton: ()-> Unit, continueButton: ()-> Unit, roomId: String, viewModel: GameViewModel = viewModel{ GameViewModel(roomId = roomId) }){
@@ -15,11 +17,16 @@ fun GameScreen(backButton: ()-> Unit, continueButton: ()-> Unit, roomId: String,
 
     when(state.status){
         "PULLING" -> {
-            val cauldronViewModel: CauldronScreenViewModel = viewModel(key = "cauldron_$roomId") {
-                CauldronScreenViewModel(roomId = roomId)
+             val cauldronViewModel = viewModel(key = "cauldron_$roomId") {
+                CauldronScreenViewModel(roomId = roomId, onScreenSwitch = {viewModel.gameState=it})
             }
             CauldronScreen(viewModel = cauldronViewModel)
         }
-        "REWARDS" -> DeathScreen(roomId)
+        "REWARDS" -> {
+            val rewardsViewModel: RewardsScreenViewModel = viewModel(key = "rewards_$roomId") {
+                RewardsScreenViewModel(roomId = roomId, gameState = viewModel.gameState)
+            }
+            RewardsScreen(viewModel = rewardsViewModel)
+        }
     }
 }

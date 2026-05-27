@@ -3,6 +3,7 @@ package hu.bme.aut.android.quacks.data.database.repository
 import com.google.firebase.Firebase
 import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
+import com.google.firebase.database.ServerValue
 import com.google.firebase.database.ValueEventListener
 import com.google.firebase.database.database
 import hu.bme.aut.android.quacks.data.database.entity.GameConfig
@@ -28,8 +29,8 @@ class GameRepository {
             players = mapOf(
                 hostUid to PlayerData(name = hostName, masterBag = listOf(
                     IngredientEntity("Mushroom", 1),
-                    IngredientEntity("White", 1),
-                    IngredientEntity("White", 1),
+                    IngredientEntity("Spider", 1),
+                    IngredientEntity("Spider", 1),
                     IngredientEntity("Mandrake", 1),
                     IngredientEntity("Mandrake", 2),
                     IngredientEntity("Mandrake", 1),
@@ -63,6 +64,17 @@ class GameRepository {
 
     fun leaveRoom(roomId: String, playerUid: String) {
         database.child("rooms").child(roomId).child("players").child(playerUid).removeValue()
+    }
+
+    fun addRubies(roomId: String, playerId: String, amountToAdd: Int) {
+        val playerRef = database.child("rooms").child(roomId).child("players").child(playerId)
+
+        // A ServerValue.increment garantálja, hogy sosem írják felül egymást a pókok!
+        val updates = mapOf(
+            "rubies" to ServerValue.increment(amountToAdd.toLong())
+        )
+
+        playerRef.updateChildren(updates)
     }
 
     fun observeRoom(roomId: String): Flow<Room?> = callbackFlow {
@@ -119,5 +131,6 @@ class GameRepository {
         val roomRef = database.child("rooms").child(roomId)
         roomRef.child("status").setValue(newStatus)
     }
+
 
 }

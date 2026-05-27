@@ -82,38 +82,3 @@ fun PopUpPreview(){
     )
 }
 
-@Composable
-fun WarningPopUp(modifier: Modifier = Modifier, warningContents: @Composable ()-> Unit
-){
-
-    Column(modifier = modifier) {
-
-        Box(modifier = Modifier.fillMaxWidth().fillMaxHeight(),){
-            Image(painter = painterResource(id=R.drawable.tabla), contentDescription = "a Button",
-                contentScale = ContentScale.FillBounds,
-                modifier = Modifier.fillMaxSize())
-            Column(modifier = Modifier.fillMaxWidth().fillMaxHeight(), verticalArrangement = Arrangement.Center) {
-
-                Row(modifier = Modifier.fillMaxWidth().fillMaxHeight(0.7f).padding(start = 60.dp, end = 60.dp,top = 20.dp, bottom = 20.dp),
-                    horizontalArrangement = Arrangement.Start)
-                {
-                    warningContents()
-                }
-            }
-
-        }
-
-    }
-}
-
-@Preview
-@Composable
-fun WarningPopUpPreview(){
-    WarningPopUp(){
-        Column(modifier = Modifier.fillMaxWidth().fillMaxHeight(), horizontalAlignment = Alignment.CenterHorizontally) {
-            MedievalText(inputString = "valami")
-            Spacer(modifier = Modifier.height(20.dp))
-            MedievalText(inputString = "valami")
-        }
-    }
-}

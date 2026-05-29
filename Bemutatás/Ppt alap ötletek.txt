@@ -1,0 +1,12 @@
+1. slide/beszéd téma
+Saját motiváció
+2. 
+Játék nagyon rövid bemutatása
+3.
+Hozzávalók bemutatása ( csoportokba lehet őket szedni)
+4.
+Egy-egy forduló bemutatása.
+Itt a gyógyital főzési fázisnál pl menő lenne belerakni egy képet a mezőről.
+5.
+Alkalmazott technológiák.
+Felhasználói felületre ugye compose és amikor mondod azt, hogy dekleratív tulajdonsága miatt a különböző szabályrendszerek által megkövetelt egyéni elementeket is képes voltam egy helyen létrehozni és erre példa képként jó lenne berakni a kék popuppot.

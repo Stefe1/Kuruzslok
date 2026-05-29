@@ -10,6 +10,7 @@ import hu.bme.aut.android.quacks.data.database.entity.GameConfig
 import hu.bme.aut.android.quacks.data.database.entity.IngredientEntity
 import hu.bme.aut.android.quacks.data.database.entity.PlayerData
 import hu.bme.aut.android.quacks.data.database.entity.Room
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Ingredient
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
@@ -172,6 +173,14 @@ class GameRepository {
     fun updateRoomStatus(roomId: String, newStatus: String) {
         val roomRef = database.child("rooms").child(roomId)
         roomRef.child("status").setValue(newStatus)
+    }
+
+    fun addIngredientToMasterBag(roomId: String, playerId: String, masterBag: List<IngredientEntity>) {
+        val playerRef = database.child("rooms").child(roomId).child("players").child(playerId)
+        val updates = mapOf(
+            "masterBag" to masterBag
+        )
+        playerRef.updateChildren(updates)
     }
 
 

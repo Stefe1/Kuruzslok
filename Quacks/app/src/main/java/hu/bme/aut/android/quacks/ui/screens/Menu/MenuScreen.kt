@@ -30,7 +30,7 @@ fun MenuScreen(singlePlayer: ()-> Unit, multiPlayer: ()-> Unit){
         Column(modifier = Modifier.fillMaxSize().padding(top = 70.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center) {
-            MedievalButton(inputString = "Start a single player game",
+            MedievalButton(inputString = "Host a multiplayer game",
                 modifier = Modifier.width(500.dp).height(80.dp),
                 fontSize=40, onClick = {singlePlayer()})
             Spacer(modifier = Modifier.height(10.dp))

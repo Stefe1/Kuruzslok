@@ -1,6 +1,7 @@
 package hu.bme.aut.android.quacks.data.gamemodel.ingredients
 
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
+import hu.bme.aut.android.quacks.data.gamemodel.phases.shopping.ShopItem
 import kotlin.math.min
 
 
@@ -28,6 +29,14 @@ class MushroomRuleSet1 : IngredientRule<Mushroom> {
         return currentState.copy(
             currentPosition = newPosition,
             cauldron = newCauldron
+        )
+    }
+
+    override fun getShopItems(): List<ShopItem> {
+        return listOf(
+            ShopItem(ingredient = Mushroom(value = 1), cost = 6),
+            ShopItem(ingredient = Mushroom(value = 2), cost = 10),
+            ShopItem(ingredient = Mushroom(value = 4), cost = 16)
         )
     }
 }

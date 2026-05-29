@@ -58,8 +58,7 @@ class RewardsScreenViewModel(
 
                             room.players.forEach { string, data ->  repository.updatePlayerStatus(roomId, string, false)}
 
-                            repository.updateRoomStatus(roomId, "PULLING")
-                            repository.increaseRoundCount(roomId, playerId,room.round+1)
+                            repository.updateRoomStatus(roomId, "SHOP")
 
                         }
 

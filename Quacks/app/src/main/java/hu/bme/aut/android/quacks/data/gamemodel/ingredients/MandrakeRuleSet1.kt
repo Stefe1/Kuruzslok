@@ -3,6 +3,7 @@ package hu.bme.aut.android.quacks.data.gamemodel.ingredients
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.DisplayChoice
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.Enum.ContentType
+import hu.bme.aut.android.quacks.data.gamemodel.phases.shopping.ShopItem
 import kotlin.math.min
 
 class MandrakeRuleSet1 : IngredientRule<Mandrake> {
@@ -47,6 +48,14 @@ class MandrakeRuleSet1 : IngredientRule<Mandrake> {
             currentPosition = newPosition,
             cauldron = newCauldron,
             pendingChoices = if(choices.isEmpty()) null else choices
+        )
+    }
+
+    override fun getShopItems(): List<ShopItem> {
+        return listOf(
+            ShopItem(ingredient = Mandrake(value = 1), cost = 8),
+            ShopItem(ingredient = Mandrake(value = 2), cost = 12),
+            ShopItem(ingredient = Mandrake(value = 4), cost = 18)
         )
     }
 }

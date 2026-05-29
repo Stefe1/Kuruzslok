@@ -1,4 +1,4 @@
-package hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases
+package hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Shop
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -16,11 +16,13 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import hu.bme.aut.android.quacks.R
+import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
 import hu.bme.aut.android.quacks.ui.components.Board
 import hu.bme.aut.android.quacks.ui.components.MedievalButton
+import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Rewards.RewardsScreenViewModel
 
 @Composable
-fun ShopScreen(roomId : String){
+fun ShopScreen(viewModel: ShopScreenViewModel){
     Box(){
         Image(painter = painterResource(id=R.drawable.tent), contentDescription = "a Button",
             contentScale = ContentScale.FillBounds,
@@ -45,5 +47,5 @@ fun ShopScreen(roomId : String){
 )
 @Composable
 fun ShopScreenPreview(){
-    ShopScreen("")
+    ShopScreen(viewModel = ShopScreenViewModel(gameState = LocalGameState(), roomId = "123"))
 }

@@ -83,6 +83,8 @@ fun Board(width: Int = 700, height: Int = 440,icon: Painter, namePlateText: Stri
     }
 }
 
+
+
 @Preview
 @Composable
 fun BoardPreview(){

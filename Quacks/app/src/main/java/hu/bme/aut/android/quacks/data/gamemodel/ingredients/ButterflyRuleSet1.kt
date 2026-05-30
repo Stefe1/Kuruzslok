@@ -7,6 +7,7 @@ import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
 import hu.bme.aut.android.quacks.data.gamemodel.phases.rewards.EvaluationReward
 import hu.bme.aut.android.quacks.data.gamemodel.phases.rewards.RewardsState
 import hu.bme.aut.android.quacks.data.gamemodel.phases.shopping.ShopItem
+import hu.bme.aut.android.quacks.data.gamemodel.phases.shopping.ShoppingList
 import kotlin.math.min
 
 class ButterflyRuleSet1 : EvaluateRule<Butterfly> {
@@ -106,10 +107,10 @@ class ButterflyRuleSet1 : EvaluateRule<Butterfly> {
         )
     }
 
-    override fun getShopItems(): List<ShopItem> {
-        return listOf(
-            ShopItem(ingredient = Butterfly(value = 1), cost = 10),
-        )
+    override fun getShopItems(): ShoppingList {
+        return ShoppingList(name = "butterfly", set = "set_1", shoppingItems = listOf(
+            ShopItem(ingredient = Butterfly(value = 1), cost = 10)
+        ))
     }
 
 }

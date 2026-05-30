@@ -44,11 +44,7 @@ fun IngredientsScreen(back: ()-> Unit, continueButton: (GameConfig)-> Unit, view
                 width = 500, height = 250,
                 namePlateLeft = {viewModel.decreaseSetValue()},
                 namePlateRight = {viewModel.increaseSetValue()},
-                description = " If you draw a blue 1-chip from your bag and have to \n" +
-                        "place it on a ruby field, you immediately receive 1 victory point. You \n" +
-                        "receive 2 victory points for a 2-chip and even 4 victory points for a 4\n" +
-                        "chip, which you immediately record on the scoring track."
-                ,
+                description = "${ingredientList.get(choosenIngredient).name}_${ingredientList.get(choosenIngredient).set}",
                 topBoardLeft = {viewModel.decreaseChoosenIngredient()},
                 topBoardRight = {viewModel.increaseChoosenIngredient()},
                 boardButtonsAllowed = setValue==5 &&

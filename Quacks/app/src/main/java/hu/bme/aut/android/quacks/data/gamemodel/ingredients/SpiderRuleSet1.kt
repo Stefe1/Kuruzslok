@@ -7,6 +7,7 @@ import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
 import hu.bme.aut.android.quacks.data.gamemodel.phases.rewards.EvaluationReward
 import hu.bme.aut.android.quacks.data.gamemodel.phases.rewards.RewardsState
 import hu.bme.aut.android.quacks.data.gamemodel.phases.shopping.ShopItem
+import hu.bme.aut.android.quacks.data.gamemodel.phases.shopping.ShoppingList
 import kotlin.math.min
 
 class SpiderRuleSet1 : EvaluateRule<Spider> {
@@ -70,12 +71,13 @@ class SpiderRuleSet1 : EvaluateRule<Spider> {
         return currentRewards
     }
 
-    override fun getShopItems(): List<ShopItem> {
-        return listOf(
+
+    override fun getShopItems(): ShoppingList {
+        return ShoppingList(name = "spider", set = "SET_1", shoppingItems = listOf(
             ShopItem(ingredient = Spider(value = 1), cost = 4),
             ShopItem(ingredient = Spider(value = 2), cost = 8),
             ShopItem(ingredient = Spider(value = 4), cost = 14)
-        )
+        ))
     }
 
 }

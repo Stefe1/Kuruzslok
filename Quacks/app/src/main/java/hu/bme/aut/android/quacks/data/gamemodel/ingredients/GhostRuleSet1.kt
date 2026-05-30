@@ -7,6 +7,7 @@ import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
 import hu.bme.aut.android.quacks.data.gamemodel.phases.rewards.EvaluationReward
 import hu.bme.aut.android.quacks.data.gamemodel.phases.rewards.RewardsState
 import hu.bme.aut.android.quacks.data.gamemodel.phases.shopping.ShopItem
+import hu.bme.aut.android.quacks.data.gamemodel.phases.shopping.ShoppingList
 import kotlin.math.min
 
 class GhostRuleSet1 : EvaluateRule<Ghost> {
@@ -96,10 +97,10 @@ class GhostRuleSet1 : EvaluateRule<Ghost> {
             ghostRewards = currentRewards.ghostRewards + newRewards
         )
     }
-    override fun getShopItems(): List<ShopItem> {
-        return listOf(
-            ShopItem(ingredient = Mushroom(value = 1), cost = 9)
-        )
+    override fun getShopItems(): ShoppingList {
+        return ShoppingList(name = "ghost", set = "SET_1", shoppingItems = listOf(
+            ShopItem(ingredient = Ghost(value = 1), cost = 9)
+        ))
     }
 
 }

@@ -1,6 +1,8 @@
 package hu.bme.aut.android.quacks.data.gamemodel.ingredients
 
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
+import hu.bme.aut.android.quacks.data.gamemodel.phases.shopping.ShopItem
+import hu.bme.aut.android.quacks.data.gamemodel.phases.shopping.ShoppingList
 import kotlin.math.min
 
 class WhiteSet1Rule : IngredientRule<White> {
@@ -24,5 +26,9 @@ class WhiteSet1Rule : IngredientRule<White> {
             whitePoints = newWhitePoints,
             exploded = newWhitePoints > 7
         )
+    }
+
+    override fun getShopItems(): ShoppingList {
+        return ShoppingList(name = "spider", set = "SET_1", shoppingItems = listOf())
     }
 }

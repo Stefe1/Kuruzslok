@@ -1,6 +1,8 @@
 package hu.bme.aut.android.quacks.data.gamemodel.ingredients
 
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
+import hu.bme.aut.android.quacks.data.gamemodel.phases.shopping.ShopItem
+import hu.bme.aut.android.quacks.data.gamemodel.phases.shopping.ShoppingList
 import kotlin.math.min
 
 
@@ -22,5 +24,11 @@ class PumpkinSet1Rule : IngredientRule<Pumpkin> {
             currentPosition = newPosition,
             cauldron = newCauldron
         )
+    }
+
+
+
+    override fun getShopItems(): ShoppingList {
+        return ShoppingList(name = "pumpkin", set = "SET_1", shoppingItems = listOf(ShopItem(ingredient = Pumpkin(value = 1), cost = 3)))
     }
 }

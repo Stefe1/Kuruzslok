@@ -6,6 +6,7 @@ import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
 import hu.bme.aut.android.quacks.data.gamemodel.phases.rewards.EvaluationReward
 import hu.bme.aut.android.quacks.data.gamemodel.phases.rewards.RewardsState
 import hu.bme.aut.android.quacks.data.gamemodel.phases.shopping.ShopItem
+import hu.bme.aut.android.quacks.data.gamemodel.phases.shopping.ShoppingList
 
 
 sealed interface Ingredient { val value: Int }
@@ -25,7 +26,7 @@ data class Mandrake(override val value: Int) : Ingredient
 interface IngredientRule<T : Ingredient> {
     fun execute(currentState: LocalGameState, ingredient: T): LocalGameState
 
-    fun getShopItems(): List<ShopItem>
+    fun getShopItems(): ShoppingList
 }
 
 

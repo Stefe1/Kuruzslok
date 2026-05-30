@@ -4,6 +4,7 @@ import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.DisplayChoice
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.Enum.ContentType
 import hu.bme.aut.android.quacks.data.gamemodel.phases.shopping.ShopItem
+import hu.bme.aut.android.quacks.data.gamemodel.phases.shopping.ShoppingList
 import hu.bme.aut.android.quacks.factory.IconFactory
 import kotlin.math.min
 
@@ -63,11 +64,13 @@ class SkullSet1Rule : IngredientRule<Skull> {
         )
     }
 
-    override fun getShopItems(): List<ShopItem> {
-        return listOf(
+
+
+    override fun getShopItems(): ShoppingList {
+        return ShoppingList(name = "skull", set = "SET_1", shoppingItems = listOf(
             ShopItem(ingredient = Skull(value = 1), cost = 5),
             ShopItem(ingredient = Skull(value = 2), cost = 10),
             ShopItem(ingredient = Skull(value = 4), cost = 19)
-        )
+        ))
     }
 }

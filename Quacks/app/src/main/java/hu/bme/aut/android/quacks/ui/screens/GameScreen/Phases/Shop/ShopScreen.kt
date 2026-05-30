@@ -62,7 +62,10 @@ fun ShopScreen(viewModel: ShopScreenViewModel){
             ShoppingBoard(
                 ingredient = currentShopItem.ingredient,
                 namePlateText = currentShopList.name,
-                description = "${currentShopList.name}_${currentShopList.set}",
+                description = "In phase B), you receive a ruby for every green chip \n" +
+                        "(irrespective of its value) that was drawn last or next to last. You do not \n" +
+                        "receive any rubies for any green chips that are not on the last or next to \n" +
+                        "last field. ",
                 namePlateLeft = { viewModel.decreaseListIndex() },
                 namePlateRight = { viewModel.increaseListIndex() },
                 boardLeft = { viewModel.decreaseVarietyIndex() },

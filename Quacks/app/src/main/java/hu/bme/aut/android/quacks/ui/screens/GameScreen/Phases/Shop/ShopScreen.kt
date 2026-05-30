@@ -6,7 +6,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -25,7 +27,9 @@ import hu.bme.aut.android.quacks.ui.components.Board
 import hu.bme.aut.android.quacks.ui.components.Flask
 import hu.bme.aut.android.quacks.ui.components.MedievalBoard
 import hu.bme.aut.android.quacks.ui.components.MedievalButton
+import hu.bme.aut.android.quacks.ui.components.MedievalText
 import hu.bme.aut.android.quacks.ui.components.ShoppingBoard
+import hu.bme.aut.android.quacks.ui.components.WarningPopUp
 import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Rewards.RewardsScreenViewModel
 
 @Composable
@@ -48,7 +52,7 @@ fun ShopScreen(viewModel: ShopScreenViewModel){
                 inputString = "Purchase",
                 modifier = Modifier.width(150.dp).height(80.dp),
                 fontSize=40,
-                isEnabled = currentShopItem.cost <= state.budget
+                isEnabled = currentShopItem.cost <= state.budget&& !state.isReady
             ) {
                 viewModel.purchaseIngredient()
             }
@@ -81,6 +85,14 @@ fun ShopScreen(viewModel: ShopScreenViewModel){
         }
         Row(modifier = Modifier.fillMaxSize().padding(end = 10.dp), verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.End) {
             MedievalBoard(modifier = Modifier.width(100.dp).height(100.dp), fontSize=20, inputString = "Budget: ${state.budget}")
+        }
+        Row(modifier = Modifier.fillMaxSize().padding(start = 10.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
+            if (state.isReady){
+                WarningPopUp ( modifier = Modifier.fillMaxWidth(0.7f).fillMaxHeight(0.7f)){
+                    MedievalText("You have to wait until the others finish their round")
+                }
+            }
+
         }
     }
 }

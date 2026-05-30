@@ -125,14 +125,15 @@ class ShopScreenViewModel(
 
     fun purchaseIngredient() {
         val currentState = _uiState.value
-        val ingredient = currentState.shopInventory[currentState.uiIndex].shoppingItems[currentState.uiVarietyIndex].ingredient
+        val shopItem = currentState.shopInventory[currentState.uiIndex].shoppingItems[currentState.uiVarietyIndex]
+
 
         val newIngredientEntity = IngredientEntity(
-            type = ingredient::class.simpleName ?: "",
-            value = ingredient.value
+            type = shopItem.ingredient::class.simpleName ?: "",
+            value = shopItem.ingredient.value
         )
 
-        _uiState.update {it.copy(budget = it.budget - ingredient.value)}
+        _uiState.update {it.copy(budget = it.budget - shopItem.cost)}
 
         repository.addIngredientToMasterBag(roomId, playerId, newIngredientEntity)
 

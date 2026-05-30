@@ -9,10 +9,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -24,70 +22,110 @@ import hu.bme.aut.android.quacks.R
 import hu.bme.aut.android.quacks.data.gamemodel.phases.rewards.EvaluationReward
 
 @Composable
-fun RewardsBook(modifier: Modifier = Modifier, butterflyRewards: List<EvaluationReward> = emptyList(),
-                spiderRewards: List<EvaluationReward> = emptyList(),
-                ghostRewards: List<EvaluationReward> = emptyList(),
+fun RewardsBook(
+    modifier: Modifier = Modifier,
+    butterflyRewards: List<EvaluationReward> = emptyList(),
+    spiderRewards: List<EvaluationReward> = emptyList(),
+    ghostRewards: List<EvaluationReward> = emptyList(),
 ){
-
     Column(modifier = modifier) {
-
-        Box(modifier = Modifier.fillMaxWidth().fillMaxHeight(),){
-            Image(painter = painterResource(id= R.drawable.rewards_book), contentDescription = "a Button",
+        Box(modifier = Modifier.fillMaxWidth().fillMaxHeight()){
+            Image(
+                painter = painterResource(id= R.drawable.rewards_book),
+                contentDescription = "Rewards Book Background",
                 contentScale = ContentScale.FillBounds,
-                modifier = Modifier.fillMaxSize())
-            Column(modifier = Modifier.fillMaxWidth().fillMaxHeight(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+                modifier = Modifier.fillMaxSize()
+            )
 
-                Row(modifier = Modifier.fillMaxWidth(0.8f).fillMaxHeight(0.85f),
-                    horizontalArrangement = Arrangement.Start)
-                {
-                    Column(modifier = Modifier.fillMaxWidth(0.5f).fillMaxHeight()) {
-                        MedievalText(inputString = "Spider Rewards", fontSize = 40)
-                        if (spiderRewards.isNotEmpty()){
-                            LazyColumn(modifier= Modifier.fillMaxWidth().fillMaxHeight(0.5f)
-                            ) {
-                                items(spiderRewards.size) {
-                                    Reward(modifier= Modifier.fillMaxHeight(0.2f), reward = spiderRewards[it])
+            Column(
+                modifier = Modifier.fillMaxSize(),
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth(0.80f)
+                        .fillMaxHeight(0.85f)
+                        .padding(top = 10.dp, bottom = 10.dp),
+                    horizontalArrangement = Arrangement.Center
+                ) {
+
+                    // --- BAL OLDALI LAP ---
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                            .padding(end = 24.dp)
+                    ) {
+
+
+
+                            // CSERE: LazyColumn helyett sima Column!
+
+
+                                Column(modifier = Modifier.fillMaxWidth().weight(1f)) {
+                                    MedievalText(inputString = "Spider Rewards", fontSize = 35) // Picit kisebb betűméret a címnek
+                                    if (spiderRewards.isNotEmpty()) {
+                                        // CSERE: A forEach végigmegy a listán görgetés nélkül
+                                        spiderRewards.forEach { rewardItem ->
+                                            // A fillMaxHeight(0.2f) helyett egy fix, kisebb magasságot adunk (vagy paddingot)
+                                            Reward(
+                                                modifier = Modifier.height(45.dp)
+                                                    .padding(vertical = 4.dp),
+                                                reward = rewardItem
+                                            )
+                                        }
+                                    }
+                                    else {
+                                        MedievalText("You got no rewards from spider tokens", fontSize = 24)
+                                    }
+                                }
+                            // CSERE: LazyColumn helyett sima Column!
+                            Column(modifier = Modifier.fillMaxWidth().weight(1f)) {
+                                MedievalText(inputString = "Butterfly Rewards", fontSize = 35)
+                                if (butterflyRewards.isNotEmpty()) {
+                                    butterflyRewards.forEach { rewardItem ->
+                                        Reward(
+                                            modifier = Modifier.height(45.dp)
+                                                .padding(vertical = 4.dp),
+                                            reward = rewardItem
+                                        )
+                                    }
+                                }
+                                else {
+                                MedievalText("You got no rewards from butterfly tokens", fontSize = 24, textAlign = androidx.compose.ui.text.style.TextAlign.Start)
                                 }
                             }
                         }
-                        else{
-                            MedievalText("You got no rewards from  spider tokens", fontSize = 30)
-                        }
-                        MedievalText(inputString = "Butterfly Rewards", fontSize = 40)
-                        if (butterflyRewards.isNotEmpty()){
-                            LazyColumn(modifier= Modifier.fillMaxWidth().fillMaxHeight()
-                            ) {
-                                items(butterflyRewards.size) {
-                                    Reward(modifier= Modifier.fillMaxHeight(0.2f), reward = butterflyRewards[it])
-                                }
-                            }
-                        }
-                        else{
-                            MedievalText("You got no rewards from butterfly tokens", fontSize = 30, textAlign = androidx.compose.ui.text.style.TextAlign.Start)
-                        }
 
-                    }
-                    Spacer(modifier = Modifier.fillMaxWidth(0.2f))
-                    Column(modifier = Modifier.fillMaxWidth().fillMaxHeight()) {
-                        MedievalText(inputString = "Ghost Rewards", fontSize = 40)
+
+                    Spacer(modifier = Modifier.weight(0.15f))
+
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                            .padding(start = 24.dp)
+                    ) {
+                        MedievalText(inputString = "Ghost Rewards", fontSize = 35)
+
                         if (ghostRewards.isNotEmpty()){
-                            LazyColumn(modifier= Modifier.fillMaxWidth().fillMaxHeight()
-                            ) {
-                                items(ghostRewards.size) {
-                                    Reward(modifier= Modifier.fillMaxHeight(0.1f), reward = ghostRewards[it])
+                            // CSERE: LazyColumn helyett sima Column!
+                            Column(modifier = Modifier.fillMaxWidth()) {
+                                ghostRewards.forEach { rewardItem ->
+                                    Reward(
+                                        modifier = Modifier.height(45.dp).padding(vertical = 4.dp),
+                                        reward = rewardItem
+                                    )
                                 }
                             }
-                        }
-
-                        else{
-                        MedievalText("You got no rewards from ghost tokens", fontSize = 30, textAlign = androidx.compose.ui.text.style.TextAlign.Start)
+                        } else {
+                            MedievalText("You got no rewards from ghost tokens", fontSize = 24, textAlign = androidx.compose.ui.text.style.TextAlign.Start)
                         }
                     }
                 }
             }
-
         }
-
     }
 }
 
@@ -98,5 +136,8 @@ fun RewardsBook(modifier: Modifier = Modifier, butterflyRewards: List<Evaluation
 )
 @Composable
 fun RewardsBookPreview(){
-    RewardsBook(modifier = Modifier.fillMaxWidth(), spiderRewards = listOf(EvaluationReward(1, R.drawable.rubint_nagy)))
+    RewardsBook(
+        modifier = Modifier.fillMaxWidth(),
+        spiderRewards = listOf(EvaluationReward(1, R.drawable.rubint_nagy))
+    )
 }

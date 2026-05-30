@@ -9,6 +9,8 @@ import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.DeathScreen
 import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Pulling.CauldronScreenViewModel
 import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Rewards.RewardsScreen
 import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Rewards.RewardsScreenViewModel
+import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Shop.ShopScreen
+import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Shop.ShopScreenViewModel
 
 @Composable
 fun GameScreen(backButton: ()-> Unit, continueButton: ()-> Unit, roomId: String, viewModel: GameViewModel = viewModel(key = roomId){ GameViewModel(roomId = roomId) }){
@@ -28,5 +30,12 @@ fun GameScreen(backButton: ()-> Unit, continueButton: ()-> Unit, roomId: String,
             }
             RewardsScreen(viewModel = rewardsViewModel)
         }
+        "SHOP" -> {
+            val shopViewModel: ShopScreenViewModel = viewModel(key = state.round.toString()) {
+                ShopScreenViewModel(roomId = roomId, gameState = viewModel.gameState)
+            }
+            ShopScreen(viewModel = shopViewModel)
+        }
     }
+
 }

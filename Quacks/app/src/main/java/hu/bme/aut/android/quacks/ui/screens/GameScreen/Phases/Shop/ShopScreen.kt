@@ -40,12 +40,3 @@ fun ShopScreen(viewModel: ShopScreenViewModel){
     }
 }
 
-@Preview(
-    name = "Landscape Mode",
-    showBackground = true,
-    device = "spec:parent=pixel_5,orientation=landscape"
-)
-@Composable
-fun ShopScreenPreview(){
-    ShopScreen(viewModel = ShopScreenViewModel(gameState = LocalGameState(), roomId = "123"))
-}

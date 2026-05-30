@@ -37,7 +37,7 @@ interface EvaluateRule<T : Ingredient> : IngredientRule<T> {
         roomId: String,
         playerId: String,
         allPlayers: Map<String, PlayerData>,
-        currentRewards: RewardsState // <-- ÚJ PARAMÉTER: Az eddig összegyűlt jutalmak
+        currentRewards: RewardsState
     ): RewardsState
 }
 

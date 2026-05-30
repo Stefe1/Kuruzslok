@@ -34,7 +34,7 @@ fun MenuScreen(singlePlayer: ()-> Unit, multiPlayer: ()-> Unit){
                 modifier = Modifier.width(500.dp).height(80.dp),
                 fontSize=40, onClick = {singlePlayer()})
             Spacer(modifier = Modifier.height(10.dp))
-            MedievalButton(inputString = "Start a multiplayer game", modifier = Modifier.width(500.dp).height(80.dp), fontSize=40, onClick = multiPlayer)
+            MedievalButton(inputString = "Join a multiplayer game", modifier = Modifier.width(500.dp).height(80.dp), fontSize=40, onClick = multiPlayer)
         }
     }
 }

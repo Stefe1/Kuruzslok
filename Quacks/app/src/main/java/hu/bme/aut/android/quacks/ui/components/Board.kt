@@ -69,7 +69,7 @@ fun Board(width: Int = 700, height: Int = 440,icon: Painter, namePlateText: Stri
                     Row(modifier = Modifier.fillMaxWidth().fillMaxHeight(0.8f).padding(start = 20.dp, end = 20.dp,top = 20.dp),
                         horizontalArrangement = Arrangement.Start)
                     {
-                        MedievalText(inputString = description)
+                        MedievalText(inputString = description, fontSize = 15, color = Color.White, )
                     }
                 }
 

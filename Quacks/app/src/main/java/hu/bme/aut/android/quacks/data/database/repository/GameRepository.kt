@@ -3,7 +3,10 @@ package hu.bme.aut.android.quacks.data.database.repository
 import com.google.firebase.Firebase
 import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
+import com.google.firebase.database.GenericTypeIndicator
+import com.google.firebase.database.MutableData
 import com.google.firebase.database.ServerValue
+import com.google.firebase.database.Transaction
 import com.google.firebase.database.ValueEventListener
 import com.google.firebase.database.database
 import hu.bme.aut.android.quacks.data.database.entity.GameConfig
@@ -175,12 +178,28 @@ class GameRepository {
         roomRef.child("status").setValue(newStatus)
     }
 
-    fun addIngredientToMasterBag(roomId: String, playerId: String, masterBag: List<IngredientEntity>) {
-        val playerRef = database.child("rooms").child(roomId).child("players").child(playerId)
-        val updates = mapOf(
-            "masterBag" to masterBag
-        )
-        playerRef.updateChildren(updates)
+    fun addIngredientToMasterBag(roomId: String, playerId: String, newIngredient: IngredientEntity) {
+        // Pontosan a játékos zsákjára mutatunk
+        val bagRef = database.child("rooms").child(roomId).child("players").child(playerId).child("masterBag")
+
+        // Firebase Tranzakció indítása
+        bagRef.runTransaction(object : Transaction.Handler {
+            override fun doTransaction(mutableData: MutableData): Transaction.Result {
+                val typeIndicator = object : GenericTypeIndicator<MutableList<IngredientEntity>>() {}
+                val currentBag = mutableData.getValue(typeIndicator) ?: mutableListOf()
+
+                currentBag.add(newIngredient)
+
+                mutableData.value = currentBag
+                return Transaction.success(mutableData)
+            }
+
+            override fun onComplete(error: DatabaseError?, committed: Boolean, currentData: DataSnapshot?) {
+                if (error != null) {
+                    println("Error while purchasing ingredient: ${error.message}")
+                }
+            }
+        })
     }
 
 

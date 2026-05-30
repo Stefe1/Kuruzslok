@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.firebase.Firebase
 import com.google.firebase.auth.auth
+import hu.bme.aut.android.quacks.data.database.entity.IngredientEntity
 import hu.bme.aut.android.quacks.data.database.entity.PlayerData
 import hu.bme.aut.android.quacks.data.database.repository.GameRepository
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.EvaluateRule
@@ -16,6 +17,7 @@ import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
 import hu.bme.aut.android.quacks.data.gamemodel.phases.rewards.RewardsState
 import hu.bme.aut.android.quacks.data.gamemodel.phases.shopping.ShopItem
 import hu.bme.aut.android.quacks.data.gamemodel.phases.shopping.ShoppingList
+import hu.bme.aut.android.quacks.data.gamemodel.phases.shopping.ShoppingState
 import hu.bme.aut.android.quacks.factory.RuleFactory
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -36,45 +38,39 @@ class ShopScreenViewModel(
 
     private val isReady = MutableStateFlow(false)
 
-    val _uiIsReady = isReady.asStateFlow()
+    private val _uiState = MutableStateFlow(ShoppingState())
+    val uiState = _uiState.asStateFlow()
 
-    private val _shopInventory = MutableStateFlow(listOf(ShoppingList(name = "mushroom", set = "SET_1", shoppingItems = listOf(ShopItem(ingredient = Mushroom(
-        value = 1
-    ), cost = 6)))))
-    val shopInventory = _shopInventory.asStateFlow()
-
-    private val _uiIndex = MutableStateFlow(0)
-    val uiIndex = _uiIndex.asStateFlow()
-
-    private val _uiVarietyIndex = MutableStateFlow(0)
-    val uiVarietyIndex = _uiVarietyIndex.asStateFlow()
+    private var initialized = false
 
     init {
         viewModelScope.launch {
-
             repository.observeRoom(roomId).collect { room ->
                 if (room != null) {
                     if (activeRules.isEmpty()){
                         activeRules = RuleFactory.buildRules(room.gameConfig)
 
-                        // AMINT MEGVANNAK A SZABÁLYOK, LEGENERÁLJUK A BOLTOT!
                         generateShopInventory()
+                        _uiState.update {
+                            it.copy(budget = gameState.cauldron[gameState.currentPosition].score)
+                        }
+                        initialized = true
                     }
+
                     val myPlayerData = room.players[playerId]
                     if (myPlayerData != null) {
-                        isReady.update { myPlayerData.ready }
+
+                        _uiState.update { it.copy(isReady = myPlayerData.ready) }
 
                         val isEveryoneReady = room.players.values.all { it.ready }
 
-                        if (isEveryoneReady && room.hostId==playerId&&room.status=="SHOP") {
-
-                            room.players.forEach { string, data ->  repository.updatePlayerStatus(roomId, string, false)}
-
+                        if (isEveryoneReady && room.hostId == playerId && room.status == "SHOP") {
+                            room.players.forEach { string, _ ->
+                                repository.updatePlayerStatus(roomId, string, false)
+                            }
                             repository.updateRoomStatus(roomId, "PULLING")
-                            repository.increaseRoundCount(roomId, playerId,room.round+1)
-
+                            repository.increaseRoundCount(roomId, playerId, room.round + 1)
                         }
-
                     }
                 }
             }
@@ -82,19 +78,33 @@ class ShopScreenViewModel(
     }
 
     fun increaseListIndex(){
-        _uiIndex.update { if (it < _shopInventory.value.size-1) it + 1 else 0 }
-        _uiVarietyIndex.update { 0 }
+        _uiState.update { currentState ->
+            val newIndex = if (currentState.uiIndex < currentState.shopInventory.size - 1) currentState.uiIndex + 1 else 0
+            currentState.copy(uiIndex = newIndex, uiVarietyIndex = 0)
+        }
     }
+
     fun decreaseListIndex(){
-        _uiIndex.update { if (it > 0) it - 1 else _shopInventory.value.size-1 }
-        _uiVarietyIndex.update { 0 }
+        _uiState.update { currentState ->
+            val newIndex = if (currentState.uiIndex > 0) currentState.uiIndex - 1 else currentState.shopInventory.size - 1
+            currentState.copy(uiIndex = newIndex, uiVarietyIndex = 0)
+        }
     }
 
     fun increaseVarietyIndex(){
-        _uiVarietyIndex.update { if (it < _shopInventory.value[_uiIndex.value].shoppingItems.size-1) it + 1 else 0 }
+        _uiState.update { currentState ->
+            val currentList = currentState.shopInventory[currentState.uiIndex].shoppingItems
+            val newVarietyIndex = if (currentState.uiVarietyIndex < currentList.size - 1) currentState.uiVarietyIndex + 1 else 0
+            currentState.copy(uiVarietyIndex = newVarietyIndex)
+        }
     }
+
     fun decreaseVarietyIndex(){
-        _uiVarietyIndex.update { if (it > 0) it - 1 else _shopInventory.value[_uiIndex.value].shoppingItems.size-1 }
+        _uiState.update { currentState ->
+            val currentList = currentState.shopInventory[currentState.uiIndex].shoppingItems
+            val newVarietyIndex = if (currentState.uiVarietyIndex > 0) currentState.uiVarietyIndex - 1 else currentList.size - 1
+            currentState.copy(uiVarietyIndex = newVarietyIndex)
+        }
     }
 
     private fun generateShopInventory() {
@@ -106,12 +116,26 @@ class ShopScreenViewModel(
             }
         }
 
-        // Frissítjük a UI-t!
-        _shopInventory.value = allItems
+        _uiState.update { it.copy(shopInventory = allItems) }
     }
 
     fun changePlayerToReady(){
         repository.updatePlayerStatus(roomId, playerId, true)
+    }
+
+    fun purchaseIngredient() {
+        val currentState = _uiState.value
+        val ingredient = currentState.shopInventory[currentState.uiIndex].shoppingItems[currentState.uiVarietyIndex].ingredient
+
+        val newIngredientEntity = IngredientEntity(
+            type = ingredient::class.simpleName ?: "",
+            value = ingredient.value
+        )
+
+        _uiState.update {it.copy(budget = it.budget - ingredient.value)}
+
+        repository.addIngredientToMasterBag(roomId, playerId, newIngredientEntity)
+
     }
 
 

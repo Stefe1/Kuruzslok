@@ -5,6 +5,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -21,36 +22,65 @@ import androidx.compose.ui.unit.dp
 import hu.bme.aut.android.quacks.R
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
 import hu.bme.aut.android.quacks.ui.components.Board
+import hu.bme.aut.android.quacks.ui.components.Flask
+import hu.bme.aut.android.quacks.ui.components.MedievalBoard
 import hu.bme.aut.android.quacks.ui.components.MedievalButton
 import hu.bme.aut.android.quacks.ui.components.ShoppingBoard
 import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Rewards.RewardsScreenViewModel
 
 @Composable
 fun ShopScreen(viewModel: ShopScreenViewModel){
-    val ingredientList by viewModel.shopInventory.collectAsState()
+    val state by viewModel.uiState.collectAsState()
 
-    val ingredientIndex by viewModel.uiIndex.collectAsState()
-    val ingredientVarietyIndex by viewModel.uiVarietyIndex.collectAsState()
+    val currentShopList = state.shopInventory[state.uiIndex]
+    val currentShopItem = currentShopList.shoppingItems[state.uiVarietyIndex]
+
     Box(){
-        Image(painter = painterResource(id=R.drawable.tent), contentDescription = "a Button",
+        Image(
+            painter = painterResource(id=R.drawable.tent),
+            contentDescription = "Tent Background",
             contentScale = ContentScale.FillBounds,
-            modifier = Modifier.fillMaxSize())
+            modifier = Modifier.fillMaxSize()
+        )
+
         Column(modifier = Modifier.fillMaxSize().padding(start =10.dp), horizontalAlignment = Alignment.Start, verticalArrangement = Arrangement.Bottom) {
-            MedievalButton(inputString = "Purchase", modifier = Modifier.width(150.dp).height(80.dp), fontSize=40) {  }
+            MedievalButton(
+                inputString = "Purchase",
+                modifier = Modifier.width(150.dp).height(80.dp),
+                fontSize=40,
+                isEnabled = currentShopItem.cost <= state.budget
+            ) {
+                viewModel.purchaseIngredient()
+            }
         }
 
         Column(modifier = Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-            ShoppingBoard(ingredient = ingredientList[ingredientIndex].shoppingItems[ingredientVarietyIndex].ingredient,
-                namePlateText = ingredientList[ingredientIndex].name,
-                description = "${ingredientList.get(ingredientIndex).name}_${ingredientList.get(ingredientIndex).set}",
-                namePlateLeft = {viewModel.decreaseListIndex()},
-                namePlateRight = {viewModel.increaseListIndex()},
-                boardLeft = {viewModel.decreaseVarietyIndex()},
-                boardRight = {viewModel.increaseVarietyIndex()},
-                width = 500, height = 250)
+            ShoppingBoard(
+                ingredient = currentShopItem.ingredient,
+                namePlateText = currentShopList.name,
+                description = "${currentShopList.name}_${currentShopList.set}",
+                namePlateLeft = { viewModel.decreaseListIndex() },
+                namePlateRight = { viewModel.increaseListIndex() },
+                boardLeft = { viewModel.decreaseVarietyIndex() },
+                boardRight = { viewModel.increaseVarietyIndex() },
+                width = 500,
+                height = 250,
+                cost = currentShopItem.cost
+            )
         }
+
         Column(modifier = Modifier.fillMaxSize().padding(end =10.dp), horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.Bottom) {
-            MedievalButton(inputString = "Continue", modifier = Modifier.width(150.dp).height(80.dp), fontSize=40) {  }
+            MedievalButton(
+                inputString = "Continue",
+                modifier = Modifier.width(150.dp).height(80.dp),
+                fontSize=40,
+                isEnabled = !state.isReady
+            ) {
+                viewModel.changePlayerToReady()
+            }
+        }
+        Row(modifier = Modifier.fillMaxSize().padding(end = 10.dp), verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.End) {
+            MedievalBoard(modifier = Modifier.width(100.dp).height(100.dp), fontSize=20, inputString = "Budget: ${state.budget}")
         }
     }
 }

@@ -1,0 +1,16 @@
+Jelenleg megvan a 
+- lobby logika ~ félév során kiegészíteni jobb lobby kód logikával
+- Játéktér 
+- 1 ruleset a 4ből
+- kiértékelés
+- vásárlás
+
+Amiket meg szeretnék valósítani a félév során:
+~ Maradék 3 ruleset ezt még eléggé korán 
+~ A halál képernyőt implementálni
+~ A victory pointos képernyőt
+~ A körkezelésben akkor már véglégesíteni ezeknek a sorrendjét és körszámát, és egy végleges kiértékelési listás képernyőt, hogy ki hanyadik volt, ki nyert stb
+~ ~ Menő lenne HA tudnék majd belerakni Quality of Life dolgokat, mint amikor vége van a te húzási fázisodnak de még a többiek nem végeztek, akkor lehessen nézelődni másoknak a képernyőjén, vagy ez akár nem is kell, hogy csak akkor legyen amikor végeztél
+~ Single player megvalósítása buta botokkal
+~ ~ Okos botok megvalósítása
+~ Félév végén amikor már véglegesíteni kell a dolgokat és a funkcionális viselkedés már meg lesz valósítva akkor kicserélni a fix szövegeket string resource-okra, végre bemásolni a hozzávalók szövegeit

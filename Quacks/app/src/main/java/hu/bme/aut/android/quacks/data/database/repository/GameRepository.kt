@@ -165,6 +165,15 @@ class GameRepository {
         playerRef.updateChildren(updates)
     }
 
+    fun updatePlayerEvalRoute(roomId: String, playerId: String, evalRoute: String) {
+        val playerRef = database.child("rooms").child(roomId).child("players").child(playerId)
+        val updates = mapOf(
+            "evalRoute" to evalRoute
+        )
+
+        playerRef.updateChildren(updates)
+    }
+
     fun updateBlackChips(roomId: String, playerId: String, count: Int) {
         val playerRef = database.child("rooms").child(roomId).child("players").child(playerId)
         val updates = mapOf(

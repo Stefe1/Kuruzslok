@@ -58,7 +58,7 @@ class RewardsScreenViewModel(
 
                             room.players.forEach { string, data ->  repository.updatePlayerStatus(roomId, string, false)}
 
-                            repository.updateRoomStatus(roomId, "SHOP")
+                            repository.updateRoomStatus(roomId, "DEATH")
 
                         }
 

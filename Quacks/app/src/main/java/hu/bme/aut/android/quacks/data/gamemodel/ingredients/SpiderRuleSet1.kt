@@ -12,7 +12,6 @@ import kotlin.math.min
 
 class SpiderRuleSet1 : EvaluateRule<Spider> {
 
-    // 1. LÉPÉS: Ez fut le, amikor kihúzod a zsákból és lerakod
     override fun execute(currentState: LocalGameState, ingredient: Spider): LocalGameState {
         val maxIndex = currentState.cauldron.lastIndex
         val newPosition = min(currentState.currentPosition + ingredient.value, maxIndex)

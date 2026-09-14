@@ -36,8 +36,6 @@ class ShopScreenViewModel(
 
     private val playerId = Firebase.auth.currentUser?.uid ?: throw Exception("No user logged in")
 
-    private val isReady = MutableStateFlow(false)
-
     private val _uiState = MutableStateFlow(ShoppingState())
     val uiState = _uiState.asStateFlow()
 

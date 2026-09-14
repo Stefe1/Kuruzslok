@@ -4,8 +4,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.viewmodel.compose.viewModel
+import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Death.DeathScreen
+import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Death.DeathScreenViewModel
 import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Pulling.CauldronScreen
-import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.DeathScreen
 import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Pulling.CauldronScreenViewModel
 import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Rewards.RewardsScreen
 import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Rewards.RewardsScreenViewModel
@@ -29,6 +30,12 @@ fun GameScreen(backButton: ()-> Unit, continueButton: ()-> Unit, roomId: String,
                 RewardsScreenViewModel(roomId = roomId, gameState = viewModel.gameState)
             }
             RewardsScreen(viewModel = rewardsViewModel)
+        }
+        "DEATH" -> {
+            val deathScreenViewModel: DeathScreenViewModel = viewModel(key = state.round.toString()) {
+                DeathScreenViewModel(roomId = roomId, localGameState = viewModel.gameState)
+            }
+            DeathScreen(viewModel= deathScreenViewModel)
         }
         "SHOP" -> {
             val shopViewModel: ShopScreenViewModel = viewModel(key = state.round.toString()) {

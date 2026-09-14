@@ -14,3 +14,7 @@ A lobby-ba úgy kell majd becsatlakozni, hogy mező1: **lobby** kód, mező2: **
 
 Amikor van olyan, mint itt a lobby-nál, hogy átmenet két képernyő között, de ténylegesen át kell vinni az adatokat, akkor ugye a gomb-nál úgy kell majd, hogy {viewmodel.closingFunc(); <paraméterként kapott képernyő cserés függvény>}
 
+
+
+Össze kéne vonni a jelenlegi egy körhöz tartozó screeneket. Lenne egy központi ami a gamescreen lenne. Itt azt jelenítené meg, ami éppen a fázisnak megfelelő. Így meg lenne oldva, hogy egy nagy közös viewmodellje lenne az egésznek, de a megjelenítés az külön külön lenne
+

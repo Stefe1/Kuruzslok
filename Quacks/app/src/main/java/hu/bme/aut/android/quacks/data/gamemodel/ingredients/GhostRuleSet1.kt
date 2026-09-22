@@ -63,7 +63,7 @@ class GhostRuleSet1 : EvaluateRule<Ghost> {
         }
 
         if (scoreToAdd > 0) {
-            repository.addScore(roomId, playerId, scoreToAdd)
+            repository.addVictoryPoints(roomId, playerId, scoreToAdd)
         }
         if (rubiesToAdd > 0) {
             repository.addRubies(roomId, playerId, rubiesToAdd)

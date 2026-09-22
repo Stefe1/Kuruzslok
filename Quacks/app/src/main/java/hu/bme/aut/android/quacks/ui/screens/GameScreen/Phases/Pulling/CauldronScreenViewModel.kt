@@ -129,8 +129,10 @@ class CauldronScreenViewModel(
         onScreenSwitch(_uiState.value)
 
         val myBlackChips = _uiState.value.cauldron.mapNotNull { it.ingredient }.count { it is Butterfly }
+        val currentPosition = _uiState.value.currentPosition
+        val scoreThisRound = uiState.value.cauldron[currentPosition].victoryPoint
         repository.updateBlackChips(roomId, playerId, myBlackChips)
-
+        repository.updatePlayerVictoryPointsThisRound(roomId, playerId, scoreThisRound)
         repository.updatePlayerStatus(roomId, playerId, true)
     }
 

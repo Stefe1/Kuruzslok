@@ -6,6 +6,7 @@ import com.google.firebase.Firebase
 import com.google.firebase.auth.auth
 import hu.bme.aut.android.quacks.data.database.entity.IngredientEntity
 import hu.bme.aut.android.quacks.data.database.entity.PlayerData
+import hu.bme.aut.android.quacks.data.database.entity.Room
 import hu.bme.aut.android.quacks.data.database.repository.GameRepository
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.EvaluateRule
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Ingredient
@@ -57,22 +58,32 @@ class ShopScreenViewModel(
 
                     val myPlayerData = room.players[playerId]
                     if (myPlayerData != null) {
-
+                        if (myPlayerData.evalRoute == "VICTORY" && !_uiState.value.isReady){
+                            changePlayerToReady()
+                        }
                         _uiState.update { it.copy(isReady = myPlayerData.ready) }
 
                         val isEveryoneReady = room.players.values.all { it.ready }
 
                         if (isEveryoneReady && room.hostId == playerId && room.status == "SHOP") {
-                            room.players.forEach { string, _ ->
-                                repository.updatePlayerStatus(roomId, string, false)
-                            }
-                            repository.updateRoomStatus(roomId, "PULLING")
-                            repository.increaseRoundCount(roomId, playerId, room.round + 1)
+                            endRound(room, playerId, roomId)
                         }
                     }
                 }
             }
         }
+    }
+
+    fun endRound(room: Room, playerId: String, roomId: String){
+        room.players.forEach { string, _ ->
+            repository.updatePlayerStatus(roomId, string, false)
+        }
+        room.players.forEach { string, _ ->
+            repository.updatePlayerEvalRoute(roomId, string, "DEFAULT")
+        }
+        repository.updateRoomStatus(roomId, "PULLING")
+        repository.increaseRoundCount(roomId, playerId, room.round + 1)
+
     }
 
     fun increaseListIndex(){
@@ -118,6 +129,7 @@ class ShopScreenViewModel(
     }
 
     fun changePlayerToReady(){
+        _uiState.update { it.copy(isReady = true) }
         repository.updatePlayerStatus(roomId, playerId, true)
     }
 

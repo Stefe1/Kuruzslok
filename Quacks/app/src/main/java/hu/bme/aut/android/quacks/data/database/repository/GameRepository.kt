@@ -33,21 +33,14 @@ class GameRepository {
             players = mapOf(
                 hostUid to PlayerData(name = hostName, masterBag = listOf(
                     IngredientEntity("Mushroom", 1),
-                    IngredientEntity("Spider", 1),
-                    IngredientEntity("Ghost", 1),
-                    IngredientEntity("Ghost", 1),
+                    IngredientEntity("Pumpkin", 1),
+                    IngredientEntity("White", 1),
+                    IngredientEntity("White", 1),
+                    IngredientEntity("White", 1),
+                    IngredientEntity("White", 1),
                     IngredientEntity("White", 2),
-                    IngredientEntity("Skull", 4),
-                    IngredientEntity("Skull", 3),
-                    IngredientEntity("Mandrake", 3),
-                    IngredientEntity("Mandrake", 3),
-                    IngredientEntity("Butterfly", 3),
-                    IngredientEntity("Butterfly", 3),
-                    IngredientEntity("Butterfly", 3),
-                    IngredientEntity("Pumpkin", 1),
-                    IngredientEntity("Pumpkin", 1),
-                    IngredientEntity("Pumpkin", 1),
-                    IngredientEntity("Pumpkin", 1),
+                    IngredientEntity("White", 2),
+                    IngredientEntity("White", 3),
                 ))
             ),
             gameConfig = config
@@ -89,10 +82,10 @@ class GameRepository {
         playerRef.updateChildren(updates)
     }
 
-    fun addScore(roomId: String, playerId: String, amountToAdd: Int) {
+    fun addVictoryPoints(roomId: String, playerId: String, amountToAdd: Int) {
         val playerRef = database.child("rooms").child(roomId).child("players").child(playerId)
         val updates = mapOf(
-            "score" to ServerValue.increment(amountToAdd.toLong())
+            "victoryPoints" to ServerValue.increment(amountToAdd.toLong())
         )
         playerRef.updateChildren(updates)
     }
@@ -160,6 +153,15 @@ class GameRepository {
         val playerRef = database.child("rooms").child(roomId).child("players").child(playerId)
         val updates = mapOf(
             "ready" to isReady
+        )
+
+        playerRef.updateChildren(updates)
+    }
+
+    fun updatePlayerVictoryPointsThisRound(roomId: String, playerId: String, victoryPoints: Int) {
+        val playerRef = database.child("rooms").child(roomId).child("players").child(playerId)
+        val updates = mapOf(
+            "victoryPointsThisRound" to victoryPoints
         )
 
         playerRef.updateChildren(updates)

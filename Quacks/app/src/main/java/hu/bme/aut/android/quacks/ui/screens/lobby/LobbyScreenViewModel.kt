@@ -23,6 +23,8 @@ class LobbyScreenViewModel(private val config: GameConfig?,
     private val _lobbyCode= MutableStateFlow("")
     val uiLobbyCode = _lobbyCode.asStateFlow()
 
+    private val playerColours = mutableListOf("Blue", "Red", "Yellow", "Green")
+
     fun changeUsername(newUsername: String){
         _username.update { newUsername }
     }
@@ -32,20 +34,21 @@ class LobbyScreenViewModel(private val config: GameConfig?,
     }
 
     fun createLobby(): String{
-        return repository.createRoom(uuid, _username.value, config ?: throw Exception("No config provided"))
+        return repository.createRoom(uuid, _username.value, playerColour = playerColours.random(),config= config ?: throw Exception("No config provided"))
     }
     fun joinLobby() : Boolean
     {
         var success = false
         viewModelScope.launch {
-            // 1. Lekérjük a szoba állapotát EGYETLEN EGYSZER
             val room = repository.getRoomOnce(_lobbyCode.value)
 
             if (room != null) {
-                // 2. Ellenőrizzük, hogy van-e hely
                 if (room.players.size < 4) {
-                    // 3. Ha van, csatlakozunk!
-                    repository.joinRoom(_lobbyCode.value, uuid, _username.value)
+                    val takenPlayerColours= mutableListOf<String>()
+                    room.players.forEach { string, data -> takenPlayerColours.add(data.colour)  }
+                    val availableColours = playerColours.filter { !takenPlayerColours.contains(it) }
+                    val playerColour = availableColours.random()
+                    repository.joinRoom(_lobbyCode.value, uuid, _username.value, playerColour=playerColour)
                     success=true
                 }
             }

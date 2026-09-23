@@ -46,44 +46,38 @@ class ShopScreenViewModel(
         viewModelScope.launch {
             repository.observeRoom(roomId).collect { room ->
                 if (room != null) {
-                    if (activeRules.isEmpty()){
-                        activeRules = RuleFactory.buildRules(room.gameConfig)
 
-                        generateShopInventory()
-                        _uiState.update {
-                            it.copy(budget = gameState.cauldron[gameState.currentPosition].score)
-                        }
-                        initialized = true
-                    }
 
                     val myPlayerData = room.players[playerId]
                     if (myPlayerData != null) {
-                        if (myPlayerData.evalRoute == "VICTORY" && !_uiState.value.isReady){
-                            changePlayerToReady()
+                        if (activeRules.isEmpty()){
+                            activeRules = RuleFactory.buildRules(room.gameConfig)
+
+                            generateShopInventory()
+                            _uiState.update {
+                                it.copy(budget = gameState.cauldron[gameState.currentPosition].score)
+                            }
+
+                            if (myPlayerData.evalRoute == "VICTORY" && !_uiState.value.isReady){
+                                changePlayerToReady()
+                            }
+
+                            initialized = true
                         }
-                        _uiState.update { it.copy(isReady = myPlayerData.ready) }
 
                         val isEveryoneReady = room.players.values.all { it.ready }
+                        _uiState.update { it.copy(isReady = myPlayerData.ready) }
 
                         if (isEveryoneReady && room.hostId == playerId && room.status == "SHOP") {
-                            endRound(room, playerId, roomId)
+                            room.players.forEach { string, _ ->
+                                repository.updatePlayerStatus(roomId, string, false)
+                            }
+                            repository.updateRoomStatus(roomId, "VICTORY")
                         }
                     }
                 }
             }
         }
-    }
-
-    fun endRound(room: Room, playerId: String, roomId: String){
-        room.players.forEach { string, _ ->
-            repository.updatePlayerStatus(roomId, string, false)
-        }
-        room.players.forEach { string, _ ->
-            repository.updatePlayerEvalRoute(roomId, string, "DEFAULT")
-        }
-        repository.updateRoomStatus(roomId, "PULLING")
-        repository.increaseRoundCount(roomId, playerId, room.round + 1)
-
     }
 
     fun increaseListIndex(){

@@ -24,6 +24,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import hu.bme.aut.android.quacks.R
+import hu.bme.aut.android.quacks.converters.ColourConverter
 import hu.bme.aut.android.quacks.data.database.entity.PlayerData
 
 @Composable
@@ -45,7 +46,7 @@ fun LobbyBoard(modifier: Modifier = Modifier, lobbyCode: String, players: List<P
                     MedievalText(inputString = "Players:")
                     LazyColumn(modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp,top = 20.dp)){
                         items(players){ player ->
-                            MedievalText(inputString = "- ${player.name}", textAlign = TextAlign.Start, fontSize = 30)
+                            MedievalText(inputString = "- ${player.name}", textAlign = TextAlign.Start, fontSize = 30, color = ColourConverter.convertStringToColour(player.colour))
                         }
 
                     }

@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -19,34 +21,13 @@ import hu.bme.aut.android.quacks.ui.components.DisplayRats
 import hu.bme.aut.android.quacks.ui.components.VictoryPoint
 
 @Composable
-fun VictoryBoard(
+fun VictoryScreen(
     modifier: Modifier = Modifier,
-    playerScores: Map<Color, Int> = emptyMap()
+    viewModel: VictoryScreenViewModel
 ) {
-    val playersByScore = playerScores.entries.groupBy({ it.value }, { it.key })
+    val players by viewModel.playerUi.collectAsState()
 
-    val ratMap = mapOf(
-        2 to RatDirection.LEFT,
-        5 to RatDirection.LEFT,
-        9 to RatDirection.LEFT,
-        11 to RatDirection.LEFT,
-        14 to RatDirection.UP,
-        17 to RatDirection.UP,
-        19 to RatDirection.UP,
-        21 to RatDirection.UP,
-        23 to RatDirection.UP,
-        25 to RatDirection.UP,
-        27 to RatDirection.RIGHT,
-        30 to RatDirection.RIGHT,
-        34 to RatDirection.RIGHT,
-        38 to RatDirection.DOWN,
-        40 to RatDirection.DOWN,
-        42 to RatDirection.DOWN,
-        44 to RatDirection.DOWN,
-        46 to RatDirection.DOWN,
-        48 to RatDirection.DOWN,
-        50 to RatDirection.DOWN
-    )
+    val ratMap = viewModel.ratMap
 
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
         Image(
@@ -68,7 +49,7 @@ fun VictoryBoard(
             val offsetX = (maxWidth * offsetRatio.x) - (tileWidth / 2)
             val offsetY = (maxHeight * offsetRatio.y) - (tileHeight / 2)
 
-            val playersOnThisTile = playersByScore[points] ?: emptyList()
+            val playersOnThisTile = players.values.filter { it.totalVictoryPoint+it.thisRoundVictoryPoint == points }.toList().map { it.playerColour }
 
             VictoryPoint(
                 modifier = Modifier
@@ -145,21 +126,4 @@ private fun getTrackPositions(): List<Pair<Int, Offset>> {
     }
 
     return positions
-}
-
-@Preview(
-    name = "Landscape Mode",
-    showBackground = true,
-    device = "spec:parent=pixel_5,orientation=landscape"
-)
-@Composable
-fun VictoryBoardPreview() {
-    VictoryBoard(
-        playerScores = mapOf(
-            Color.Blue to 20,
-            Color.Red to 20,
-            Color.Yellow to 36,
-            Color.Green to 45
-        )
-    )
 }

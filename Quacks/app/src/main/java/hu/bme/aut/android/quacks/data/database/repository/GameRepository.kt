@@ -1,5 +1,6 @@
 package hu.bme.aut.android.quacks.data.database.repository
 
+import android.R
 import com.google.firebase.Firebase
 import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
@@ -24,14 +25,14 @@ import kotlin.random.Random
 class GameRepository {
     private val database = Firebase.database.reference
 
-    fun createRoom(hostUid: String, hostName: String, config: GameConfig): String {
+    fun createRoom(hostUid: String, hostName: String, config: GameConfig, playerColour: String): String {
         val roomId = generateRandomRoomId() 
         
         val initialRoom = Room(
             hostId = hostUid,
             status = "IN_LOBBY",
             players = mapOf(
-                hostUid to PlayerData(name = hostName, masterBag = listOf(
+                hostUid to PlayerData(name = hostName, colour = playerColour, masterBag = listOf(
                     IngredientEntity("Mushroom", 1),
                     IngredientEntity("Pumpkin", 1),
                     IngredientEntity("White", 1),
@@ -50,8 +51,8 @@ class GameRepository {
         return roomId
     }
 
-    fun joinRoom(roomId: String, playerUid: String, playerName: String) {
-        val newPlayer = PlayerData(name = playerName, masterBag =
+    fun joinRoom(roomId: String, playerUid: String, playerName: String, playerColour: String) {
+        val newPlayer = PlayerData(name = playerName, colour = playerColour, masterBag =
             listOf(
                 IngredientEntity("Mushroom", 1),
                 IngredientEntity("Pumpkin", 1),
@@ -79,14 +80,6 @@ class GameRepository {
             "rubies" to ServerValue.increment(amountToAdd.toLong())
         )
 
-        playerRef.updateChildren(updates)
-    }
-
-    fun addVictoryPoints(roomId: String, playerId: String, amountToAdd: Int) {
-        val playerRef = database.child("rooms").child(roomId).child("players").child(playerId)
-        val updates = mapOf(
-            "victoryPoints" to ServerValue.increment(amountToAdd.toLong())
-        )
         playerRef.updateChildren(updates)
     }
 
@@ -162,6 +155,23 @@ class GameRepository {
         val playerRef = database.child("rooms").child(roomId).child("players").child(playerId)
         val updates = mapOf(
             "victoryPointsThisRound" to victoryPoints
+        )
+
+        playerRef.updateChildren(updates)
+    }
+
+    fun addVictoryPoints(roomId: String, playerId: String, amountToAdd: Int) {
+        val playerRef = database.child("rooms").child(roomId).child("players").child(playerId)
+        val updates = mapOf(
+            "victoryPointsTotal" to ServerValue.increment(amountToAdd.toLong())
+        )
+        playerRef.updateChildren(updates)
+    }
+
+    fun updatePlayerRatBonuses(roomId: String, playerId: String, totalBonusPoints: Int) {
+        val playerRef = database.child("rooms").child(roomId).child("players").child(playerId)
+        val updates = mapOf(
+            "ratBonus" to totalBonusPoints
         )
 
         playerRef.updateChildren(updates)

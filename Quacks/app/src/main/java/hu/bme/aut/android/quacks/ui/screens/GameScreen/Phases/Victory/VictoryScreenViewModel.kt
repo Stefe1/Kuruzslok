@@ -11,6 +11,7 @@ import com.google.android.gms.common.config.GservicesValue.isInitialized
 import com.google.firebase.Firebase
 import com.google.firebase.auth.auth
 import hu.bme.aut.android.quacks.converters.ColourConverter
+import hu.bme.aut.android.quacks.data.database.entity.IngredientEntity
 import hu.bme.aut.android.quacks.data.database.entity.Room
 import hu.bme.aut.android.quacks.data.database.repository.GameRepository
 import hu.bme.aut.android.quacks.data.gamemodel.display.RatDirection
@@ -62,13 +63,6 @@ class VictoryScreenViewModel(
         48 to RatDirection.DOWN,
         50 to RatDirection.DOWN
     )
-
-
-
-    //init-ben le kell kérdezni mindenkinek a pozícióját és igazából csak nézni hogy ki mikor ready
-    //Kell nullázni az embereknek a this.round-os értékét, patkányokat számolni, stb
-    //Lehetne az a megoldás, hogy csakis a host tudja elindítani az animációt és tovább lépni stb
-    //Ez megkönnyítené, hogy akkor annak a következtére mindenkinek a db állapotát befríssíti majd
 
     init {
 
@@ -153,6 +147,10 @@ class VictoryScreenViewModel(
                 _players.value[string]?.thisRoundVictoryPoint ?: 0
             )
             repository.updatePlayerVictoryPointsThisRound(roomId, string, 0)
+            if (room.round==5){
+                val bonusWhite = IngredientEntity(type = "White", value = 1)
+                repository.addIngredientToMasterBag(roomId,string, bonusWhite)
+            }
         }
         repository.updateRoomStatus(roomId, "PULLING")
         repository.increaseRoundCount(roomId, playerId, room.round + 1)

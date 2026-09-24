@@ -47,7 +47,7 @@ class DeathScreenViewModel(
 
                         if (isEveryoneReady && room.hostId==playerId&&room.status=="DEATH") {
                             roomObserverJob?.cancel()
-                            room.players.forEach { string, data ->  repository.updatePlayerStatus(roomId, string, false)}
+                            room.players.forEach { (string, data) ->  repository.updatePlayerStatus(roomId, string, false)}
 
                             repository.updateRoomStatus(roomId, "SHOP")
                         }

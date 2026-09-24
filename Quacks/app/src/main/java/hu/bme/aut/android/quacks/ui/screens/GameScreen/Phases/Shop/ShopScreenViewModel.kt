@@ -8,9 +8,13 @@ import hu.bme.aut.android.quacks.data.database.entity.IngredientEntity
 import hu.bme.aut.android.quacks.data.database.entity.PlayerData
 import hu.bme.aut.android.quacks.data.database.entity.Room
 import hu.bme.aut.android.quacks.data.database.repository.GameRepository
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ButterflyRuleSet1
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.EvaluateRule
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.GhostRuleSet1
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Ingredient
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.IngredientRule
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Mandrake
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.MandrakeRuleSet1
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Mushroom
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.White
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.WhiteSet1Rule
@@ -55,7 +59,7 @@ class ShopScreenViewModel(
                         if (activeRules.isEmpty()){
                             activeRules = RuleFactory.buildRules(room.gameConfig)
 
-                            generateShopInventory()
+                            generateShopInventory(room.round)
                             _uiState.update {
                                 it.copy(budget = gameState.cauldron[gameState.currentPosition].score)
                             }
@@ -113,16 +117,26 @@ class ShopScreenViewModel(
         }
     }
 
-    private fun generateShopInventory() {
+    private fun generateShopInventory(round: Int) {
         val allItems = mutableListOf<ShoppingList>()
 
         activeRules.values.forEach { rule ->
-            if (rule !is WhiteSet1Rule){
+            if ((isMandrake(rule) && round>=2) || (isGhost(rule) && round>=3) || (!isMandrake(rule)&&!isGhost(rule)&& rule !is WhiteSet1Rule)){
                 allItems.add(rule.getShopItems())
             }
         }
 
         _uiState.update { it.copy(shopInventory = allItems) }
+    }
+
+    private fun isMandrake(rule: IngredientRule<out Ingredient>): Boolean{
+
+        return rule is MandrakeRuleSet1
+    }
+
+    private fun isGhost(rule: IngredientRule<out Ingredient>): Boolean{
+
+        return rule is GhostRuleSet1
     }
 
     fun changePlayerToReady(){

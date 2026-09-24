@@ -1,5 +1,8 @@
-package hu.bme.aut.android.quacks.data.gamemodel.ingredients
+package hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset1
 
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.IngredientRule
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Mushroom
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Pumpkin
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
 import hu.bme.aut.android.quacks.data.gamemodel.phases.shopping.ShopItem
 import hu.bme.aut.android.quacks.data.gamemodel.phases.shopping.ShoppingList

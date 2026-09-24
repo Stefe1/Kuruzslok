@@ -2,21 +2,21 @@ package hu.bme.aut.android.quacks.factory
 
 import hu.bme.aut.android.quacks.data.database.entity.GameConfig
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Butterfly
-import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ButterflyRuleSet1
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset1.ButterflyRuleSet1
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Ghost
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.GhostRuleSet1
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Ingredient
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.IngredientRule
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Mandrake
-import hu.bme.aut.android.quacks.data.gamemodel.ingredients.MandrakeRuleSet1
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset1.MandrakeRuleSet1
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Mushroom
-import hu.bme.aut.android.quacks.data.gamemodel.ingredients.MushroomRuleSet1
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset1.MushroomRuleSet1
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Pumpkin
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.PumpkinSet1Rule
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Skull
-import hu.bme.aut.android.quacks.data.gamemodel.ingredients.SkullSet1Rule
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset1.SkullSet1Rule
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Spider
-import hu.bme.aut.android.quacks.data.gamemodel.ingredients.SpiderRuleSet1
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset1.SpiderRuleSet1
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.White
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.WhiteSet1Rule
 import kotlin.reflect.KClass

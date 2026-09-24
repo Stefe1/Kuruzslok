@@ -1,5 +1,7 @@
-package hu.bme.aut.android.quacks.data.gamemodel.ingredients
+package hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset1
 
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.IngredientRule
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Skull
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.DisplayChoice
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.Enum.ContentType

@@ -1,8 +1,10 @@
-package hu.bme.aut.android.quacks.data.gamemodel.ingredients
+package hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset1
 
 import hu.bme.aut.android.quacks.R
 import hu.bme.aut.android.quacks.data.database.entity.PlayerData
 import hu.bme.aut.android.quacks.data.database.repository.GameRepository
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Butterfly
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.EvaluateRule
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
 import hu.bme.aut.android.quacks.data.gamemodel.phases.rewards.EvaluationReward
 import hu.bme.aut.android.quacks.data.gamemodel.phases.rewards.RewardsState

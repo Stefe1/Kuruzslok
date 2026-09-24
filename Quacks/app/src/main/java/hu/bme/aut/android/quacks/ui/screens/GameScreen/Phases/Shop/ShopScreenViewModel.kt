@@ -6,7 +6,7 @@ import com.google.firebase.Firebase
 import com.google.firebase.auth.auth
 import hu.bme.aut.android.quacks.data.database.entity.IngredientEntity
 import hu.bme.aut.android.quacks.data.database.repository.GameRepository
-import hu.bme.aut.android.quacks.data.gamemodel.ingredients.GhostRuleSet1
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset1.GhostRuleSet1
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Ingredient
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.IngredientRule
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset1.MandrakeRuleSet1

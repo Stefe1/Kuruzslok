@@ -1,10 +1,8 @@
-package hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset1
+package hu.bme.aut.android.quacks.data.gamemodel.ingredients
 
 import hu.bme.aut.android.quacks.R
 import hu.bme.aut.android.quacks.data.database.entity.PlayerData
 import hu.bme.aut.android.quacks.data.database.repository.GameRepository
-import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Butterfly
-import hu.bme.aut.android.quacks.data.gamemodel.ingredients.EvaluateRule
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
 import hu.bme.aut.android.quacks.data.gamemodel.phases.rewards.EvaluationReward
 import hu.bme.aut.android.quacks.data.gamemodel.phases.rewards.RewardsState
@@ -110,10 +108,11 @@ class ButterflyRuleSet1 : EvaluateRule<Butterfly> {
     }
 
     override fun getShopItems(): ShoppingList {
-        return ShoppingList(name = "butterfly", set = "set_1", shoppingItems = listOf(
-            ShopItem(ingredient = Butterfly(value = 1), cost = 10)
-        ))
+        return ShoppingList(
+            name = "butterfly", set = "set_1", shoppingItems = listOf(
+                ShopItem(ingredient = Butterfly(value = 1), cost = 10)
+            )
+        )
     }
 
 }
-

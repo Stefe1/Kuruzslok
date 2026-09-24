@@ -133,28 +133,28 @@ class GhostRuleSet2 : EvaluateRule<Ghost> {
         )
         if (butterfliesToAdd > 0) newRewards.add(
             EvaluationReward(
-                count = dropletToAdd,
+                count = butterfliesToAdd,
                 iconId = R.drawable.ingredient_butterfly,
                 ingredientValue = 1
             )
         )
         if (spidersToAdd > 0)newRewards.add(
             EvaluationReward(
-                count = dropletToAdd,
+                count = spidersToAdd,
                 iconId = R.drawable.ingredient_spider,
                 ingredientValue = 1
             )
         )
         if (skullsToAdd > 0)newRewards.add(
             EvaluationReward(
-                count = dropletToAdd,
+                count = skullsToAdd,
                 iconId = R.drawable.ingredient_skull,
                 ingredientValue = 2
             )
         )
         if (mandrakesToAdd > 0)newRewards.add(
             EvaluationReward(
-                count = dropletToAdd,
+                count = mandrakesToAdd,
                 iconId = R.drawable.ingredient_mandrake,
                 ingredientValue = 4
             )

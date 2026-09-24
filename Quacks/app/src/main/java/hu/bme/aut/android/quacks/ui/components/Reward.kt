@@ -29,7 +29,7 @@ fun Reward(modifier: Modifier = Modifier, reward: EvaluationReward){
         Box(contentAlignment = Alignment.BottomEnd){
 
             if(reward.ingredientValue>0){
-                IngredientIcon(modifier= Modifier.fillMaxHeight().fillMaxWidth(0.5f),iconId = reward.iconId, value = reward.ingredientValue)
+                IngredientIcon(modifier= Modifier.fillMaxHeight().fillMaxWidth(0.2f), fontSize = 30,iconId = reward.iconId, value = reward.ingredientValue)
             }
             else{
                 Image(painter = painterResource(id=reward.iconId), contentDescription = "a Button",)

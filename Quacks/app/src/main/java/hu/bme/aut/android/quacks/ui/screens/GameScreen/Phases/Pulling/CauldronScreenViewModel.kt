@@ -12,6 +12,7 @@ import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Ingredient
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.IngredientRule
 import hu.bme.aut.android.quacks.factory.BoardFactory.generateEmptyBoard
 import hu.bme.aut.android.quacks.factory.RuleFactory
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -24,6 +25,8 @@ class CauldronScreenViewModel(
     private val roomId: String,
     private val onScreenSwitch: (LocalGameState)-> Unit
 ) : ViewModel() {
+
+    private var roomObserverJob: Job? = null
 
     private val _uiState = MutableStateFlow(LocalGameState())
     private var activeRules: Map<KClass<out Ingredient>, IngredientRule<out Ingredient>> = emptyMap()
@@ -42,7 +45,7 @@ class CauldronScreenViewModel(
 
         _uiState.update { it.copy(cauldron = generateEmptyBoard()) }
 
-        viewModelScope.launch {
+        roomObserverJob = viewModelScope.launch {
 
             repository.observeRoom(roomId).collect { room ->
                 if (room != null) {
@@ -58,6 +61,7 @@ class CauldronScreenViewModel(
                         val isEveryoneReady = room.players.values.all { it.ready }
 
                         if (isEveryoneReady && room.hostId==playerId&&room.status=="PULLING") {
+                            roomObserverJob?.cancel()
                             room.players.forEach { string, data ->  repository.updatePlayerStatus(roomId, string, false)}
 
                             repository.updateRoomStatus(roomId, "REWARDS")

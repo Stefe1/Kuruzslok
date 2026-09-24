@@ -14,6 +14,7 @@ import hu.bme.aut.android.quacks.data.gamemodel.ingredients.IngredientRule
 import hu.bme.aut.android.quacks.data.gamemodel.phases.rewards.RewardsState
 import hu.bme.aut.android.quacks.factory.BoardFactory.generateEmptyBoard
 import hu.bme.aut.android.quacks.factory.RuleFactory
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -26,6 +27,8 @@ class RewardsScreenViewModel(
     private val gameState: LocalGameState,
     private val roomId: String,
 ) : ViewModel() {
+
+    private var roomObserverJob: Job? = null
 
     private val _uiState = MutableStateFlow(RewardsState())
     val uiState = _uiState.asStateFlow()
@@ -41,7 +44,7 @@ class RewardsScreenViewModel(
     val _uiIsReady = isReady.asStateFlow()
 
     init {
-        viewModelScope.launch {
+        roomObserverJob = viewModelScope.launch {
 
             repository.observeRoom(roomId).collect { room ->
                 if (room != null) {
@@ -55,6 +58,7 @@ class RewardsScreenViewModel(
                         val isEveryoneReady = room.players.values.all { it.ready }
 
                         if (isEveryoneReady && room.hostId==playerId&&room.status=="REWARDS") {
+                            roomObserverJob?.cancel()
 
                             room.players.forEach { string, data ->  repository.updatePlayerStatus(roomId, string, false)}
 

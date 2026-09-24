@@ -6,6 +6,7 @@ import com.google.firebase.Firebase
 import com.google.firebase.auth.auth
 import hu.bme.aut.android.quacks.data.database.repository.GameRepository
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -16,6 +17,9 @@ class DeathScreenViewModel(
     private val roomId: String,
     private val localGameState: LocalGameState
     ) : ViewModel() {
+
+
+    private var roomObserverJob: Job? = null
 
 
     private val isReady = MutableStateFlow(false)
@@ -29,7 +33,7 @@ class DeathScreenViewModel(
             changePlayerToReady()
         }
 
-        viewModelScope.launch {
+        roomObserverJob = viewModelScope.launch {
 
             repository.observeRoom(roomId).collect { room ->
                 if (room != null) {
@@ -42,6 +46,7 @@ class DeathScreenViewModel(
                         val isEveryoneReady = room.players.values.all { it.ready }
 
                         if (isEveryoneReady && room.hostId==playerId&&room.status=="DEATH") {
+                            roomObserverJob?.cancel()
                             room.players.forEach { string, data ->  repository.updatePlayerStatus(roomId, string, false)}
 
                             repository.updateRoomStatus(roomId, "SHOP")

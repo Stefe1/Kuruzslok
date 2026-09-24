@@ -18,6 +18,7 @@ import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
 import hu.bme.aut.android.quacks.data.gamemodel.phases.victory.PlayerVictoryData
 import hu.bme.aut.android.quacks.factory.BoardFactory.generateEmptyBoard
 import hu.bme.aut.android.quacks.factory.RuleFactory
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -28,6 +29,8 @@ class VictoryScreenViewModel(
     private val repository: GameRepository = GameRepository(),
     private val roomId: String,
 ) : ViewModel() {
+
+    private var roomObserverJob: Job? = null
 
     private var isInitialized = false
     private val playerId = Firebase.auth.currentUser?.uid ?: throw Exception("No user logged in")
@@ -70,7 +73,7 @@ class VictoryScreenViewModel(
     init {
 
 
-        viewModelScope.launch {
+        roomObserverJob = viewModelScope.launch {
 
             repository.observeRoom(roomId).collect { room ->
                 if (room != null) {
@@ -140,6 +143,7 @@ class VictoryScreenViewModel(
 
 
     private fun endRound(room: Room, playerId: String, roomId: String){
+        roomObserverJob?.cancel()
         calculateRatBonuses()
         room.players.forEach { string, _ ->
             repository.updatePlayerStatus(roomId, string, false)
@@ -154,6 +158,7 @@ class VictoryScreenViewModel(
         repository.increaseRoundCount(roomId, playerId, room.round + 1)
 
     }
+
 
     private fun getRatsUpTo(score: Int): Int {
         if (score <= 0) return 0

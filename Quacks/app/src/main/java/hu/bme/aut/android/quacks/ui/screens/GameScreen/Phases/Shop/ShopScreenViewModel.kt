@@ -20,6 +20,7 @@ import hu.bme.aut.android.quacks.data.gamemodel.phases.shopping.ShopItem
 import hu.bme.aut.android.quacks.data.gamemodel.phases.shopping.ShoppingList
 import hu.bme.aut.android.quacks.data.gamemodel.phases.shopping.ShoppingState
 import hu.bme.aut.android.quacks.factory.RuleFactory
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -32,6 +33,7 @@ class ShopScreenViewModel(
     private val roomId: String,
 ) : ViewModel() {
 
+    private var roomObserverJob: Job? = null
 
     private var activeRules: Map<KClass<out Ingredient>, IngredientRule<out Ingredient>> = emptyMap()
 
@@ -43,7 +45,7 @@ class ShopScreenViewModel(
     private var initialized = false
 
     init {
-        viewModelScope.launch {
+        roomObserverJob = viewModelScope.launch {
             repository.observeRoom(roomId).collect { room ->
                 if (room != null) {
 
@@ -69,6 +71,7 @@ class ShopScreenViewModel(
                         _uiState.update { it.copy(isReady = myPlayerData.ready) }
 
                         if (isEveryoneReady && room.hostId == playerId && room.status == "SHOP") {
+                            roomObserverJob?.cancel()
                             room.players.forEach { string, _ ->
                                 repository.updatePlayerStatus(roomId, string, false)
                             }

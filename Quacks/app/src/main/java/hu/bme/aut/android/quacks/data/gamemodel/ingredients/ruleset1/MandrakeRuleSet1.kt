@@ -13,7 +13,7 @@ import kotlin.math.min
 class MandrakeRuleSet1 : IngredientRule<Mandrake> {
     override fun execute(currentState: LocalGameState, ingredient: Mandrake): LocalGameState {
         val maxIndex = currentState.cauldron.lastIndex
-        val newPosition = min(currentState.currentPosition + ingredient.value, maxIndex)
+        val newPosition = min(currentState.currentPosition + ingredient.value * currentState.multiplier, maxIndex)
 
         val choices = mutableListOf<DisplayChoice<LocalGameState>>()
 
@@ -51,7 +51,8 @@ class MandrakeRuleSet1 : IngredientRule<Mandrake> {
         return currentState.copy(
             currentPosition = newPosition,
             cauldron = newCauldron,
-            pendingChoices = if(choices.isEmpty()) null else choices
+            pendingChoices = if(choices.isEmpty()) null else choices,
+            multiplier = 1
         )
     }
 

@@ -20,6 +20,7 @@ import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset1.SpiderRuleS
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.White
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.WhiteSet1Rule
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset2.GhostRuleSet2
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset2.MandrakeRuleSet2
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset2.SpiderRuleSet2
 import kotlin.reflect.KClass
 
@@ -37,6 +38,7 @@ object RuleFactory {
         }
         rules[Mandrake::class] = when (config.mandrakeSet) {
             "SET_1" -> MandrakeRuleSet1()
+            "SET_2" -> MandrakeRuleSet2()
             else -> MandrakeRuleSet1()
         }
         rules[White::class] = when (config.whiteSet) {

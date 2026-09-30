@@ -17,4 +17,5 @@ data class LocalGameState(
     val selectedIngredient: Ingredient? = null,
     val nextIngredient: Ingredient? = null,
     val hasFlask: Boolean = true,
+    val multiplier: Int = 1,
 )

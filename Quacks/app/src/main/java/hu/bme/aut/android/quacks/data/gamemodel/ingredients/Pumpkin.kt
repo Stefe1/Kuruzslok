@@ -9,7 +9,7 @@ import kotlin.math.min
 class PumpkinSet1Rule : IngredientRule<Pumpkin> {
     override fun execute(currentState: LocalGameState, ingredient: Pumpkin): LocalGameState {
         val maxIndex = currentState.cauldron.lastIndex
-        val newPosition = min(currentState.currentPosition + ingredient.value, maxIndex)
+        val newPosition = min(currentState.currentPosition + ingredient.value * currentState.multiplier, maxIndex)
 
 
         val newCauldron = currentState.cauldron.mapIndexed { index, field ->

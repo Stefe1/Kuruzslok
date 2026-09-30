@@ -24,7 +24,7 @@ class SpiderRuleSet2 : EvaluateRule<Spider> {
 
     override fun execute(currentState: LocalGameState, ingredient: Spider): LocalGameState {
         val maxIndex = currentState.cauldron.lastIndex
-        val newPosition = min(currentState.currentPosition + ingredient.value, maxIndex)
+        val newPosition = min(currentState.currentPosition + ingredient.value * currentState.multiplier, maxIndex)
 
         val newCauldron = currentState.cauldron.mapIndexed { index, field ->
             if (index == newPosition) field.copy(ingredient = ingredient) else field
@@ -40,7 +40,8 @@ class SpiderRuleSet2 : EvaluateRule<Spider> {
         return currentState.copy(
             currentPosition = newPosition,
             cauldron = newCauldron,
-            evalFunctions = newEvalFunctions
+            evalFunctions = newEvalFunctions,
+            multiplier = 1
         )
     }
 

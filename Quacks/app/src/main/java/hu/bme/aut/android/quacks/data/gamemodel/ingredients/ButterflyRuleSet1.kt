@@ -15,7 +15,7 @@ class ButterflyRuleSet1 : EvaluateRule<Butterfly> {
     // 1. LERAKÁS: Ugyanaz a csoportosított logika, mint a Póknál és a Szellemnél
     override fun execute(currentState: LocalGameState, ingredient: Butterfly): LocalGameState {
         val maxIndex = currentState.cauldron.lastIndex
-        val newPosition = min(currentState.currentPosition + ingredient.value, maxIndex)
+        val newPosition = min(currentState.currentPosition + ingredient.value * currentState.multiplier, maxIndex)
 
         val newCauldron = currentState.cauldron.mapIndexed { index, field ->
             if (index == newPosition) field.copy(ingredient = ingredient) else field
@@ -28,7 +28,8 @@ class ButterflyRuleSet1 : EvaluateRule<Butterfly> {
         return currentState.copy(
             currentPosition = newPosition,
             cauldron = newCauldron,
-            evalFunctions = newEvalFunctions
+            evalFunctions = newEvalFunctions,
+            multiplier = 1
         )
     }
 

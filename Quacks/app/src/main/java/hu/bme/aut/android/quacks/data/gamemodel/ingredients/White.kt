@@ -8,7 +8,7 @@ import kotlin.math.min
 class WhiteSet1Rule : IngredientRule<White> {
     override fun execute(currentState: LocalGameState, ingredient: White): LocalGameState {
         val maxIndex = currentState.cauldron.lastIndex
-        val newPosition = min(currentState.currentPosition + ingredient.value, maxIndex)
+        val newPosition = min(currentState.currentPosition + ingredient.value * currentState.multiplier, maxIndex)
 
         val newWhitePoints = currentState.whitePoints + ingredient.value
 

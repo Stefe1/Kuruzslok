@@ -16,7 +16,7 @@ class MushroomRuleSet1 : IngredientRule<Mushroom> {
         val pumpkinCount = currentState.cauldron.count { it.ingredient is Pumpkin }
 
         val additional = if (pumpkinCount >= 3) 2 else if (pumpkinCount >= 1) 1 else 0
-        val totalMove = ingredient.value + additional
+        val totalMove = ingredient.value * currentState.multiplier + additional
 
         val maxIndex = currentState.cauldron.lastIndex
         val newPosition = min(currentState.currentPosition + totalMove, maxIndex)
@@ -32,7 +32,8 @@ class MushroomRuleSet1 : IngredientRule<Mushroom> {
 
         return currentState.copy(
             currentPosition = newPosition,
-            cauldron = newCauldron
+            cauldron = newCauldron,
+            multiplier = 1
         )
     }
 

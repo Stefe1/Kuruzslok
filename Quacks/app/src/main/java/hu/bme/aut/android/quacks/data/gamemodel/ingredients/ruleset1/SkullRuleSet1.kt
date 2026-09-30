@@ -13,7 +13,7 @@ import kotlin.math.min
 class SkullSet1Rule : IngredientRule<Skull> {
     override fun execute(currentState: LocalGameState, ingredient: Skull): LocalGameState {
         val maxIndex = currentState.cauldron.lastIndex
-        val newPosition = min(currentState.currentPosition + ingredient.value, maxIndex)
+        val newPosition = min(currentState.currentPosition + ingredient.value * currentState.multiplier, maxIndex)
 
         val newCauldron = currentState.cauldron.mapIndexed { index, field ->
             if (index == newPosition) field.copy(ingredient = ingredient) else field
@@ -40,7 +40,8 @@ class SkullSet1Rule : IngredientRule<Skull> {
 
                         latestState.copy(
                             currentBag = newBag,
-                            nextIngredient = chosenIngredient
+                            nextIngredient = chosenIngredient,
+                            multiplier = 1
                         )
                     }
                 )

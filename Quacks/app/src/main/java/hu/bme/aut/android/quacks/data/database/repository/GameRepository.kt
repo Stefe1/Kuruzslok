@@ -42,6 +42,12 @@ class GameRepository {
                     IngredientEntity("White", 2),
                     IngredientEntity("White", 2),
                     IngredientEntity("White", 3),
+                    IngredientEntity("Ghost", 1),
+                    IngredientEntity("Ghost", 1),
+                    IngredientEntity("Ghost", 1),
+                    IngredientEntity("Ghost", 1),
+                    IngredientEntity("Ghost", 1),
+                    IngredientEntity("Ghost", 1),
                 ))
             ),
             gameConfig = config

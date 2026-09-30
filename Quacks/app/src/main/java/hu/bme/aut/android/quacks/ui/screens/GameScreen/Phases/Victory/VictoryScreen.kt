@@ -18,6 +18,7 @@ import androidx.compose.ui.unit.dp
 import hu.bme.aut.android.quacks.R
 import hu.bme.aut.android.quacks.data.gamemodel.display.RatDirection
 import hu.bme.aut.android.quacks.ui.components.DisplayRats
+import hu.bme.aut.android.quacks.ui.components.RoundCounter
 import hu.bme.aut.android.quacks.ui.components.VictoryPoint
 
 @Composable
@@ -28,6 +29,9 @@ fun VictoryScreen(
     val players by viewModel.playerUi.collectAsState()
 
     val ratMap = viewModel.ratMap
+
+
+    val currentRound by viewModel.roundCounter.collectAsState()
 
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
         Image(
@@ -100,6 +104,25 @@ fun VictoryScreen(
                 }
             }
         }
+
+        val lanternPositions = getLanternWickPositions()
+
+        if (currentRound in 1..9) {
+            val offsetRatio = lanternPositions[currentRound - 1]
+
+            val flameWidth = maxWidth * 0.035f
+            val flameHeight = maxHeight * 0.08f
+
+            val offsetX = (maxWidth * offsetRatio.x) - (flameWidth / 2)
+            val offsetY = (maxHeight * offsetRatio.y) - (flameHeight / 2)
+
+            RoundCounter(
+                modifier = Modifier
+                    .offset(x = offsetX, y = offsetY)
+                    .size(width = flameWidth, height = flameHeight),
+                roundCounter = currentRound,fontSize=150
+            )
+        }
     }
 }
 
@@ -126,4 +149,18 @@ private fun getTrackPositions(): List<Pair<Int, Offset>> {
     }
 
     return positions
+}
+
+private fun getLanternWickPositions(): List<Offset> {
+    return listOf(
+        Offset(0.250f, 0.200f),//Offset(0.250f, 0.205f)
+        Offset(0.314f, 0.360f),//Offset(0.368f, 0.44f)
+        Offset(0.385f, 0.200f),
+        Offset(0.452f, 0.360f),
+        Offset(0.520f, 0.195f),
+        Offset(0.587f, 0.360f),
+        Offset(0.655f, 0.190f),
+        Offset(0.722f, 0.355f),
+        Offset(0.790f, 0.190f)
+    )
 }

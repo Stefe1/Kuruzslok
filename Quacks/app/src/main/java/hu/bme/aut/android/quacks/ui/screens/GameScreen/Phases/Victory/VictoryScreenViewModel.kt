@@ -41,6 +41,11 @@ class VictoryScreenViewModel(
     private val _playersUiData = MutableStateFlow<Map<String, PlayerVictoryData>>(emptyMap())
     val playerUi = _playersUiData.asStateFlow()
 
+    private val _roundCounter = MutableStateFlow(1)
+
+    val roundCounter = _roundCounter.asStateFlow()
+
+
     val ratMap = mutableMapOf(
         2 to RatDirection.LEFT,
         5 to RatDirection.LEFT,
@@ -88,7 +93,7 @@ class VictoryScreenViewModel(
                             }
 
                         }
-
+                        _roundCounter.update { room.round }
                         isInitialized=true
                         proceedWithSteps()
                     }

@@ -6,7 +6,7 @@ import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Ingredient
 data class LocalGameState(
     val remotePlayerData: PlayerData = PlayerData(), // A netes adat
     val currentBag: List<Ingredient> = emptyList(),  // A jelenlegi (kevert) zsák
-    val pendingChoices: List<DisplayChoice>? = null,// A felugró ablakhozÍ
+    val pendingChoices: List<DisplayChoice<LocalGameState>>? = null,// A felugró ablakhozÍ
     val evalFunctions: List<Ingredient> = emptyList(),
     val cauldron: List<Field> = emptyList(), // A letett zsetonok listája
     val startingPosition: Int =0,

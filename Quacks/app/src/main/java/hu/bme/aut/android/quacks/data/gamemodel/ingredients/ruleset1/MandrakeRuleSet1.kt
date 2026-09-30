@@ -15,7 +15,7 @@ class MandrakeRuleSet1 : IngredientRule<Mandrake> {
         val maxIndex = currentState.cauldron.lastIndex
         val newPosition = min(currentState.currentPosition + ingredient.value, maxIndex)
 
-        val choices = mutableListOf<DisplayChoice>()
+        val choices = mutableListOf<DisplayChoice<LocalGameState>>()
 
 
 

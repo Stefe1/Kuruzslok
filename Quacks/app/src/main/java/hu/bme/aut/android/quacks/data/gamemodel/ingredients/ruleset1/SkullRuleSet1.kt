@@ -25,7 +25,7 @@ class SkullSet1Rule : IngredientRule<Skull> {
         if (drawnIngredients.isEmpty()) {
             return currentState.copy(currentPosition = newPosition, cauldron = newCauldron)
         }
-        val choices = mutableListOf<DisplayChoice>()
+        val choices = mutableListOf<DisplayChoice<LocalGameState>>()
 
         drawnIngredients.forEach { chosenIngredient ->
             choices.add(

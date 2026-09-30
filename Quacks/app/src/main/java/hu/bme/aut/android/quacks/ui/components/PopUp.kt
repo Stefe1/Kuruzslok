@@ -27,7 +27,7 @@ import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.DisplayChoice
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.Enum.ContentType
 
 @Composable
-fun PopUp(modifier: Modifier = Modifier, choices: List<DisplayChoice>, onChoiceClicked: ((LocalGameState) -> LocalGameState) -> Unit
+fun<T> PopUp(modifier: Modifier = Modifier, choices: List<DisplayChoice<T>>, onChoiceClicked: ((T) -> T) -> Unit
 ){
 
     Column(modifier = modifier) {
@@ -73,12 +73,12 @@ fun PopUp(modifier: Modifier = Modifier, choices: List<DisplayChoice>, onChoiceC
 @Preview
 @Composable
 fun PopUpPreview(){
-    PopUp(
+    PopUp<LocalGameState>(
         choices= listOf(
             DisplayChoice(ContentType.String, "Teszt 1", { it }),
             DisplayChoice(ContentType.String, "Teszt 2", { it })
         ),
-        onChoiceClicked = {} // Üres lambda a preview-hoz
+        onChoiceClicked = {}
     )
 }
 

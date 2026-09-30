@@ -110,5 +110,14 @@ class RewardsScreenViewModel(
         repository.updatePlayerStatus(roomId, playerId, true)
     }
 
+    fun applyPopUpChoice(stateTransformer: (RewardsState) -> RewardsState) {
+
+        _uiState.update { currentState ->
+            val newState = stateTransformer(currentState)
+            newState.copy()
+        }
+
+    }
+
 
 }

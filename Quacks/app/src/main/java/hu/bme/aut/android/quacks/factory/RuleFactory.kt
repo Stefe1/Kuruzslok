@@ -20,6 +20,7 @@ import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset1.SpiderRuleS
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.White
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.WhiteSet1Rule
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset2.GhostRuleSet2
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset2.SpiderRuleSet2
 import kotlin.reflect.KClass
 
 object RuleFactory {
@@ -48,6 +49,7 @@ object RuleFactory {
         }
         rules[Spider::class] = when (config.spiderSet) {
             "SET_1" -> SpiderRuleSet1()
+            "SET_2" -> SpiderRuleSet2()
             else -> SpiderRuleSet1()
         }
         rules[Ghost::class] = when (config.ghostSet) {

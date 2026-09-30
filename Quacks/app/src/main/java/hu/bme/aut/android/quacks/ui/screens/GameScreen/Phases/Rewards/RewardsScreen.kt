@@ -53,6 +53,12 @@ fun RewardsScreen( viewModel: RewardsScreenViewModel){
         Row(modifier = Modifier.fillMaxSize().padding(end = 10.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.End) {
             MedievalButton(inputString = "Continue", modifier = Modifier.width(150.dp).height(80.dp) , fontSize=40, onClick = { viewModel.changePlayerToReady() } , isEnabled =  !ready)
         }
+        Row(modifier = Modifier.fillMaxSize().padding(start = 10.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
+            if (!state.pendingChoices.isNullOrEmpty()){
+                PopUp(choices = state.pendingChoices!![0], onChoiceClicked = {viewModel.applyPopUpChoice(it)}, modifier = Modifier.fillMaxWidth(0.7f).fillMaxHeight(0.7f))
+            }
+
+        }
 
         Row(modifier = Modifier.fillMaxSize().padding(start = 10.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
             if (ready){

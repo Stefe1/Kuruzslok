@@ -1,15 +1,23 @@
 package hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset2
 
 import hu.bme.aut.android.quacks.R
+import hu.bme.aut.android.quacks.data.database.entity.IngredientEntity
 import hu.bme.aut.android.quacks.data.database.entity.PlayerData
 import hu.bme.aut.android.quacks.data.database.repository.GameRepository
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.EvaluateRule
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Ghost
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Mandrake
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Mushroom
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Skull
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Spider
+import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.DisplayChoice
+import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.Enum.ContentType
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
 import hu.bme.aut.android.quacks.data.gamemodel.phases.rewards.EvaluationReward
 import hu.bme.aut.android.quacks.data.gamemodel.phases.rewards.RewardsState
 import hu.bme.aut.android.quacks.data.gamemodel.phases.shopping.ShopItem
 import hu.bme.aut.android.quacks.data.gamemodel.phases.shopping.ShoppingList
+import hu.bme.aut.android.quacks.factory.IconFactory
 import kotlin.math.min
 
 class SpiderRuleSet2 : EvaluateRule<Spider> {
@@ -22,7 +30,6 @@ class SpiderRuleSet2 : EvaluateRule<Spider> {
             if (index == newPosition) field.copy(ingredient = ingredient) else field
         }
 
-        // ÚJ LOGIKA: Csak akkor adjuk hozzá, ha még nincs benne Pók!
         val alreadyHasSpider = currentState.evalFunctions.any { it is Spider }
         val newEvalFunctions = if (alreadyHasSpider) {
             currentState.evalFunctions
@@ -33,7 +40,7 @@ class SpiderRuleSet2 : EvaluateRule<Spider> {
         return currentState.copy(
             currentPosition = newPosition,
             cauldron = newCauldron,
-            evalFunctions = newEvalFunctions // Itt garantáltan maximum 1 pók lesz
+            evalFunctions = newEvalFunctions
         )
     }
 
@@ -50,26 +57,86 @@ class SpiderRuleSet2 : EvaluateRule<Spider> {
         val occupiedIngredients = state.cauldron.mapNotNull { it.ingredient }
         val lastTwoIngredients = occupiedIngredients.takeLast(2)
 
-        val qualifyingSpidersCount = lastTwoIngredients.count { it is Spider }
+        val spiderFields = lastTwoIngredients.filterIsInstance<Spider>()
 
-        if (qualifyingSpidersCount > 0) {
+        var rewards = mutableListOf<EvaluationReward>()
+        var rewardsChoices = mutableListOf<List<DisplayChoice<RewardsState>>>()
 
-            repository.addRubies(roomId, playerId, amountToAdd = qualifyingSpidersCount)
+        for (i in 0..<spiderFields.size) {
+            val spiderValue = spiderFields[i].value
+            when(spiderValue){
+                1->{
+                    rewards.add(EvaluationReward(count = 1, iconId = R.drawable.ingredient_pumpkin, ingredientValue = 1))
+                    val pumpkinEntity = IngredientEntity("Pumpkin", value = 1)
+                    repository.addIngredientToMasterBag(roomId, playerId, pumpkinEntity)
+                }
+                2->{
+                    rewardsChoices.add(listOf<DisplayChoice<RewardsState>>(
+                        DisplayChoice<RewardsState>(
+                            contentType = ContentType.Icon,
+                            content = "${IconFactory.buildIconId(Skull(value = 1))}",
+                            value = 1,
+                            onClick = { latestState ->
+                                repository.addIngredientToMasterBag(roomId, playerId, IngredientEntity("Skull", value = 1))
+                                latestState.copy(
+                                    pendingChoices = latestState.pendingChoices?.drop(1),
+                                    spiderRewards= latestState.spiderRewards +  EvaluationReward(count = 1 , iconId = R.drawable.ingredient_skull, ingredientValue = 1)
+                                )
+                            }
+                        ),
+                        DisplayChoice<RewardsState>(
+                            contentType = ContentType.Icon,
+                            content = "${IconFactory.buildIconId(Mushroom(value = 1))}",
+                            value = 1,
+                            onClick = { latestState ->
+                                repository.addIngredientToMasterBag(roomId, playerId, IngredientEntity("Mushroom", value = 1))
+                                latestState.copy(
+                                    pendingChoices = latestState.pendingChoices?.drop(1),
+                                    spiderRewards= latestState.spiderRewards +  EvaluationReward(count = 1 , iconId = R.drawable.ingredient_mushroom, ingredientValue = 1)
+                                )
+                            }
+                        )
+
+                    ))
 
 
-            val newSpiderReward = EvaluationReward(
-                count = qualifyingSpidersCount,
-                iconId = R.drawable.rubint_nagy
-            )
+                }
+                4->{
+                    rewardsChoices.add(listOf<DisplayChoice<RewardsState>>(
+                        DisplayChoice<RewardsState>(
+                            contentType = ContentType.Icon,
+                            content = "${IconFactory.buildIconId(Mandrake(value = 1))}",
+                            value = 1,
+                            onClick = { latestState ->
+                                repository.addIngredientToMasterBag(roomId, playerId, IngredientEntity("Mandrake", value = 1))
+                                latestState.copy(
+                                    pendingChoices = latestState.pendingChoices?.drop(1),
+                                    spiderRewards= latestState.spiderRewards +  EvaluationReward(count = 1 , iconId = R.drawable.ingredient_mandrake, ingredientValue = 1)
+                                )
+                            }
+                        ),
+                        DisplayChoice<RewardsState>(
+                            contentType = ContentType.Icon,
+                            content = "${IconFactory.buildIconId(Ghost(value = 1))}",
+                            value = 1,
+                            onClick = { latestState ->
+                                repository.addIngredientToMasterBag(roomId, playerId, IngredientEntity("Ghost", value = 1))
+                                latestState.copy(
+                                    pendingChoices = latestState.pendingChoices?.drop(1),
+                                    spiderRewards= latestState.spiderRewards +  EvaluationReward(count = 1 , iconId = R.drawable.ingredient_ghost, ingredientValue = 1)
+                                )
+                            }
+                        )
+
+                    ))
 
 
-            return currentRewards.copy(
-                spiderRewards = currentRewards.spiderRewards + newSpiderReward
-            )
+                }
+            }
         }
 
 
-        return currentRewards
+        return currentRewards.copy(pendingChoices = rewardsChoices, spiderRewards = rewards)
     }
 
 

@@ -40,7 +40,7 @@ fun DeathScreen(viewModel: DeathScreenViewModel){
 
                 Image(painter = painterResource(id=R.drawable.shop_framed), contentDescription = "a Button",
                     contentScale = ContentScale.FillBounds,
-                    modifier = Modifier.fillMaxWidth(0.5f).clickable(enabled = !isReady){viewModel.changePlayerEvalRoute("VICTORY")})
+                    modifier = Modifier.fillMaxWidth(0.5f).clickable(enabled = !isReady){viewModel.changePlayerEvalRoute("SHOP")})
             }
 
         }

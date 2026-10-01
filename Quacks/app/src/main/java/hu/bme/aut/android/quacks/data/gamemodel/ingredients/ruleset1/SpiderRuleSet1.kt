@@ -34,7 +34,6 @@ class SpiderRuleSet1 : EvaluateRule<Spider> {
             currentPosition = newPosition,
             cauldron = newCauldron,
             evalFunctions = newEvalFunctions,
-            multiplier = 1
         )
     }
 

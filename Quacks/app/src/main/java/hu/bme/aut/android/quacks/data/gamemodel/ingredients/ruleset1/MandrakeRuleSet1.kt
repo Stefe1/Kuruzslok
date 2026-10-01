@@ -52,7 +52,6 @@ class MandrakeRuleSet1 : IngredientRule<Mandrake> {
             currentPosition = newPosition,
             cauldron = newCauldron,
             pendingChoices = if(choices.isEmpty()) null else choices,
-            multiplier = 1
         )
     }
 

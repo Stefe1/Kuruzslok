@@ -33,7 +33,6 @@ class MushroomRuleSet1 : IngredientRule<Mushroom> {
         return currentState.copy(
             currentPosition = newPosition,
             cauldron = newCauldron,
-            multiplier = 1
         )
     }
 

@@ -41,7 +41,6 @@ class SkullSet1Rule : IngredientRule<Skull> {
                         latestState.copy(
                             currentBag = newBag,
                             nextIngredient = chosenIngredient,
-                            multiplier = 1
                         )
                     }
                 )
@@ -77,3 +76,4 @@ class SkullSet1Rule : IngredientRule<Skull> {
         ))
     }
 }
+

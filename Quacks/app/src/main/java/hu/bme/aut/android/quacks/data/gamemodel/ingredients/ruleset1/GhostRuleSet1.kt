@@ -29,7 +29,6 @@ class GhostRuleSet1 : EvaluateRule<Ghost> {
             currentPosition = newPosition,
             cauldron = newCauldron,
             evalFunctions = newEvalFunctions,
-            multiplier = 1
         )
     }
 

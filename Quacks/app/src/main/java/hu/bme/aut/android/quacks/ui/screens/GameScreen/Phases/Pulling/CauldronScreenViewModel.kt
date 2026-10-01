@@ -153,7 +153,13 @@ class CauldronScreenViewModel(
         val newState = rule?.execute(currentState, ingredientToPlace)
 
         if (newState != null) {
-            _uiState.value = newState.copy(selectedIngredient = null)
+
+            val nextMultiplier = if (currentState.multiplier > 1) {
+                1
+            } else {
+                newState.multiplier
+            }
+            _uiState.value = newState.copy(selectedIngredient = null, multiplier = nextMultiplier)
 
             repository.updatePlayerPosition(
                 roomId = roomId,

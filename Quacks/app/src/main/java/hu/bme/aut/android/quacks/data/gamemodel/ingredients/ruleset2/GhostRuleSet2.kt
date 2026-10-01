@@ -29,8 +29,7 @@ class GhostRuleSet2 : EvaluateRule<Ghost> {
         return currentState.copy(
             currentPosition = newPosition,
             cauldron = newCauldron,
-            evalFunctions = newEvalFunctions,
-            multiplier = 1
+            evalFunctions = newEvalFunctions
         )
     }
 
@@ -168,7 +167,7 @@ class GhostRuleSet2 : EvaluateRule<Ghost> {
     }
     override fun getShopItems(): ShoppingList {
         return ShoppingList(
-            name = "ghost", set = "SET_1", shoppingItems = listOf(
+            name = "ghost", set = "SET_2", shoppingItems = listOf(
                 ShopItem(ingredient = Ghost(value = 1), cost = 9)
             )
         )

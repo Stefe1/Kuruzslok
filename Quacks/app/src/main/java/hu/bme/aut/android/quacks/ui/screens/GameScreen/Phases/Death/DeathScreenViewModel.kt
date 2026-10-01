@@ -29,7 +29,7 @@ class DeathScreenViewModel(
     private val playerId = Firebase.auth.currentUser?.uid ?: throw Exception("No user logged in")
 
     init {
-        if (!localGameState.exploded){
+        if (!localGameState.exploded||(localGameState.explosionProtection>0)){
             changePlayerToReady()
         }
 

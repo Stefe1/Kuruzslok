@@ -153,13 +153,18 @@ class CauldronScreenViewModel(
         val newState = rule?.execute(currentState, ingredientToPlace)
 
         if (newState != null) {
+            val protectionVal = if (ingredientToPlace is hu.bme.aut.android.quacks.data.gamemodel.ingredients.Skull) {
+                newState.explosionProtection
+            } else {
+                if (currentState.explosionProtection > 0) currentState.explosionProtection - 1 else 0
+            }
 
             val nextMultiplier = if (currentState.multiplier > 1) {
                 1
             } else {
                 newState.multiplier
             }
-            _uiState.value = newState.copy(selectedIngredient = null, multiplier = nextMultiplier)
+            _uiState.value = newState.copy(selectedIngredient = null, explosionProtection = protectionVal, multiplier = nextMultiplier)
 
             repository.updatePlayerPosition(
                 roomId = roomId,

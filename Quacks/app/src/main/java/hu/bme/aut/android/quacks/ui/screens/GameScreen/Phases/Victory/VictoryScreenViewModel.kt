@@ -146,19 +146,11 @@ class VictoryScreenViewModel(
         calculateRatBonuses()
         room.players.forEach { string, _ ->
             repository.updatePlayerStatus(roomId, string, false)
-            repository.updatePlayerEvalRoute(roomId, string, "DEFAULT")
-            repository.updateBlackChips(roomId, string, 0)
             repository.addVictoryPoints(roomId,string,
                 _players.value[string]?.thisRoundVictoryPoint ?: 0
             )
-            repository.updatePlayerVictoryPointsThisRound(roomId, string, 0)
-            if (room.round==5){
-                val bonusWhite = IngredientEntity(type = "White", value = 1)
-                repository.addIngredientToMasterBag(roomId,string, bonusWhite)
-            }
         }
-        repository.updateRoomStatus(roomId, "PULLING")
-        repository.increaseRoundCount(roomId, playerId, room.round + 1)
+        repository.updateRoomStatus(roomId, "RUBIESHOP")
 
     }
 
@@ -194,3 +186,4 @@ class VictoryScreenViewModel(
         }
     }
 }
+

@@ -4,11 +4,11 @@ import hu.bme.aut.android.quacks.data.database.entity.PlayerData
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Ingredient
 
 data class LocalGameState(
-    val remotePlayerData: PlayerData = PlayerData(), // A netes adat
-    val currentBag: List<Ingredient> = emptyList(),  // A jelenlegi (kevert) zsák
-    val pendingChoices: List<DisplayChoice<LocalGameState>>? = null,// A felugró ablakhozÍ
+    val remotePlayerData: PlayerData = PlayerData(),
+    val currentBag: List<Ingredient> = emptyList(),
+    val pendingChoices: List<DisplayChoice<LocalGameState>>? = null,
     val evalFunctions: List<Ingredient> = emptyList(),
-    val cauldron: List<Field> = emptyList(), // A letett zsetonok listája
+    val cauldron: List<Field> = emptyList(),
     val startingPosition: Int =0,
     val ratBonus: Int = 1,
     val currentPosition: Int = startingPosition+ratBonus,

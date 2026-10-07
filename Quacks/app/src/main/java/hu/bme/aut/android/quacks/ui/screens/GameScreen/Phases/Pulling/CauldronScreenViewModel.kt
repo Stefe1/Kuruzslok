@@ -75,7 +75,8 @@ class CauldronScreenViewModel(
                                 currentState.copy(
                                     startingPosition = myPlayerData.startingPosition,
                                     ratBonus = myPlayerData.ratBonus,
-                                    currentPosition = actualStartPos
+                                    currentPosition = actualStartPos,
+                                    hasFlask = myPlayerData.hasFlask
                                 )
                             }
 
@@ -127,6 +128,7 @@ class CauldronScreenViewModel(
             selectedIngredient = null,
             hasFlask = false
         )
+        repository.updatePlayerFlask(roomId, playerId, false)
     }
 
     fun changePlayerToReady(){

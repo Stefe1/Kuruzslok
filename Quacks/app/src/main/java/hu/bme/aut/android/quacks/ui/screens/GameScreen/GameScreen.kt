@@ -10,6 +10,8 @@ import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Pulling.CauldronSc
 import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Pulling.CauldronScreenViewModel
 import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Rewards.RewardsScreen
 import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Rewards.RewardsScreenViewModel
+import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.RubieShop.RubieShopScreen
+import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.RubieShop.RubieShopScreenViewModel
 import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Shop.ShopScreen
 import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Shop.ShopScreenViewModel
 import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Victory.VictoryScreen
@@ -50,7 +52,13 @@ fun GameScreen(backButton: ()-> Unit, continueButton: ()-> Unit, roomId: String,
                 VictoryScreenViewModel(roomId = roomId)
             }
                 VictoryScreen(viewModel = victoryScreenViewModel)
+        }
+        "RUBIESHOP" -> {
+            val rubieShopViewModel: RubieShopScreenViewModel = viewModel(key = state.round.toString()) {
+                RubieShopScreenViewModel(roomId = roomId)
             }
+            RubieShopScreen(rubieShopViewModel)
         }
     }
+}
 

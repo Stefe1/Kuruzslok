@@ -12,5 +12,6 @@ data class PlayerData(
     val ratBonus: Int = 0,
     val rubies: Int = 1,
     val blackChips: Int = 0,
-    val colour: String = ""
+    val colour: String = "",
+    val hasFlask: Boolean = true,
 )

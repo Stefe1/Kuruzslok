@@ -73,7 +73,8 @@ fun ShopScreen(viewModel: ShopScreenViewModel){
                 boardRight = { viewModel.increaseVarietyIndex() },
                 width = 500,
                 height = 250,
-                cost = currentShopItem.cost
+                cost = currentShopItem.cost,
+                onlyVariety = currentShopList.shoppingItems.size==1
             )
         }
 

@@ -143,9 +143,9 @@ class SpiderRuleSet2 : EvaluateRule<Spider> {
     override fun getShopItems(): ShoppingList {
         return ShoppingList(
             name = "spider", set = "SET_2", shoppingItems = listOf(
-                ShopItem(ingredient = Spider(value = 1), cost = 4),
-                ShopItem(ingredient = Spider(value = 2), cost = 8),
-                ShopItem(ingredient = Spider(value = 4), cost = 14)
+                ShopItem(ingredient = Spider(value = 1), cost = 6),
+                ShopItem(ingredient = Spider(value = 2), cost = 11),
+                ShopItem(ingredient = Spider(value = 4), cost = 18)
             )
         )
     }

@@ -26,9 +26,9 @@ class MandrakeRuleSet2 : IngredientRule<Mandrake> {
     override fun getShopItems(): ShoppingList {
         return ShoppingList(
             name = "mandrake", set = "SET_1", shoppingItems = listOf(
-                ShopItem(ingredient = Mandrake(value = 1), cost = 8),
-                ShopItem(ingredient = Mandrake(value = 2), cost = 12),
-                ShopItem(ingredient = Mandrake(value = 4), cost = 18)
+                ShopItem(ingredient = Mandrake(value = 1), cost = 9),
+                ShopItem(ingredient = Mandrake(value = 2), cost = 13),
+                ShopItem(ingredient = Mandrake(value = 4), cost = 19)
             )
         )
     }

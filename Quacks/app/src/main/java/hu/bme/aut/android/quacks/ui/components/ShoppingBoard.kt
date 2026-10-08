@@ -91,5 +91,5 @@ fun ShoppingBoard(width: Int = 700, height: Int = 440, namePlateText: String="",
 @Preview
 @Composable
 fun ShoppingBoardPreview(){
-    ShoppingBoard(namePlateText = "Name", description = "Description", ingredient = Mushroom(value = 1), cost = 1)
+    ShoppingBoard(namePlateText = "Name", description = "Description", ingredient = Mushroom(value = 1), cost = 1, onlyVariety = false)
 }

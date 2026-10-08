@@ -7,6 +7,7 @@ import com.google.firebase.auth.auth
 import hu.bme.aut.android.quacks.data.database.entity.IngredientEntity
 import hu.bme.aut.android.quacks.data.database.entity.PlayerData
 import hu.bme.aut.android.quacks.data.database.repository.GameRepository
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Butterfly
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.EvaluateRule
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Ingredient
@@ -30,7 +31,7 @@ class RewardsScreenViewModel(
 
     private var roomObserverJob: Job? = null
 
-    private val _uiState = MutableStateFlow(RewardsState())
+    private val _uiState = MutableStateFlow(RewardsState(localGameState = gameState))
     val uiState = _uiState.asStateFlow()
 
     private var activeRules: Map<KClass<out Ingredient>, IngredientRule<out Ingredient>> = emptyMap()
@@ -80,7 +81,7 @@ class RewardsScreenViewModel(
 
     private fun evaluateRewards(allPlayers: Map<String, PlayerData>) {
 
-        var accumulatedRewards = RewardsState()
+        var accumulatedRewards = RewardsState(localGameState = gameState)
 
         gameState.evalFunctions.forEach { ingredient ->
             val rule = activeRules[ingredient::class]
@@ -107,6 +108,14 @@ class RewardsScreenViewModel(
     }
 
     fun changePlayerToReady(){
+
+        val currentPosition = _uiState.value.localGameState.currentPosition
+        val scoreThisRound = uiState.value.localGameState.cauldron[currentPosition].victoryPoint
+        val isItARubyField = uiState.value.localGameState.cauldron[currentPosition].hasRuby
+        repository.updatePlayerVictoryPointsThisRound(roomId, playerId, scoreThisRound)
+        if (isItARubyField){
+            repository.addRubies(roomId, playerId, 1)
+        }
         repository.updatePlayerStatus(roomId, playerId, true)
     }
 

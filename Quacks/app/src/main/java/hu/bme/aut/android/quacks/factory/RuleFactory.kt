@@ -29,6 +29,7 @@ import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset3.MushroomRul
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset3.SkullRuleSet3
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset3.SpiderRuleSet3
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset4.MandrakeRuleSet4
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset4.MushroomRuleSet4
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset4.SkullRuleSet4
 import kotlin.reflect.KClass
 
@@ -39,6 +40,7 @@ object RuleFactory {
         rules[Mushroom::class] = when (config.mushroomSet) {
             "SET_1" -> MushroomRuleSet1()
             "SET_3" -> MushroomRuleSet3()
+            "SET_4" -> MushroomRuleSet4()
             else -> MushroomRuleSet1()
         }
         rules[Pumpkin::class] = when (config.pumpkinSet) {

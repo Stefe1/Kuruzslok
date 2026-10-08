@@ -26,6 +26,7 @@ import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset2.SpiderRuleS
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset3.GhostRuleSet3
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset3.MandrakeRuleSet3
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset3.MushroomRuleSet3
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset3.SkullRuleSet3
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset3.SpiderRuleSet3
 import kotlin.reflect.KClass
 
@@ -55,6 +56,7 @@ object RuleFactory {
         rules[Skull::class] = when (config.skullSet) {
             "SET_1" -> SkullSet1Rule()
             "SET_2" -> SkullRuleSet2()
+            "SET_3" -> SkullRuleSet3()
             else -> SkullSet1Rule()
         }
         rules[Spider::class] = when (config.spiderSet) {

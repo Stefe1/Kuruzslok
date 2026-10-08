@@ -52,8 +52,8 @@ class GhostRuleSet1 : EvaluateRule<Ghost> {
 
         when {
             ghostCount >= 3 -> {
-                scoreToAdd = 1
-                dropletToAdd = 1 // Csepp előre léptetése
+                scoreToAdd = 2
+                dropletToAdd = 1
             }
             ghostCount == 2 -> {
                 scoreToAdd = 1

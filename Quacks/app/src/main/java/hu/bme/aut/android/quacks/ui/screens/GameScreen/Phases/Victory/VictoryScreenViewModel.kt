@@ -131,6 +131,10 @@ class VictoryScreenViewModel(
                 }
                 delay(1000)
             }
+            if (_roundCounter.value < 9){
+                _roundCounter.update { it+1 }
+            }
+            delay(1000)
             changePlayerToReady()
         }
     }

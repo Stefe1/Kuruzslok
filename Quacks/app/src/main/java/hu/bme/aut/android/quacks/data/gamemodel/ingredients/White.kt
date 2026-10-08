@@ -11,6 +11,7 @@ class WhiteSet1Rule : IngredientRule<White> {
         val newPosition = min(currentState.currentPosition + ingredient.value * currentState.multiplier, maxIndex)
 
         val newWhitePoints = currentState.whitePoints + ingredient.value
+        val whiteLimit = currentState.whiteLimit
 
         val newCauldron = currentState.cauldron.mapIndexed { index, field ->
             if (index == newPosition) {
@@ -24,7 +25,7 @@ class WhiteSet1Rule : IngredientRule<White> {
             currentPosition = newPosition,
             cauldron = newCauldron,
             whitePoints = newWhitePoints,
-            exploded = newWhitePoints > 7
+            exploded = newWhitePoints > whiteLimit
         )
     }
 

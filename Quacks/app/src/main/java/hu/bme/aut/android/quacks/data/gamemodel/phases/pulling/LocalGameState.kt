@@ -14,6 +14,7 @@ data class LocalGameState(
     val currentPosition: Int = startingPosition+ratBonus,
     val exploded: Boolean = false,
     val whitePoints: Int = 0,
+    val whiteLimit: Int = 7,
     val selectedIngredient: Ingredient? = null,
     val nextIngredient: Ingredient? = null,
     val hasFlask: Boolean = true,

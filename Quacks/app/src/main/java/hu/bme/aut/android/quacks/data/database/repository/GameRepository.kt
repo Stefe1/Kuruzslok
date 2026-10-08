@@ -166,6 +166,15 @@ class GameRepository {
         playerRef.updateChildren(updates)
     }
 
+    fun addVictoryPointsThisRound(roomId: String, playerId: String, victoryPoints: Int) {
+        val playerRef = database.child("rooms").child(roomId).child("players").child(playerId)
+        val updates = mapOf(
+            "victoryPointsThisRound" to  ServerValue.increment(victoryPoints.toLong())
+        )
+
+        playerRef.updateChildren(updates)
+    }
+
     fun addVictoryPoints(roomId: String, playerId: String, amountToAdd: Int) {
         val playerRef = database.child("rooms").child(roomId).child("players").child(playerId)
         val updates = mapOf(

@@ -16,6 +16,7 @@ data class LocalGameState(
     val whitePoints: Int = 0,
     val whiteLimit: Int = 7,
     val rubies: Int = 0,
+    val victoryPoints: Int = 0,
     val selectedIngredient: Ingredient? = null,
     val nextIngredient: Ingredient? = null,
     val hasFlask: Boolean = true,

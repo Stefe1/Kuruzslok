@@ -139,7 +139,10 @@ class CauldronScreenViewModel(
         if (rubies>0){
             repository.addRubies(roomId, playerId, rubies)
         }
-
+        val victoryPoints = _uiState.value.victoryPoints
+        if (victoryPoints>0){
+            repository.addVictoryPointsThisRound(roomId, playerId, victoryPoints)
+        }
 
         repository.updateBlackChips(roomId, playerId, myBlackChips)
         repository.updatePlayerStatus(roomId, playerId, true)

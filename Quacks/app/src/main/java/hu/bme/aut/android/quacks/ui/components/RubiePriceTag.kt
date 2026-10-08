@@ -34,8 +34,8 @@ fun RubiePriceTag(modifier: Modifier = Modifier, content: PriceTagContent) {
             }
             PriceTagContent.STARTING -> {
                 Image(modifier = Modifier.fillMaxSize(),painter = painterResource(id=R.drawable.price_tag_right), contentDescription = "a Button", contentScale = ContentScale.FillBounds,)
-                Box(modifier = Modifier.fillMaxWidth(0.6f).fillMaxHeight(),
-                    contentAlignment = Alignment.Center)
+                Box(modifier = Modifier.fillMaxWidth(0.75f).fillMaxHeight(),
+                    contentAlignment = Alignment.CenterStart)
                 {
                     Image(modifier = Modifier.fillMaxSize(0.75f),painter = painterResource(id=R.drawable.starting_point_for_rubies), contentDescription = "a Button", contentScale = ContentScale.FillBounds,)
 

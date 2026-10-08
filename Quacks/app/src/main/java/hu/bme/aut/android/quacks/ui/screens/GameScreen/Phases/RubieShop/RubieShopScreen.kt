@@ -50,7 +50,7 @@ fun RubieShopScreen(viewModel: RubieShopScreenViewModel){
             modifier = Modifier.fillMaxSize()
         )
         Column(modifier = Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-            Row(modifier = Modifier.fillMaxWidth(0.5f).fillMaxHeight(0.8f), horizontalArrangement = Arrangement.SpaceAround, verticalAlignment = Alignment.Bottom) {
+            Row(modifier = Modifier.fillMaxWidth(0.4f).fillMaxHeight(0.8f), horizontalArrangement = Arrangement.SpaceAround, verticalAlignment = Alignment.Bottom) {
                 RubiePriceTag(modifier = Modifier.fillMaxHeight(0.2f).weight(0.45f), content = PriceTagContent.FLASK)
                 Spacer(modifier = Modifier.weight(0.1f))
                 RubiePriceTag(modifier = Modifier.fillMaxHeight(0.2f).weight(0.45f), content = PriceTagContent.STARTING)

@@ -28,6 +28,7 @@ import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset3.MandrakeRul
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset3.MushroomRuleSet3
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset3.SkullRuleSet3
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset3.SpiderRuleSet3
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset4.MandrakeRuleSet4
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset4.SkullRuleSet4
 import kotlin.reflect.KClass
 
@@ -48,6 +49,7 @@ object RuleFactory {
             "SET_1" -> MandrakeRuleSet1()
             "SET_2" -> MandrakeRuleSet2()
             "SET_3" -> MandrakeRuleSet3()
+            "SET_4" -> MandrakeRuleSet4()
             else -> MandrakeRuleSet1()
         }
         rules[White::class] = when (config.whiteSet) {

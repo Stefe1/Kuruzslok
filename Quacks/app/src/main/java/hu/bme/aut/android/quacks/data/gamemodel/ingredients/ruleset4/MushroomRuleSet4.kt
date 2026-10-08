@@ -33,10 +33,10 @@ class MushroomRuleSet4 : IngredientRule<Mushroom> {
 
     override fun getShopItems(): ShoppingList {
         return ShoppingList(
-            name = "mushroom", set = "SET_3", shoppingItems = listOf(
-                ShopItem(ingredient = Mushroom(value = 1), cost = 5),
-                ShopItem(ingredient = Mushroom(value = 2), cost = 9),
-                ShopItem(ingredient = Mushroom(value = 4), cost = 15)
+            name = "mushroom", set = "SET_4", shoppingItems = listOf(
+                ShopItem(ingredient = Mushroom(value = 1), cost = 7),
+                ShopItem(ingredient = Mushroom(value = 2), cost = 11),
+                ShopItem(ingredient = Mushroom(value = 4), cost = 17)
             )
         )
     }

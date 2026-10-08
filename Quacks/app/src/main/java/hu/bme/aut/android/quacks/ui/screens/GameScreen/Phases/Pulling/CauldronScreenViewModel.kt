@@ -175,7 +175,7 @@ class CauldronScreenViewModel(
                 playerId = playerId,
                 newPosition = newState.currentPosition
             )
-            if (newState.exploded || newState.currentBag.isEmpty()) {
+            if (newState.exploded || newState.currentBag.isEmpty()&& newState.pendingChoices==null) {
                 changePlayerToReady()
             }
         }

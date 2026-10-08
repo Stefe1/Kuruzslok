@@ -11,6 +11,7 @@ import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Ingredient
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.IngredientRule
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Mandrake
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Skull
 import hu.bme.aut.android.quacks.factory.BoardFactory.generateEmptyBoard
 import hu.bme.aut.android.quacks.factory.RuleFactory
 import kotlinx.coroutines.Job
@@ -135,11 +136,11 @@ class CauldronScreenViewModel(
     fun changePlayerToReady(){
         onScreenSwitch(_uiState.value)
         val myBlackChips = _uiState.value.cauldron.mapNotNull { it.ingredient }.count { it is Butterfly }
-        val rubies = _uiState.value.rubies
+        val rubies = _uiState.value.optionalVariables["RUBIES"] ?: 0
         if (rubies>0){
             repository.addRubies(roomId, playerId, rubies)
         }
-        val victoryPoints = _uiState.value.victoryPoints
+        val victoryPoints = _uiState.value.optionalVariables["VICTORY"] ?: 0
         if (victoryPoints>0){
             repository.addVictoryPointsThisRound(roomId, playerId, victoryPoints)
         }
@@ -157,10 +158,15 @@ class CauldronScreenViewModel(
         val newState = rule?.execute(currentState, ingredientToPlace)
 
         if (newState != null) {
-            val protectionVal = if (ingredientToPlace is hu.bme.aut.android.quacks.data.gamemodel.ingredients.Skull) {
-                newState.explosionProtection
-            } else {
-                if (currentState.explosionProtection > 0) currentState.explosionProtection - 1 else 0
+            val currentProtection = newState.optionalVariables["PROTECTION"] ?: 0
+            var optionalVariables = newState.optionalVariables
+            if (currentProtection>0){
+                val protectionVal = if (ingredientToPlace is Skull) {
+                    currentProtection
+                } else {
+                    if (currentProtection > 0) currentProtection - 1 else 0
+                }
+                optionalVariables + ("PROTECTION" to protectionVal)
             }
 
             val nextMultiplier = if (currentState.multiplier > 1 && ingredientToPlace !is Mandrake) {
@@ -168,7 +174,7 @@ class CauldronScreenViewModel(
             } else {
                 newState.multiplier
             }
-            _uiState.value = newState.copy(selectedIngredient = null, explosionProtection = protectionVal, multiplier = nextMultiplier)
+            _uiState.value = newState.copy(selectedIngredient = null, optionalVariables = optionalVariables, multiplier = nextMultiplier)
 
             repository.updatePlayerPosition(
                 roomId = roomId,

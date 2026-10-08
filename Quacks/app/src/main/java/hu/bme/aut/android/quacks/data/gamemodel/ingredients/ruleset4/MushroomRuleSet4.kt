@@ -22,11 +22,12 @@ class MushroomRuleSet4 : IngredientRule<Mushroom> {
                 field
             }
         }
+        val optionalRules = currentState.optionalVariables + ("ADDITIONAL_WHITE_MOVES" to 1)
 
         return currentState.copy(
             currentPosition = newPosition,
             cauldron = newCauldron,
-            additionalWhiteMove = 1
+            optionalVariables = optionalRules
         )
     }
 

@@ -15,6 +15,7 @@ import kotlin.math.min
 class GhostRuleSet1 : EvaluateRule<Ghost> {
 
     override fun execute(currentState: LocalGameState, ingredient: Ghost): LocalGameState {
+        
         val maxIndex = currentState.cauldron.lastIndex
         val newPosition = min(currentState.currentPosition + ingredient.value * currentState.multiplier, maxIndex)
 

@@ -20,10 +20,12 @@ class SkullRuleSet2 : IngredientRule<Skull> {
         }
         val protectionValue=ingredient.value
 
+        val optionalVariables = currentState.optionalVariables + ("PROTECTION" to protectionValue)
+
         return currentState.copy(
             currentPosition = newPosition,
             cauldron = newCauldron,
-            explosionProtection = protectionValue
+            optionalVariables = optionalVariables
 
         )
     }

@@ -17,12 +17,13 @@ class SkullRuleSet4 : IngredientRule<Skull> {
         }
         val hasRubies = currentState.cauldron[newPosition].hasRuby
 
-        val victoryPointCount = if (hasRubies) currentState.victoryPoints + ingredient.value else currentState.victoryPoints
+        val currentVictoryPoints = currentState.optionalVariables["VICTORY"] ?: 0
+        val newOptionalVariables = currentState.optionalVariables + ("VICTORY" to currentVictoryPoints + if (hasRubies) ingredient.value else 0)
 
         return currentState.copy(
             currentPosition = newPosition,
             cauldron = newCauldron,
-            victoryPoints = victoryPointCount
+            optionalVariables = newOptionalVariables
         )
     }
 

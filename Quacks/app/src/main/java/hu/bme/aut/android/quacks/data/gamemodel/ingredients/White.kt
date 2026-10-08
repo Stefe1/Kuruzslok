@@ -7,7 +7,7 @@ import kotlin.math.min
 
 class WhiteSet1Rule : IngredientRule<White> {
     override fun execute(currentState: LocalGameState, ingredient: White): LocalGameState {
-        val additionalMove = if (ingredient.value == 1) currentState.additionalWhiteMove else 0
+        val additionalMove = if (ingredient.value == 1) currentState.optionalVariables["ADDITIONAL_WHITE_MOVES"] ?: 0 else 0
         val maxIndex = currentState.cauldron.lastIndex
         val newPosition = min(currentState.currentPosition + ingredient.value * currentState.multiplier + additionalMove, maxIndex)
 

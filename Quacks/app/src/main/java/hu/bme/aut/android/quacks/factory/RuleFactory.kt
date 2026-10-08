@@ -23,6 +23,7 @@ import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset2.GhostRuleSe
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset2.MandrakeRuleSet2
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset2.SkullRuleSet2
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset2.SpiderRuleSet2
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset3.GhostRuleSet3
 import kotlin.reflect.KClass
 
 object RuleFactory {
@@ -59,6 +60,7 @@ object RuleFactory {
         rules[Ghost::class] = when (config.ghostSet) {
             "SET_1" -> GhostRuleSet1()
             "SET_2" -> GhostRuleSet2()
+            "SET_3" -> GhostRuleSet3()
             else -> GhostRuleSet1()
         }
         rules[Butterfly::class] = when (config.butterflySet) {

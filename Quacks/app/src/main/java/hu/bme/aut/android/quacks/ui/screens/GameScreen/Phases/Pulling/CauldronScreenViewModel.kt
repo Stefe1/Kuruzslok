@@ -10,6 +10,7 @@ import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Butterfly
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Ingredient
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.IngredientRule
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Mandrake
 import hu.bme.aut.android.quacks.factory.BoardFactory.generateEmptyBoard
 import hu.bme.aut.android.quacks.factory.RuleFactory
 import kotlinx.coroutines.Job
@@ -161,7 +162,7 @@ class CauldronScreenViewModel(
                 if (currentState.explosionProtection > 0) currentState.explosionProtection - 1 else 0
             }
 
-            val nextMultiplier = if (currentState.multiplier > 1) {
+            val nextMultiplier = if (currentState.multiplier > 1 && ingredientToPlace !is Mandrake) {
                 1
             } else {
                 newState.multiplier

@@ -111,11 +111,10 @@ class RewardsScreenViewModel(
 
         val currentPosition = _uiState.value.localGameState.currentPosition
         val scoreThisRound = uiState.value.localGameState.cauldron[currentPosition].victoryPoint
-        val currentRubies = _uiState.value.localGameState.rubies
-        val rubies = if (uiState.value.localGameState.cauldron[currentPosition].hasRuby) currentRubies + 1 else currentRubies
+        val isItARubyField = uiState.value.localGameState.cauldron[currentPosition].hasRuby
         repository.updatePlayerVictoryPointsThisRound(roomId, playerId, scoreThisRound)
-        if (rubies>0){
-            repository.addRubies(roomId, playerId, rubies)
+        if (isItARubyField){
+            repository.addRubies(roomId, playerId, 1)
         }
         repository.updatePlayerStatus(roomId, playerId, true)
     }

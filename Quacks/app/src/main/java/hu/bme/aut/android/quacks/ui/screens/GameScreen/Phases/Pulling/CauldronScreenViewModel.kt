@@ -135,6 +135,12 @@ class CauldronScreenViewModel(
     fun changePlayerToReady(){
         onScreenSwitch(_uiState.value)
         val myBlackChips = _uiState.value.cauldron.mapNotNull { it.ingredient }.count { it is Butterfly }
+        val rubies = _uiState.value.rubies
+        if (rubies>0){
+            repository.addRubies(roomId, playerId, rubies)
+        }
+
+
         repository.updateBlackChips(roomId, playerId, myBlackChips)
         repository.updatePlayerStatus(roomId, playerId, true)
     }

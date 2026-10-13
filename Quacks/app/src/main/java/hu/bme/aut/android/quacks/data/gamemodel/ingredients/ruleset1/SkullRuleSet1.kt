@@ -2,6 +2,7 @@ package hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset1
 
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.IngredientRule
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Skull
+import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.ChoiceContent
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.DisplayChoice
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.Enum.ContentType
@@ -30,9 +31,7 @@ class SkullSet1Rule : IngredientRule<Skull> {
         drawnIngredients.forEach { chosenIngredient ->
             choices.add(
                 DisplayChoice(
-                    contentType = ContentType.Icon,
-                    content = "${IconFactory.buildIconId(chosenIngredient)}",
-                    value = chosenIngredient.value,
+                    content = ChoiceContent.Icon(iconId = IconFactory.buildIconId(chosenIngredient), value = chosenIngredient.value),
                     onClick = { latestState ->
                         val unchosen = drawnIngredients.filter { it !== chosenIngredient }
 
@@ -49,8 +48,7 @@ class SkullSet1Rule : IngredientRule<Skull> {
 
         choices.add(
             DisplayChoice(
-                contentType = ContentType.String,
-                content = "Put them back",
+                content = ChoiceContent.Text("Put them back"),
                 onClick = { latestState ->
                     val newBag = (latestState.currentBag + drawnIngredients).shuffled()
                     latestState.copy(currentBag = newBag)

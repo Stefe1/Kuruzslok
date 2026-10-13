@@ -10,6 +10,7 @@ import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Mandrake
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Mushroom
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Skull
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Spider
+import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.ChoiceContent
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.DisplayChoice
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.Enum.ContentType
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
@@ -73,9 +74,7 @@ class SpiderRuleSet2 : EvaluateRule<Spider> {
                 2->{
                     rewardsChoices.add(listOf<DisplayChoice<RewardsState>>(
                         DisplayChoice<RewardsState>(
-                            contentType = ContentType.Icon,
-                            content = "${IconFactory.buildIconId(Skull(value = 1))}",
-                            value = 1,
+                            content = ChoiceContent.Icon(iconId = IconFactory.buildIconId(Skull(value = 1)), value = 1),
                             onClick = { latestState ->
                                 repository.addIngredientToMasterBag(roomId, playerId, IngredientEntity("Skull", value = 1))
                                 latestState.copy(
@@ -85,9 +84,7 @@ class SpiderRuleSet2 : EvaluateRule<Spider> {
                             }
                         ),
                         DisplayChoice<RewardsState>(
-                            contentType = ContentType.Icon,
-                            content = "${IconFactory.buildIconId(Mushroom(value = 1))}",
-                            value = 1,
+                            content = ChoiceContent.Icon(iconId = IconFactory.buildIconId(Mushroom(value = 1)), value = 1),
                             onClick = { latestState ->
                                 repository.addIngredientToMasterBag(roomId, playerId, IngredientEntity("Mushroom", value = 1))
                                 latestState.copy(
@@ -104,9 +101,7 @@ class SpiderRuleSet2 : EvaluateRule<Spider> {
                 4->{
                     rewardsChoices.add(listOf<DisplayChoice<RewardsState>>(
                         DisplayChoice<RewardsState>(
-                            contentType = ContentType.Icon,
-                            content = "${IconFactory.buildIconId(Mandrake(value = 1))}",
-                            value = 1,
+                            content = ChoiceContent.Icon(iconId = IconFactory.buildIconId(Mandrake(value = 1)), value = 1),
                             onClick = { latestState ->
                                 repository.addIngredientToMasterBag(roomId, playerId, IngredientEntity("Mandrake", value = 1))
                                 latestState.copy(
@@ -116,9 +111,7 @@ class SpiderRuleSet2 : EvaluateRule<Spider> {
                             }
                         ),
                         DisplayChoice<RewardsState>(
-                            contentType = ContentType.Icon,
-                            content = "${IconFactory.buildIconId(Ghost(value = 1))}",
-                            value = 1,
+                            content = ChoiceContent.Icon(iconId = IconFactory.buildIconId(Ghost(value = 1)), value = 1),
                             onClick = { latestState ->
                                 repository.addIngredientToMasterBag(roomId, playerId, IngredientEntity("Ghost", value = 1))
                                 latestState.copy(

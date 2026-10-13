@@ -22,6 +22,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import hu.bme.aut.android.quacks.R
+import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.ChoiceContent
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.DisplayChoice
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.Enum.ContentType
@@ -45,11 +46,16 @@ fun<T> PopUp(modifier: Modifier = Modifier, choices: List<DisplayChoice<T>>, onC
                             items(choices){ choice ->
                                 Row(modifier = Modifier.fillMaxWidth().height(100.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                                     Column(modifier = Modifier.fillMaxWidth(0.4f).fillMaxHeight(), verticalArrangement = Arrangement.Center){
-                                        if (choice.contentType== ContentType.String){
-                                            MedievalText(inputString = choice.content, textAlign = TextAlign.Start, fontSize = 30)
-                                        }
-                                        else if (choice.contentType== ContentType.Icon){
-                                            IngredientIcon(value = choice.value!!, iconId = choice.content.toInt(), modifier = Modifier.fillMaxSize(0.6f))
+
+                                        when(choice.content){
+                                            is ChoiceContent.Text -> {
+                                                MedievalText(inputString = choice.content.text, textAlign = TextAlign.Start, fontSize = 30)
+                                            }
+                                            is ChoiceContent.Icon ->{
+                                                IngredientIcon(value = choice.content.value, iconId = choice.content.iconId, modifier = Modifier.fillMaxSize(0.6f))
+                                            }
+
+                                            else -> {}
                                         }
                                     }
 
@@ -75,8 +81,8 @@ fun<T> PopUp(modifier: Modifier = Modifier, choices: List<DisplayChoice<T>>, onC
 fun PopUpPreview(){
     PopUp<LocalGameState>(
         choices= listOf(
-            DisplayChoice(ContentType.String, "Teszt 1", { it }),
-            DisplayChoice(ContentType.String, "Teszt 2", { it })
+            DisplayChoice(content = ChoiceContent.Text("Teszt1"), onClick = {it}),
+            DisplayChoice(content = ChoiceContent.Text("Teszt2"), { it })
         ),
         onChoiceClicked = {}
     )

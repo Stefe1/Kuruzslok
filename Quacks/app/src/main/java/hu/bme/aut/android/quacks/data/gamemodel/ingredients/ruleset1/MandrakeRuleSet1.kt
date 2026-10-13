@@ -1,8 +1,10 @@
 package hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset1
 
+import android.R.color.white
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.IngredientRule
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Mandrake
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.White
+import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.ChoiceContent
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.DisplayChoice
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.Enum.ContentType
@@ -22,7 +24,7 @@ class MandrakeRuleSet1 : IngredientRule<Mandrake> {
         if(currentState.cauldron.get(currentState.currentPosition).ingredient is White){
             val whiteIndex = currentState.currentPosition
 
-            choices.add(DisplayChoice(content = "Put back the last white in the cauldron", contentType = ContentType.String, onClick = {
+            choices.add(DisplayChoice(content = ChoiceContent.Text("Put back the last white in the cauldron"), onClick = {
                 localGameState ->
                 localGameState.copy(whitePoints =localGameState.whitePoints - currentState.cauldron.get(whiteIndex).ingredient!!.value,
                     cauldron = localGameState.cauldron.mapIndexed { index, field ->
@@ -33,7 +35,7 @@ class MandrakeRuleSet1 : IngredientRule<Mandrake> {
                         }
                     })
             }))
-            choices.add(DisplayChoice(content = "Keep the last white in the cauldron", contentType = ContentType.String, onClick = {
+            choices.add(DisplayChoice(content = ChoiceContent.Text("Keep the last white in the cauldron"), onClick = {
                 localGameState ->
                 localGameState
             }))

@@ -129,7 +129,7 @@ class SpiderRuleSet2 : EvaluateRule<Spider> {
         }
 
 
-        return currentRewards.copy(pendingChoices = rewardsChoices, spiderRewards = rewards)
+        return currentRewards.copy(pendingChoices = currentRewards.pendingChoices?.plus(rewardsChoices) ?: rewardsChoices, spiderRewards = rewards)
     }
 
 

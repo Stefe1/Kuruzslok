@@ -247,5 +247,27 @@ class GameRepository {
         })
     }
 
+    fun removeIngredientFromMasterBag(roomId: String, playerId: String, removeable: IngredientEntity) {
+        val bagRef = database.child("rooms").child(roomId).child("players").child(playerId).child("masterBag")
+
+        bagRef.runTransaction(object : Transaction.Handler {
+            override fun doTransaction(mutableData: MutableData): Transaction.Result {
+                val typeIndicator = object : GenericTypeIndicator<MutableList<IngredientEntity>>() {}
+                val currentBag = mutableData.getValue(typeIndicator) ?: mutableListOf()
+
+                currentBag.remove(removeable)
+
+                mutableData.value = currentBag
+                return Transaction.success(mutableData)
+            }
+
+            override fun onComplete(error: DatabaseError?, committed: Boolean, currentData: DataSnapshot?) {
+                if (error != null) {
+                    println("Error while purchasing ingredient: ${error.message}")
+                }
+            }
+        })
+    }
+
 
 }

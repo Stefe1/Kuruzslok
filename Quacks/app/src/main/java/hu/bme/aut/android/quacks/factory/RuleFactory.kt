@@ -1,6 +1,7 @@
 package hu.bme.aut.android.quacks.factory
 
 import hu.bme.aut.android.quacks.data.database.entity.GameConfig
+import hu.bme.aut.android.quacks.data.database.entity.IngredientEntity
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Butterfly
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ButterflyRuleSet1
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Ghost
@@ -28,6 +29,7 @@ import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset3.MandrakeRul
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset3.MushroomRuleSet3
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset3.SkullRuleSet3
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset3.SpiderRuleSet3
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset4.GhostRuleSet4
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset4.MandrakeRuleSet4
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset4.MushroomRuleSet4
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset4.SkullRuleSet4
@@ -75,6 +77,7 @@ object RuleFactory {
             "SET_1" -> GhostRuleSet1()
             "SET_2" -> GhostRuleSet2()
             "SET_3" -> GhostRuleSet3()
+            "SET_4" -> GhostRuleSet4()
             else -> GhostRuleSet1()
         }
         rules[Butterfly::class] = when (config.butterflySet) {
@@ -82,20 +85,5 @@ object RuleFactory {
             else -> ButterflyRuleSet1()
         }
         return rules
-    }
-
-    fun createIngredient(type: String, value: Int): Ingredient {
-        return when (type) {
-            "White" -> White(value)
-            "Pumpkin" -> Pumpkin(value)
-            "Mushroom" -> Mushroom(value)
-            "Skull" -> Skull(value)
-            "Spider" -> Spider(value)
-            "Butterfly" -> Butterfly(value)
-            "Ghost" -> Ghost(value)
-            "Mandrake" -> Mandrake(value)
-
-            else -> White(1)
-        }
     }
 }

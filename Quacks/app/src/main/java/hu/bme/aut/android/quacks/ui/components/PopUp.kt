@@ -45,7 +45,7 @@ fun<T> PopUp(modifier: Modifier = Modifier, choices: List<DisplayChoice<T>>, onC
                         LazyColumn(modifier = Modifier.fillMaxWidth().fillMaxHeight().padding(start = 20.dp, end = 20.dp,top = 20.dp)){
                             items(choices){ choice ->
                                 Row(modifier = Modifier.fillMaxWidth().height(100.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                                    Column(modifier = Modifier.fillMaxWidth(0.4f).fillMaxHeight(), verticalArrangement = Arrangement.Center){
+                                    Row (modifier = Modifier.fillMaxWidth(0.4f).fillMaxHeight(), verticalAlignment = Alignment.CenterVertically){
 
                                         when(choice.content){
                                             is ChoiceContent.Text -> {
@@ -55,7 +55,11 @@ fun<T> PopUp(modifier: Modifier = Modifier, choices: List<DisplayChoice<T>>, onC
                                                 IngredientIcon(value = choice.content.value, iconId = choice.content.iconId, modifier = Modifier.fillMaxSize(0.6f))
                                             }
 
-                                            else -> {}
+                                            is ChoiceContent.Exchange -> {
+                                                IngredientIcon(value = choice.content.fromValue, iconId = choice.content.iconId, modifier = Modifier.fillMaxHeight(0.6f).weight(0.45f))
+                                                MedievalText(inputString = "->", textAlign = TextAlign.Center, fontSize = 30)
+                                                IngredientIcon(value = choice.content.toValue, iconId = choice.content.iconId, modifier = Modifier.fillMaxHeight(0.6f).weight(0.45f))
+                                            }
                                         }
                                     }
 
@@ -81,7 +85,7 @@ fun<T> PopUp(modifier: Modifier = Modifier, choices: List<DisplayChoice<T>>, onC
 fun PopUpPreview(){
     PopUp<LocalGameState>(
         choices= listOf(
-            DisplayChoice(content = ChoiceContent.Text("Teszt1"), onClick = {it}),
+            DisplayChoice(content = ChoiceContent.Exchange(iconId = R.drawable.ingredient_ghost, fromValue = 1, toValue = 2), onClick = {it}),
             DisplayChoice(content = ChoiceContent.Text("Teszt2"), { it })
         ),
         onChoiceClicked = {}

@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.firebase.Firebase
 import com.google.firebase.auth.auth
+import hu.bme.aut.android.quacks.converters.IngredientConverter
 import hu.bme.aut.android.quacks.data.database.entity.IngredientEntity
 import hu.bme.aut.android.quacks.data.database.repository.GameRepository
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Butterfly
@@ -190,7 +191,7 @@ class CauldronScreenViewModel(
 
     private fun initBag(masterBag: List<IngredientEntity>): List<Ingredient> {
         return masterBag.map { ingredientEntity ->
-            RuleFactory.createIngredient(ingredientEntity.type, ingredientEntity.value)
+            IngredientConverter.createIngredient(ingredientEntity.type, ingredientEntity.value)
         }.shuffled()
     }
 

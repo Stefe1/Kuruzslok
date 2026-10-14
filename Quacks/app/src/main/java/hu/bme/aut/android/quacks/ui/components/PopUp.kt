@@ -25,7 +25,6 @@ import hu.bme.aut.android.quacks.R
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.ChoiceContent
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.DisplayChoice
-import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.Enum.ContentType
 
 @Composable
 fun<T> PopUp(modifier: Modifier = Modifier, choices: List<DisplayChoice<T>>, onChoiceClicked: ((T) -> T) -> Unit
@@ -45,21 +44,67 @@ fun<T> PopUp(modifier: Modifier = Modifier, choices: List<DisplayChoice<T>>, onC
                         LazyColumn(modifier = Modifier.fillMaxWidth().fillMaxHeight().padding(start = 20.dp, end = 20.dp,top = 20.dp)){
                             items(choices){ choice ->
                                 Row(modifier = Modifier.fillMaxWidth().height(100.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                                    Row (modifier = Modifier.fillMaxWidth(0.4f).fillMaxHeight(), verticalAlignment = Alignment.CenterVertically){
+                                    Row (modifier = Modifier.fillMaxWidth(0.4f).fillMaxHeight(), verticalAlignment = Alignment.CenterVertically) {
 
-                                        when(choice.content){
+                                        when (choice.content) {
                                             is ChoiceContent.Text -> {
-                                                MedievalText(inputString = choice.content.text, textAlign = TextAlign.Start, fontSize = 30)
-                                            }
-                                            is ChoiceContent.Icon ->{
-                                                IngredientIcon(value = choice.content.value, iconId = choice.content.iconId, modifier = Modifier.fillMaxSize(0.6f))
+                                                MedievalText(
+                                                    inputString = choice.content.text,
+                                                    textAlign = TextAlign.Start,
+                                                    fontSize = 30
+                                                )
                                             }
 
-                                            is ChoiceContent.Exchange -> {
-                                                IngredientIcon(value = choice.content.fromValue, iconId = choice.content.iconId, modifier = Modifier.fillMaxHeight(0.6f).weight(0.45f))
-                                                MedievalText(inputString = "->", textAlign = TextAlign.Center, fontSize = 30)
-                                                IngredientIcon(value = choice.content.toValue, iconId = choice.content.iconId, modifier = Modifier.fillMaxHeight(0.6f).weight(0.45f))
+                                            is ChoiceContent.Icon -> {
+                                                IngredientIcon(
+                                                    value = choice.content.value,
+                                                    iconId = choice.content.iconId,
+                                                    modifier = Modifier.fillMaxSize(0.6f)
+                                                )
                                             }
+
+                                            is ChoiceContent.IngredientExchange -> {
+                                                IngredientIcon(
+                                                    value = choice.content.fromValue,
+                                                    iconId = choice.content.iconId,
+                                                    modifier = Modifier.fillMaxHeight(0.6f)
+                                                        .weight(0.45f)
+                                                )
+                                                MedievalText(
+                                                    inputString = "->",
+                                                    textAlign = TextAlign.Center,
+                                                    fontSize = 30
+                                                )
+                                                IngredientIcon(
+                                                    value = choice.content.toValue,
+                                                    iconId = choice.content.iconId,
+                                                    modifier = Modifier.fillMaxHeight(0.6f)
+                                                        .weight(0.45f)
+                                                )
+                                            }
+
+                                            is ChoiceContent.ResourceExchange -> {
+                                                Image(
+                                                    modifier = Modifier.fillMaxHeight(0.6f)
+                                                        .weight(0.45f),
+                                                    painter = painterResource(id = choice.content.firstIconId),
+                                                    contentDescription = "a Button",
+                                                    contentScale = ContentScale.FillBounds,
+                                                )
+                                                MedievalText(
+                                                    inputString = "->",
+                                                    textAlign = TextAlign.Center,
+                                                    fontSize = 30
+                                                )
+                                                Image(
+                                                    modifier = Modifier.fillMaxHeight(0.6f)
+                                                        .weight(0.45f),
+                                                    painter = painterResource(id = choice.content.secondIconId),
+                                                    contentDescription = "a Button",
+                                                    contentScale = ContentScale.FillBounds,
+                                                )
+                                            }
+
                                         }
                                     }
 
@@ -85,8 +130,8 @@ fun<T> PopUp(modifier: Modifier = Modifier, choices: List<DisplayChoice<T>>, onC
 fun PopUpPreview(){
     PopUp<LocalGameState>(
         choices= listOf(
-            DisplayChoice(content = ChoiceContent.Exchange(iconId = R.drawable.ingredient_ghost, fromValue = 1, toValue = 2), onClick = {it}),
-            DisplayChoice(content = ChoiceContent.Text("Teszt2"), { it })
+            DisplayChoice(content = ChoiceContent.IngredientExchange(iconId = R.drawable.ingredient_ghost, fromValue = 1, toValue = 2), onClick = {it}),
+            DisplayChoice(content = ChoiceContent.ResourceExchange(firstIconId = R.drawable.rubint_nagy, secondIconId = R.drawable.rewards_starting_position), { it })
         ),
         onChoiceClicked = {}
     )

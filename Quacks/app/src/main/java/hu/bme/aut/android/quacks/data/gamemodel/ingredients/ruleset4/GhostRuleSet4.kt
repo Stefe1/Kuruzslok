@@ -1,7 +1,5 @@
 package hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset4
 
-import androidx.room.util.copy
-import hu.bme.aut.android.quacks.R
 import hu.bme.aut.android.quacks.converters.IngredientConverter
 import hu.bme.aut.android.quacks.data.database.entity.PlayerData
 import hu.bme.aut.android.quacks.data.database.repository.GameRepository
@@ -17,7 +15,6 @@ import hu.bme.aut.android.quacks.data.gamemodel.phases.rewards.RewardsState
 import hu.bme.aut.android.quacks.data.gamemodel.phases.shopping.ShopItem
 import hu.bme.aut.android.quacks.data.gamemodel.phases.shopping.ShoppingList
 import hu.bme.aut.android.quacks.factory.IconFactory
-import hu.bme.aut.android.quacks.factory.RuleFactory
 import kotlin.math.min
 
 class GhostRuleSet4 : EvaluateRule<Ghost> {
@@ -71,7 +68,7 @@ class GhostRuleSet4 : EvaluateRule<Ghost> {
         if (ghostCount >= 1) {
             oneValueFields.forEach { ingredient->
                 rewardsList.add(DisplayChoice(
-                    content = ChoiceContent.Exchange(iconId = IconFactory.buildIconId(ingredient!!), fromValue = ingredient.value, toValue = 2 ),
+                    content = ChoiceContent.IngredientExchange(iconId = IconFactory.buildIconId(ingredient!!), fromValue = ingredient.value, toValue = 2 ),
                     onClick = { latestState ->
                         repository.removeIngredientFromMasterBag(roomId, playerId, IngredientConverter.createIngredientEntity(ingredient, ingredient.value))
                         repository.addIngredientToMasterBag(roomId, playerId, IngredientConverter.createIngredientEntity(ingredient, 2 ))
@@ -88,7 +85,7 @@ class GhostRuleSet4 : EvaluateRule<Ghost> {
         if (ghostCount >= 2){
             twoValueFields.forEach { ingredient->
                 rewardsList.add(DisplayChoice(
-                    content = ChoiceContent.Exchange(iconId = IconFactory.buildIconId(ingredient!!), fromValue = ingredient.value, toValue = 4 ),
+                    content = ChoiceContent.IngredientExchange(iconId = IconFactory.buildIconId(ingredient!!), fromValue = ingredient.value, toValue = 4 ),
                     onClick = { latestState ->
                         repository.removeIngredientFromMasterBag(roomId, playerId, IngredientConverter.createIngredientEntity(ingredient, ingredient.value))
                         repository.addIngredientToMasterBag(roomId, playerId, IngredientConverter.createIngredientEntity(ingredient, 4 ))
@@ -105,7 +102,7 @@ class GhostRuleSet4 : EvaluateRule<Ghost> {
         if (ghostCount >= 3){
             oneValueFields.forEach { ingredient->
                 rewardsList.add(DisplayChoice(
-                    content = ChoiceContent.Exchange(iconId = IconFactory.buildIconId(ingredient!!), fromValue = ingredient.value, toValue = 4 ),
+                    content = ChoiceContent.IngredientExchange(iconId = IconFactory.buildIconId(ingredient!!), fromValue = ingredient.value, toValue = 4 ),
                     onClick = { latestState ->
                         repository.removeIngredientFromMasterBag(roomId, playerId, IngredientConverter.createIngredientEntity(ingredient, ingredient.value))
                         repository.addIngredientToMasterBag(roomId, playerId, IngredientConverter.createIngredientEntity(ingredient, 4 ))

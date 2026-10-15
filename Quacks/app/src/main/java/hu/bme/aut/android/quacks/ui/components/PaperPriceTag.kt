@@ -18,12 +18,12 @@ import hu.bme.aut.android.quacks.R
 import hu.bme.aut.android.quacks.data.gamemodel.phases.rubieshop.Enum.PriceTagContent
 
 @Composable
-fun RubiePriceTag(modifier: Modifier = Modifier, content: PriceTagContent) {
+fun PaperPriceTag(modifier: Modifier = Modifier, content: PriceTagContent) {
     Box(modifier = modifier,
         contentAlignment = Alignment.TopCenter)
     {
         when(content){
-            PriceTagContent.FLASK -> {
+            PriceTagContent.RUBIE_FOR_FLASK -> {
                 Image(modifier = Modifier.fillMaxSize(),painter = painterResource(id=R.drawable.price_tag_left), contentDescription = "a Button", contentScale = ContentScale.FillBounds,)
                 Box(modifier = Modifier.fillMaxWidth(0.6f).fillMaxHeight(),
                     contentAlignment = Alignment.Center)
@@ -32,12 +32,30 @@ fun RubiePriceTag(modifier: Modifier = Modifier, content: PriceTagContent) {
 
                 }
             }
-            PriceTagContent.STARTING -> {
+            PriceTagContent.RUBIE_FOR_STARTING -> {
                 Image(modifier = Modifier.fillMaxSize(),painter = painterResource(id=R.drawable.price_tag_right), contentDescription = "a Button", contentScale = ContentScale.FillBounds,)
                 Box(modifier = Modifier.fillMaxWidth(0.75f).fillMaxHeight(),
                     contentAlignment = Alignment.CenterStart)
                 {
                     Image(modifier = Modifier.fillMaxSize(0.75f),painter = painterResource(id=R.drawable.starting_point_for_rubies), contentDescription = "a Button", contentScale = ContentScale.FillBounds,)
+
+                }
+            }
+            PriceTagContent.SCORE_FOR_VICTORY_POINTS -> {
+                Image(modifier = Modifier.fillMaxSize(),painter = painterResource(id=R.drawable.price_tag_left), contentDescription = "a Button", contentScale = ContentScale.FillBounds,)
+                Box(modifier = Modifier.fillMaxWidth(0.6f).fillMaxHeight(),
+                    contentAlignment = Alignment.Center)
+                {
+                    Image(modifier = Modifier.fillMaxSize(0.75f),painter = painterResource(id= R.drawable.victory_points_for_score), contentDescription = "a Button", contentScale = ContentScale.FillBounds,)
+
+                }
+            }
+            PriceTagContent.RUBIE_FOR_VICTORY_POINTS -> {
+                Image(modifier = Modifier.fillMaxSize(),painter = painterResource(id=R.drawable.price_tag_right), contentDescription = "a Button", contentScale = ContentScale.FillBounds,)
+                Box(modifier = Modifier.fillMaxWidth(0.75f).fillMaxHeight(),
+                    contentAlignment = Alignment.CenterStart)
+                {
+                    Image(modifier = Modifier.fillMaxSize(0.75f),painter = painterResource(id=R.drawable.victory_points_for_rubies), contentDescription = "a Button", contentScale = ContentScale.FillBounds,)
 
                 }
             }
@@ -47,8 +65,8 @@ fun RubiePriceTag(modifier: Modifier = Modifier, content: PriceTagContent) {
 
 @Preview
 @Composable
-fun RubiePriceTagPreview(){
-    RubiePriceTag( modifier = Modifier
+fun PaperPriceTagPreview(){
+    PaperPriceTag( modifier = Modifier
         .width(200.dp)
-        .height(100.dp),PriceTagContent.STARTING)
+        .height(100.dp),PriceTagContent.SCORE_FOR_VICTORY_POINTS)
 }

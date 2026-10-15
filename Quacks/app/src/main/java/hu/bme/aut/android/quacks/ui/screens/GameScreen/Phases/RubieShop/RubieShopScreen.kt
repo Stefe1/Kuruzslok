@@ -19,19 +19,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import hu.bme.aut.android.quacks.R
 import hu.bme.aut.android.quacks.data.gamemodel.phases.rubieshop.Enum.PriceTagContent
 import hu.bme.aut.android.quacks.ui.components.MedievalBoard
 import hu.bme.aut.android.quacks.ui.components.MedievalButton
 import hu.bme.aut.android.quacks.ui.components.MedievalText
-import hu.bme.aut.android.quacks.ui.components.PriceTag
-import hu.bme.aut.android.quacks.ui.components.RubiePriceTag
+import hu.bme.aut.android.quacks.ui.components.PaperPriceTag
 import hu.bme.aut.android.quacks.ui.components.WarningPopUp
-import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Pulling.CauldronScreenViewModel
-import hu.bme.aut.android.quacks.ui.screens.inLobby.InLobbyScreen
 
 @Composable
 fun RubieShopScreen(viewModel: RubieShopScreenViewModel){
@@ -51,9 +46,9 @@ fun RubieShopScreen(viewModel: RubieShopScreenViewModel){
         )
         Column(modifier = Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
             Row(modifier = Modifier.fillMaxWidth(0.4f).fillMaxHeight(0.8f), horizontalArrangement = Arrangement.SpaceAround, verticalAlignment = Alignment.Bottom) {
-                RubiePriceTag(modifier = Modifier.fillMaxHeight(0.2f).weight(0.45f), content = PriceTagContent.FLASK)
+                PaperPriceTag(modifier = Modifier.fillMaxHeight(0.2f).weight(0.45f), content = PriceTagContent.RUBIE_FOR_FLASK)
                 Spacer(modifier = Modifier.weight(0.1f))
-                RubiePriceTag(modifier = Modifier.fillMaxHeight(0.2f).weight(0.45f), content = PriceTagContent.STARTING)
+                PaperPriceTag(modifier = Modifier.fillMaxHeight(0.2f).weight(0.45f), content = PriceTagContent.RUBIE_FOR_STARTING)
             }
         }
 

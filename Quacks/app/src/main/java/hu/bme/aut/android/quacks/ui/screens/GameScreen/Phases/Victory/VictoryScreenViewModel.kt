@@ -154,7 +154,12 @@ class VictoryScreenViewModel(
                 _players.value[string]?.thisRoundVictoryPoint ?: 0
             )
         }
-        repository.updateRoomStatus(roomId, "RUBIESHOP")
+        if (room.round<9){
+            repository.updateRoomStatus(roomId, "RUBIESHOP")
+        }
+        else{
+            repository.updateRoomStatus(roomId, "VICTORYSHOP")
+        }
 
     }
 

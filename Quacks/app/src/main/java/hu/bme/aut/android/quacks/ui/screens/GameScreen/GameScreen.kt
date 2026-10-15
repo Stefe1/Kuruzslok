@@ -25,7 +25,7 @@ fun GameScreen(backButton: ()-> Unit, continueButton: ()-> Unit, roomId: String,
     when(state.status){
         "PULLING" -> {
              val cauldronViewModel = viewModel(key = state.round.toString()) {
-                CauldronScreenViewModel(roomId = roomId, onScreenSwitch = {viewModel.gameState=it})
+                CauldronScreenViewModel(roomId = roomId, onScreenSwitch = {viewModel.gameState=it}, previousPullState = viewModel.gameState)
             }
             CauldronScreen(viewModel = cauldronViewModel)
         }

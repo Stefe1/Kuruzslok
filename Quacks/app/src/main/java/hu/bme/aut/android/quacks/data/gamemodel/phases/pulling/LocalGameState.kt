@@ -21,4 +21,6 @@ data class LocalGameState(
     val hasFlask: Boolean = true,
     val multiplier: Int = 1,
     val optionalVariables: Map<String, Int> = emptyMap(),
+    val mushroomBank: MushroomBank = MushroomBank(),
+    val finishedPulling: Boolean = false
 )

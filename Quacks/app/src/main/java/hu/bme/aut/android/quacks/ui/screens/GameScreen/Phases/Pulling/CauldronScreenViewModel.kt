@@ -13,6 +13,7 @@ import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Ingredient
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.IngredientRule
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Mandrake
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Skull
+import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.MushroomBank
 import hu.bme.aut.android.quacks.factory.BoardFactory.generateEmptyBoard
 import hu.bme.aut.android.quacks.factory.RuleFactory
 import kotlinx.coroutines.Job
@@ -26,7 +27,8 @@ import kotlin.reflect.KClass
 class CauldronScreenViewModel(
     private val repository: GameRepository = GameRepository(),
     private val roomId: String,
-    private val onScreenSwitch: (LocalGameState)-> Unit
+    private val onScreenSwitch: (LocalGameState)-> Unit,
+    val previousPullState: LocalGameState
 ) : ViewModel() {
 
     private var roomObserverJob: Job? = null
@@ -79,7 +81,8 @@ class CauldronScreenViewModel(
                                     startingPosition = myPlayerData.startingPosition,
                                     ratBonus = myPlayerData.ratBonus,
                                     currentPosition = actualStartPos,
-                                    hasFlask = myPlayerData.hasFlask
+                                    hasFlask = myPlayerData.hasFlask,
+                                    mushroomBank = previousPullState.mushroomBank
                                 )
                             }
 
@@ -135,6 +138,12 @@ class CauldronScreenViewModel(
     }
 
     fun changePlayerToReady(){
+        _uiState.update { it.copy(finishedPulling = true) }
+        checkForMushrooms()
+    }
+
+    fun finalizeRound(){
+        _uiState.update { it.copy(mushroomBank = MushroomBank(mushroomsInTheBank = it.mushroomBank.mushroomsKeptInTheBank)) }
         onScreenSwitch(_uiState.value)
         val myBlackChips = _uiState.value.cauldron.mapNotNull { it.ingredient }.count { it is Butterfly }
         val rubies = _uiState.value.optionalVariables["RUBIES"] ?: 0
@@ -189,11 +198,37 @@ class CauldronScreenViewModel(
 
     }
 
+    private fun checkForMushrooms(){
+        val currentState = _uiState.value
+        val mushroomBank = currentState.mushroomBank
+
+        if (mushroomBank.mushroomsInTheBank.isNotEmpty()){
+            val mushroom = mushroomBank.mushroomsInTheBank.first()
+            _uiState.update { it.copy( pendingChoices = mushroom.choices) }
+        }
+        else{
+            finalizeRound()
+        }
+    }
+
     private fun initBag(masterBag: List<IngredientEntity>): List<Ingredient> {
-        return masterBag.map { ingredientEntity ->
+        val bagMutable = masterBag.toMutableList()
+        val mushroomsInTheBank = _uiState.value.mushroomBank.mushroomsInTheBank
+
+        mushroomsInTheBank.forEach { plusMushroom ->
+            val ingredient = IngredientConverter.createIngredientEntity(plusMushroom.ingredient, plusMushroom.ingredient.value)
+            val indexToRemove = bagMutable.indexOfFirst { bagIngredient ->
+                bagIngredient.type == ingredient.type && bagIngredient.value == ingredient.value
+            }
+            if (indexToRemove != -1) {
+                bagMutable.removeAt(indexToRemove)
+            }
+        }
+        return bagMutable.map { ingredientEntity ->
             IngredientConverter.createIngredient(ingredientEntity.type, ingredientEntity.value)
         }.shuffled()
     }
+
 
     fun applyPopUpChoice(stateTransformer: (LocalGameState) -> LocalGameState) {
 
@@ -208,7 +243,11 @@ class CauldronScreenViewModel(
             _uiState.update { it.copy(nextIngredient = null) }
 
             placeIngredient(comboIngredient)
-        } else {
+        }
+        else if (_uiState.value.finishedPulling){
+            checkForMushrooms()
+        }
+        else {
             repository.updatePlayerPosition(
                 roomId = roomId,
                 playerId = playerId,

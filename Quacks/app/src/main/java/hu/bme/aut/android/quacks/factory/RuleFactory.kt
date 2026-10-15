@@ -22,6 +22,7 @@ import hu.bme.aut.android.quacks.data.gamemodel.ingredients.White
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.WhiteSet1Rule
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset2.GhostRuleSet2
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset2.MandrakeRuleSet2
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset2.MushroomRuleSet2
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset2.SkullRuleSet2
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset2.SpiderRuleSet2
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset3.GhostRuleSet3
@@ -42,6 +43,7 @@ object RuleFactory {
         
         rules[Mushroom::class] = when (config.mushroomSet) {
             "SET_1" -> MushroomRuleSet1()
+            "SET_2" -> MushroomRuleSet2()
             "SET_3" -> MushroomRuleSet3()
             "SET_4" -> MushroomRuleSet4()
             else -> MushroomRuleSet1()

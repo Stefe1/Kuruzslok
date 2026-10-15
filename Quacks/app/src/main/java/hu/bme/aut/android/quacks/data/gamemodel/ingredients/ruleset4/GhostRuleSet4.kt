@@ -7,8 +7,8 @@ import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Butterfly
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.EvaluateRule
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Ghost
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.White
-import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.ChoiceContent
-import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.DisplayChoice
+import hu.bme.aut.android.quacks.data.gamemodel.popup.ChoiceContent
+import hu.bme.aut.android.quacks.data.gamemodel.popup.DisplayChoice
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
 import hu.bme.aut.android.quacks.data.gamemodel.phases.rewards.EvaluationReward
 import hu.bme.aut.android.quacks.data.gamemodel.phases.rewards.RewardsState

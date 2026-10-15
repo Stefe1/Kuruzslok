@@ -1,13 +1,11 @@
 package hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset1
 
-import android.R.color.white
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.IngredientRule
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Mandrake
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.White
-import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.ChoiceContent
+import hu.bme.aut.android.quacks.data.gamemodel.popup.ChoiceContent
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
-import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.DisplayChoice
-import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.Enum.ContentType
+import hu.bme.aut.android.quacks.data.gamemodel.popup.DisplayChoice
 import hu.bme.aut.android.quacks.data.gamemodel.phases.shopping.ShopItem
 import hu.bme.aut.android.quacks.data.gamemodel.phases.shopping.ShoppingList
 import kotlin.math.min

@@ -22,9 +22,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import hu.bme.aut.android.quacks.R
-import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.ChoiceContent
+import hu.bme.aut.android.quacks.data.gamemodel.popup.ChoiceContent
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
-import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.DisplayChoice
+import hu.bme.aut.android.quacks.data.gamemodel.popup.DisplayChoice
 
 @Composable
 fun<T> PopUp(modifier: Modifier = Modifier, choices: List<DisplayChoice<T>>, onChoiceClicked: ((T) -> T) -> Unit

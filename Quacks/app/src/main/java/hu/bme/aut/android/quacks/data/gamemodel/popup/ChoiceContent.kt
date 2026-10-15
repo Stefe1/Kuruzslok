@@ -1,4 +1,4 @@
-package hu.bme.aut.android.quacks.data.gamemodel.phases.pulling
+package hu.bme.aut.android.quacks.data.gamemodel.popup
 
 sealed class ChoiceContent {
     data class Text(val text: String) : ChoiceContent()

@@ -2,12 +2,9 @@ package hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset2
 
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.IngredientRule
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Skull
-import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.DisplayChoice
-import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.Enum.ContentType
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
 import hu.bme.aut.android.quacks.data.gamemodel.phases.shopping.ShopItem
 import hu.bme.aut.android.quacks.data.gamemodel.phases.shopping.ShoppingList
-import hu.bme.aut.android.quacks.factory.IconFactory
 import kotlin.math.min
 
 class SkullRuleSet2 : IngredientRule<Skull> {

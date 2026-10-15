@@ -1,23 +1,17 @@
 package hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset4
 
 import hu.bme.aut.android.quacks.R
-import hu.bme.aut.android.quacks.data.database.entity.IngredientEntity
 import hu.bme.aut.android.quacks.data.database.entity.PlayerData
 import hu.bme.aut.android.quacks.data.database.repository.GameRepository
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.EvaluateRule
-import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Ghost
-import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Mandrake
-import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Mushroom
-import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Skull
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Spider
-import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.ChoiceContent
-import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.DisplayChoice
+import hu.bme.aut.android.quacks.data.gamemodel.popup.ChoiceContent
+import hu.bme.aut.android.quacks.data.gamemodel.popup.DisplayChoice
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
 import hu.bme.aut.android.quacks.data.gamemodel.phases.rewards.EvaluationReward
 import hu.bme.aut.android.quacks.data.gamemodel.phases.rewards.RewardsState
 import hu.bme.aut.android.quacks.data.gamemodel.phases.shopping.ShopItem
 import hu.bme.aut.android.quacks.data.gamemodel.phases.shopping.ShoppingList
-import hu.bme.aut.android.quacks.factory.IconFactory
 import kotlin.math.min
 
 class SpiderRuleSet4 : EvaluateRule<Spider> {

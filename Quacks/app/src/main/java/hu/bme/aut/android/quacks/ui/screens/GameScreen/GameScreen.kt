@@ -6,6 +6,8 @@ import androidx.compose.runtime.getValue
 import androidx.lifecycle.viewmodel.compose.viewModel
 import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Death.DeathScreen
 import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Death.DeathScreenViewModel
+import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Podium.PodiumScreen
+import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Podium.PodiumScreenViewModel
 import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Pulling.CauldronScreen
 import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Pulling.CauldronScreenViewModel
 import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Rewards.RewardsScreen
@@ -20,7 +22,7 @@ import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.VictoryShop.Victor
 import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.VictoryShop.VictoryShopScreenViewModel
 
 @Composable
-fun GameScreen(backButton: ()-> Unit, continueButton: ()-> Unit, roomId: String, viewModel: GameViewModel = viewModel(key = roomId){ GameViewModel(roomId = roomId) }){
+fun GameScreen( continueButton: ()-> Unit, roomId: String, viewModel: GameViewModel = viewModel(key = roomId){ GameViewModel(roomId = roomId) }){
 
     val state by viewModel._uiRoomState.collectAsState()
 
@@ -66,6 +68,12 @@ fun GameScreen(backButton: ()-> Unit, continueButton: ()-> Unit, roomId: String,
                 VictoryShopScreenViewModel(roomId = roomId, localGameState = viewModel.gameState)
             }
             VictoryShopScreen(victoryShopViewModel)
+        }
+        "PODIUM" -> {
+            val viewModel: PodiumScreenViewModel = viewModel(key = state.round.toString()) {
+                PodiumScreenViewModel(roomId = roomId)
+            }
+            PodiumScreen(viewModel = viewModel, continueButton = continueButton)
         }
     }
 }

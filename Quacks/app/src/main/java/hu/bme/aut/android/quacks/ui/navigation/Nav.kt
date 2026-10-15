@@ -40,7 +40,7 @@ fun Nav(){
                 InLobbyScreen(backButton = {backStack.clear(); backStack.add(Screen.Menu)}, continueButton = {roomId -> backStack.add(Screen.GameScreen(roomId))},roomId = screen.roomId )
             }
             entry<Screen.GameScreen> { screen ->
-                GameScreen(backButton = {backStack.clear(); backStack.add(Screen.Menu)}, continueButton = {backStack.clear(); backStack.add(Screen.Menu)}, roomId = screen.roomId)
+                GameScreen( continueButton = {backStack.clear(); backStack.add(Screen.Menu)}, roomId = screen.roomId)
             }
         }
     )

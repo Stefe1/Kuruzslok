@@ -269,5 +269,48 @@ class GameRepository {
         })
     }
 
+    fun removePlayerOrDeleteRoom(roomId: String, playerId: String, onComplete: () -> Unit = {}) {
+        val roomRef = database.child("rooms").child(roomId)
+
+        roomRef.runTransaction(object : Transaction.Handler {
+            override fun doTransaction(mutableData: MutableData): Transaction.Result {
+                val room = mutableData.getValue(Room::class.java)
+
+                if (room != null) {
+                    val players = room.players.toMutableMap()
+
+                    players.remove(playerId)
+
+                    if (players.isEmpty()) {
+                        mutableData.value = null
+                    } else {
+                        var updatedRoom = room.copy(players = players)
+
+                        if (room.hostId == playerId) {
+                            val newHostId = players.keys.firstOrNull()
+                            if (newHostId != null) {
+                                updatedRoom = updatedRoom.copy(hostId = newHostId)
+                            }
+                        }
+
+                        mutableData.value = updatedRoom
+                    }
+                }
+
+                return Transaction.success(mutableData)
+            }
+
+            override fun onComplete(
+                error: DatabaseError?,
+                committed: Boolean,
+                currentData: DataSnapshot?
+            ) {
+                if (error != null) {
+                    println("Error while leaving room: ${error.message}")
+                }
+                onComplete()
+            }
+        })
+    }
 
 }

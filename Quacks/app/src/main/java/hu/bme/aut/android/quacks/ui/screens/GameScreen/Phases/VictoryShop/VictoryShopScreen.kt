@@ -79,6 +79,7 @@ fun VictoryShopScreen( viewModel: VictoryShopScreenViewModel){
                 modifier = Modifier.width(150.dp).height(80.dp),
                 fontSize=40,
             ) {
+                viewModel.changePlayerToReady()
             }
         }
         Row(modifier = Modifier.fillMaxSize().padding(end = 10.dp), verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.Start) {

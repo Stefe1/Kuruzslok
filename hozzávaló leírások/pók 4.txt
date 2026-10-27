@@ -1,0 +1,1 @@
+For each green chip that is the last or next-to-last chip in our pot, you may pay 1 ruby to move your droplet 1 space.

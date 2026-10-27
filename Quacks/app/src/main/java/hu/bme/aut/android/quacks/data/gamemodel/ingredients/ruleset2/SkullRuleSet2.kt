@@ -31,7 +31,7 @@ class SkullRuleSet2 : IngredientRule<Skull> {
 
     override fun getShopItems(): ShoppingList {
         return ShoppingList(
-            name = "skull", set = "SET_2", shoppingItems = listOf(
+            name = "skull", set = 2, shoppingItems = listOf(
                 ShopItem(ingredient = Skull(value = 1), cost = 5),
                 ShopItem(ingredient = Skull(value = 2), cost = 10),
                 ShopItem(ingredient = Skull(value = 4), cost = 19)

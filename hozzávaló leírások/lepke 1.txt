@@ -1,0 +1,2 @@
+If you have drawn more black chips than either the player to your left or right, move your droplet 1 space forward.
+If you have drawn more black chips than both the players to your right and left, move your droplet 1 space forward and receive 1 ruby.

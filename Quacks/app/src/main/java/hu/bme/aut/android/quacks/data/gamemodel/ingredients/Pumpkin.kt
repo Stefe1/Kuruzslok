@@ -29,6 +29,6 @@ class PumpkinSet1Rule : IngredientRule<Pumpkin> {
 
 
     override fun getShopItems(): ShoppingList {
-        return ShoppingList(name = "pumpkin", set = "SET_1", shoppingItems = listOf(ShopItem(ingredient = Pumpkin(value = 1), cost = 3)))
+        return ShoppingList(name = "pumpkin", set = 1, shoppingItems = listOf(ShopItem(ingredient = Pumpkin(value = 1), cost = 3)))
     }
 }

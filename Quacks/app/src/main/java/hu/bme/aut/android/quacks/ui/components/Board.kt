@@ -1,9 +1,6 @@
 package hu.bme.aut.android.quacks.ui.components
 
-import android.R.attr.onClick
-import android.accessibilityservice.GestureDescription
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -28,7 +24,7 @@ import androidx.compose.ui.unit.dp
 import hu.bme.aut.android.quacks.R
 
 @Composable
-fun Board(width: Int = 700, height: Int = 440,icon: Painter, namePlateText: String="",description: String="",
+fun Board(width: Int = 700, height: Int = 440, icon: Painter, namePlateText: String="", description: String="",
           namePlateLeft: () -> Unit = {},
           namePlateRight: () -> Unit = {},
           topBoardLeft: () -> Unit = {},
@@ -37,6 +33,8 @@ fun Board(width: Int = 700, height: Int = 440,icon: Painter, namePlateText: Stri
           boardRight: () -> Unit = {},
           boardButtonsAllowed: Boolean = false
 ){
+    val descriptionFontSize = 15 - description.count() / 100
+
     Column(modifier = Modifier.width(width.dp).height(height.dp)) {
         Row(modifier = Modifier.fillMaxWidth().fillMaxHeight(0.15f),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center)
@@ -69,7 +67,7 @@ fun Board(width: Int = 700, height: Int = 440,icon: Painter, namePlateText: Stri
                     Row(modifier = Modifier.fillMaxWidth().fillMaxHeight(0.8f).padding(start = 20.dp, end = 20.dp,top = 20.dp),
                         horizontalArrangement = Arrangement.Start)
                     {
-                        MedievalText(inputString = description, fontSize = 15, color = Color.White, )
+                        MedievalText(inputString = description, fontSize = descriptionFontSize, color = Color.White, )
                     }
                 }
 

@@ -1,0 +1,1 @@
+If the previously placed chip was white, add its value to the red chip. Move the red chip that many spaces.

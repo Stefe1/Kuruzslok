@@ -7,7 +7,7 @@ data class ShoppingState(
     val shopInventory: List<ShoppingList> = listOf(
         ShoppingList(
             name = "mushroom",
-            set = "SET_1",
+            set = 1,
             shoppingItems = listOf(ShopItem(ingredient = Mushroom(value = 1), cost = 6))
         )
     ),

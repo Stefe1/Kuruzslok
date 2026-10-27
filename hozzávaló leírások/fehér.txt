@@ -1,0 +1,5 @@
+You add the value of your chip to your white chip count.
+If the sum of all white chips drawn exceeds the value 
+of 7, you have too many white chips in your potion and 
+the pot explodes! A player whose pot explodes must stop 
+and is not allowed to draw any more chips!

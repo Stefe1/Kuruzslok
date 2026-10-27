@@ -110,7 +110,7 @@ class ButterflyRuleSet1 : EvaluateRule<Butterfly> {
 
     override fun getShopItems(): ShoppingList {
         return ShoppingList(
-            name = "butterfly", set = "set_1", shoppingItems = listOf(
+            name = "butterfly", set = 1, shoppingItems = listOf(
                 ShopItem(ingredient = Butterfly(value = 1), cost = 10)
             )
         )

@@ -1,0 +1,1 @@
+If the previously played chip was white, put the white chip back into the bag.

@@ -1,0 +1,1 @@
+As soon as 1 or more red chips are in the pot, each following white 1-chip is moved 2 spaces.

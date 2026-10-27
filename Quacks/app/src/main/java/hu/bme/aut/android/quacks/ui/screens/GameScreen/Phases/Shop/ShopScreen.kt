@@ -1,6 +1,7 @@
 package hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Shop
 
 import android.R.attr.name
+import android.annotation.SuppressLint
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -18,7 +19,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -33,12 +36,25 @@ import hu.bme.aut.android.quacks.ui.components.ShoppingBoard
 import hu.bme.aut.android.quacks.ui.components.WarningPopUp
 import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Rewards.RewardsScreenViewModel
 
+@SuppressLint("LocalContextResourcesRead")
 @Composable
 fun ShopScreen(viewModel: ShopScreenViewModel){
     val state by viewModel.uiState.collectAsState()
 
     val currentShopList = state.shopInventory[state.uiIndex]
     val currentShopItem = currentShopList.shoppingItems[state.uiVarietyIndex]
+
+    val resourceName = "${currentShopList.name}_${currentShopList.set}"
+
+    val context = LocalContext.current
+
+    val resourceId = context.resources.getIdentifier(resourceName, "string", context.packageName)
+
+    val descriptionText = if (resourceId != 0) {
+        stringResource(id = resourceId)
+    } else {
+        "Description missing"
+    }
 
     Box(){
         Image(
@@ -63,10 +79,7 @@ fun ShopScreen(viewModel: ShopScreenViewModel){
             ShoppingBoard(
                 ingredient = currentShopItem.ingredient,
                 namePlateText = currentShopList.name,
-                description = "In phase B), you receive a ruby for every green chip \n" +
-                        "(irrespective of its value) that was drawn last or next to last. You do not \n" +
-                        "receive any rubies for any green chips that are not on the last or next to \n" +
-                        "last field. ",
+                description = descriptionText,
                 namePlateLeft = { viewModel.decreaseListIndex() },
                 namePlateRight = { viewModel.increaseListIndex() },
                 boardLeft = { viewModel.decreaseVarietyIndex() },

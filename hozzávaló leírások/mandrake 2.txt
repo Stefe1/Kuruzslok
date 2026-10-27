@@ -1,0 +1,1 @@
+The next chip that is placed is moved ahead twice as far as its number indicates.

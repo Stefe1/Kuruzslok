@@ -1,0 +1,6 @@
+You can discard drawn purple chips and exchange them for the following bonuses:
+-For 1 purple chip you receive 1 black 1-chip, 1 victory point and 1 ruby.
+-For 2 purple chips you receive 1 green 1-chip, 1 blue 2-chip, 3 victory points and may move your droplet 1 space forward.
+-For 3 purple chips you receive 1 yellow 4-chip, 6 victory points, 1 ruby and you may move your droplet 2 spaces forward.
+
+However, you can always trade in less chips than you have drawn

@@ -1,0 +1,4 @@
+Count up the purple chips in your pot.
+-If there is 1 purple chip in your pot, you may trade in one 1-chip from your pot in exchange for one 2-chip of the same color.
+-If there are 2 purple chips in your pot, you may trade in one 2-chip from your pot in exchange for one 4-chip of the same color.
+-If there are 3 or more purple chips in your pot, you may trade in one 1-chip from your pot in exchange for one 4-chip of the same color.

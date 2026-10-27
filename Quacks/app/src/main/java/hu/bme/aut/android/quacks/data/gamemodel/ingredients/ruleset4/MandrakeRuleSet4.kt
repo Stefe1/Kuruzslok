@@ -29,7 +29,7 @@ class MandrakeRuleSet4 : IngredientRule<Mandrake> {
 
     override fun getShopItems(): ShoppingList {
         return ShoppingList(
-            name = "mandrake", set = "SET_4", shoppingItems = listOf(
+            name = "mandrake", set = 4, shoppingItems = listOf(
                 ShopItem(ingredient = Mandrake(value = 1), cost = 8),
                 ShopItem(ingredient = Mandrake(value = 2), cost = 12),
                 ShopItem(ingredient = Mandrake(value = 4), cost = 18)

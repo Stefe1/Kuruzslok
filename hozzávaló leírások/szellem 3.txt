@@ -1,0 +1,1 @@
+Check where the purple chips are in your pot. For each purple chip in spaces 0 to 9, you receive 0 victory points. For each purple chip in spaces 10 to 19, you receive 1 victory point. For each purple chip in spaces 20 to 29, you receive 2 victory points, and for each purple chip in spaces 30 or higher, you receive 3 victory points.

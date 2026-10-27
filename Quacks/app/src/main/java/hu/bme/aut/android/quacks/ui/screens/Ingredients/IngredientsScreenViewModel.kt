@@ -64,7 +64,7 @@ class IngredientsScreenViewModel(
 
 
     private fun updateIngredients(){
-        if (_setValue.value != 5){_ingredientList.update { it.map { ingredient -> ingredient.copy(set = _setValue.value) } }}
+        if (_setValue.value != 5){_ingredientList.update { it.map { ingredient -> if (ingredient.name!="white"&&ingredient.name!="pumpkin"&&ingredient.name!="butterfly") ingredient.copy(set = _setValue.value) else ingredient.copy() } }}
         else{_ingredientList.update { it.map { ingredient -> ingredient.copy(set = 1) } }}
     }
 
@@ -74,12 +74,12 @@ class IngredientsScreenViewModel(
         }
 
         return GameConfig(
-            whiteSet = ingredientMap["white"] ?: "SET_1",
-            pumpkinSet = ingredientMap["pumpkin"] ?: "SET_1",
+            whiteSet = "SET_1",
+            pumpkinSet = "SET_1",
             mushroomSet = ingredientMap["mushroom"] ?: "SET_1",
             skullSet = ingredientMap["skull"] ?: "SET_1",
             spiderSet = ingredientMap["spider"] ?: "SET_1",
-            butterflySet = ingredientMap["butterfly"] ?: "SET_1",
+            butterflySet = "SET_1",
             ghostSet = ingredientMap["ghost"] ?: "SET_1",
             mandrakeSet = ingredientMap["mandrake"] ?: "SET_1"
         )

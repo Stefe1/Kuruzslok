@@ -36,6 +36,8 @@ fun ShoppingBoard(width: Int = 700, height: Int = 440, namePlateText: String="",
                   onlyVariety: Boolean = false,
                   cost: Int
 ){
+    val descriptionFontSize = 15 - description.count() / 100
+
     Box(modifier = Modifier.width(width.dp).height(height.dp)){
         Column(modifier = Modifier.width(width.dp).height(height.dp)) {
             Row(modifier = Modifier.fillMaxWidth().fillMaxHeight(0.15f),
@@ -70,7 +72,7 @@ fun ShoppingBoard(width: Int = 700, height: Int = 440, namePlateText: String="",
                         Row(modifier = Modifier.fillMaxWidth().fillMaxHeight(0.8f).padding(start = 20.dp, end = 20.dp,top = 20.dp),
                             horizontalArrangement = Arrangement.Start)
                         {
-                            MedievalText(inputString = description, fontSize = 15, color = Color.White, )
+                            MedievalText(inputString = description, fontSize = descriptionFontSize, color = Color.White, )
                         }
                     }
 

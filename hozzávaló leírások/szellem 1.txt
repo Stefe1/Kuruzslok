@@ -1,0 +1,4 @@
+Count up the purple chips in your pot.
+-If there is 1 purple chip, you receive 1 victory point.
+-If there are 2 purple chips, you receive 1 victory point and 1 ruby.
+-If there are 3 or more purple chips, you receive 2 victory points and you may move your droplet 1 space forward.

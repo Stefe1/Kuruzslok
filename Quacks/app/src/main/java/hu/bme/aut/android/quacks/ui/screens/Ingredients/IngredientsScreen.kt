@@ -1,5 +1,9 @@
 package hu.bme.aut.android.quacks.ui.screens.Ingredients
 
+import android.R.attr.description
+import android.annotation.SuppressLint
+import android.content.res.Resources
+import android.provider.Settings.Global.getString
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -15,16 +19,20 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.google.android.gms.common.internal.ResourceUtils
 import hu.bme.aut.android.quacks.R
 import hu.bme.aut.android.quacks.data.database.entity.GameConfig
 import hu.bme.aut.android.quacks.ui.components.Board
 import hu.bme.aut.android.quacks.ui.components.MedievalButton
 import hu.bme.aut.android.quacks.ui.screens.Menu.MenuScreen
 
+@SuppressLint("LocalContextResourcesRead")
 @Composable
 fun IngredientsScreen(back: ()-> Unit, continueButton: (GameConfig)-> Unit, viewModel: IngredientsScreenViewModel= viewModel()){
 
@@ -33,6 +41,18 @@ fun IngredientsScreen(back: ()-> Unit, continueButton: (GameConfig)-> Unit, view
     val ingredientList by viewModel.uiIngredientList.collectAsState()
 
     val choosenIngredient by viewModel.uiChoosenIngredient.collectAsState()
+
+    val resourceName = "${ingredientList.get(choosenIngredient).name}_${ingredientList.get(choosenIngredient).set}"
+
+    val context = LocalContext.current
+
+    val resourceId = context.resources.getIdentifier(resourceName, "string", context.packageName)
+
+    val descriptionText = if (resourceId != 0) {
+        stringResource(id = resourceId)
+    } else {
+        "Description missing"
+    }
 
     Box(){
         Image(painter = painterResource(id=R.drawable.tent), contentDescription = "a Button",
@@ -44,7 +64,7 @@ fun IngredientsScreen(back: ()-> Unit, continueButton: (GameConfig)-> Unit, view
                 width = 500, height = 250,
                 namePlateLeft = {viewModel.decreaseSetValue()},
                 namePlateRight = {viewModel.increaseSetValue()},
-                description = "${ingredientList.get(choosenIngredient).name}_${ingredientList.get(choosenIngredient).set}",
+                description = descriptionText,
                 topBoardLeft = {viewModel.decreaseChoosenIngredient()},
                 topBoardRight = {viewModel.increaseChoosenIngredient()},
                 boardButtonsAllowed = setValue==5 &&

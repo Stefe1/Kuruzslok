@@ -77,7 +77,7 @@ class GhostRuleSet3 : EvaluateRule<Ghost> {
     }
     override fun getShopItems(): ShoppingList {
         return ShoppingList(
-            name = "ghost", set = "SET_3", shoppingItems = listOf(
+            name = "ghost", set = 3, shoppingItems = listOf(
                 ShopItem(ingredient = Ghost(value = 1), cost = 10)
             )
         )

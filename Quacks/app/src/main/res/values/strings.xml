@@ -1,3 +1,29 @@
 <resources>
     <string name="app_name">Quacks</string>
+    <string name="white_1">You add the value of your chip to your white chip count.\nIf the sum of all white chips drawn exceeds the value
+of 7, you have too many white chips in your potion and
+the pot explodes! A player whose pot explodes must stop
+and is not allowed to draw any more chips!</string>
+    <string name="skull_1">Draw 1/2/4 chips from our bag. You may place 1 of them in your pot.</string>
+    <string name="skull_2">If the pot explodes within the next 1/2/4 chips, you get victory points and money during the evaluation phase.</string>
+    <string name="skull_3">None. A 1-chip in the pot has no particular function other than filling the pot by 1 space. It is the least expensive chip in the game</string>
+    <string name="skull_4">If this chip is on a ruby space, you immediately receive 1/2/4 victory points.</string>
+    <string name="butterfly_1">If you have drawn more black chips than either the player to your left or right, move your droplet 1 space forward.\nIf you have drawn more black chips than both the players to your right and left, move your droplet 1 space forward and receive 1 ruby.</string>
+    <string name="mandrake_1">If the previously played chip was white, put the white chip back into the bag.</string>
+    <string name="mandrake_2">The next chip that is placed is moved ahead twice as far as its number indicates.</string>
+    <string name="mandrake_3">When you draw the first yellow chip from the bag, the threshold for blowing up the pot with white chips rises from 7 to 8.\nAfter drawing 3 yellow chips, the threshold for blowing up the pot rises to 9. The values of the yellow chips are of no significance.</string>
+    <string name="mandrake_4">Your first placed yellow chip is moved 1 extra space, the 2nd yellow chip 2 extra spaces and the 3rd yellow chip 3 extra spaces.</string>
+    <string name="mushroom_1">If there are already 1 or 2 orange chips in your pot, move the red chip an additional 1 space forward irrespective of its value.\nIf there are 3 or more orange chips in your pot, move it an additional 2 spaces forward. It does not matter where in your pot the orange chips are.</string>
+    <string name="mushroom_2">Put this chip aside. After you have stopped drawing, choose to either use it this round or save it for the end of a future turn.</string>
+    <string name="mushroom_3">If the previously placed chip was white, add its value to the red chip. Move the red chip that many spaces.</string>
+    <string name="mushroom_4">As soon as 1 or more red chips are in the pot, each following white 1-chip is moved 2 spaces.</string>
+    <string name="spider_1">For each green chip that is the last or next-to-last chip in your pot, you receive 1 ruby.</string>
+    <string name="spider_2">You receive an additional chip in your bag for every green chip that was either the last chip placed in your pot or next to last:\n-For a green 1-chip you can put an orange 1-chip in your bag.\n-For a green 2-chip, you can put a blue 1-chip or a red 1-chip in your bag.\n-For a green 4-chip, you can put a yellow 1-chip or a purple 1-chip in your bag.</string>
+    <string name="spider_3">If your white chips have an exact value of 7 double the value of each green chip for the rest of the turn.</string>
+    <string name="spider_4">For each green chip that is the last or next-to-last chip in our pot, you may pay 1 ruby to move your droplet 1 space.</string>
+    <string name="pumpkin_1">None. A 1-chip in the pot has no particular function other than filling the pot by 1 space. It is the least expensive chip in the game</string>
+    <string name="ghost_1">Count up the purple chips in your pot.\n-If there is 1 purple chip, you receive 1 victory point.\n-If there are 2 purple chips, you receive 1 victory point and 1 ruby.\n-If there are 3 or more purple chips, you receive 2 victory points and you may move your droplet 1 space forward.</string>
+    <string name="ghost_2">You can discard drawn purple chips and exchange them for the following bonuses:\n-For 1 purple chip you receive 1 black 1-chip, 1 victory point and 1 ruby.\n-For 2 purple chips you receive 1 green 1-chip, 1 blue 2-chip, 3 victory points and may move your droplet 1 space forward.\n-For 3 purple chips you receive 1 yellow 4-chip, 6 victory points, 1 ruby and you may move your droplet 2 spaces forward.</string>
+    <string name="ghost_3">Check where the purple chips are in your pot. For each purple chip in spaces 0 to 9, you receive 0 victory points. For each purple chip in spaces 10 to 19, you receive 1 victory point. For each purple chip in spaces 20 to 29, you receive 2 victory points, and for each purple chip in spaces 30 or higher, you receive 3 victory points.</string>
+    <string name="ghost_4">Count up the purple chips in your pot.\n-If there is 1 purple chip in your pot, you may trade in one 1-chip from your pot in exchange for one 2-chip of the same color.\n-If there are 2 purple chips in your pot, you may trade in one 2-chip from your pot in exchange for one 4-chip of the same color.\n-If there are 3 or more purple chips in your pot, you may trade in one 1-chip from your pot in exchange for one 4-chip of the same color.</string>
 </resources>

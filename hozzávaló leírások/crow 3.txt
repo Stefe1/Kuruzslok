@@ -1,0 +1,1 @@
+None. A 1-chip in the pot has no particular function other than filling the pot by 1 space. It is the least expensive chip in the game

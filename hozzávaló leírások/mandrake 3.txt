@@ -1,0 +1,2 @@
+When you draw the first yellow chip from the bag, the threshold for blowing up the pot with white chips rises from 7 to 8.
+After drawing 3 yellow chips, the threshold for blowing up the pot rises to 9. The values of the yellow chips are of no significance.

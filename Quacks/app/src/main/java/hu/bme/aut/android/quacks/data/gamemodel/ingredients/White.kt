@@ -31,6 +31,6 @@ class WhiteSet1Rule : IngredientRule<White> {
     }
 
     override fun getShopItems(): ShoppingList {
-        return ShoppingList(name = "spider", set = "SET_1", shoppingItems = listOf())
+        return ShoppingList(name = "spider", set = 1, shoppingItems = listOf())
     }
 }

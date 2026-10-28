@@ -28,9 +28,9 @@ fun MedievalSwitchableText(modifier: Modifier=Modifier, fontSize: Int = 30, inpu
                            ) {
 
     Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
-        ArrowButton(modifier = Modifier.fillMaxWidth(0.125f).fillMaxHeight(0.4f), onClick= leftArrow)
-        MedievalBoard(modifier = Modifier.fillMaxWidth((6f/7f)).fillMaxHeight(), inputString = inputString, fontSize = fontSize)
-        ArrowButton(modifier = Modifier.fillMaxWidth().fillMaxHeight(0.4f), left = false, onClick= rightArrow)
+        ArrowButton(modifier = Modifier.weight(1f).fillMaxHeight(0.4f), onClick= leftArrow)
+        MedievalBoard(modifier = Modifier.weight(5f).fillMaxHeight(), inputString = inputString, fontSize = fontSize)
+        ArrowButton(modifier = Modifier.weight(1f).fillMaxHeight(0.4f), left = false, onClick= rightArrow)
     }
 
 }

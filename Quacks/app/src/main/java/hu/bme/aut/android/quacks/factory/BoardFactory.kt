@@ -1,5 +1,7 @@
 package hu.bme.aut.android.quacks.factory
 
+import hu.bme.aut.android.quacks.converters.IngredientConverter
+import hu.bme.aut.android.quacks.data.database.entity.FieldEntity
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.Field
 
 object BoardFactory {
@@ -30,4 +32,14 @@ object BoardFactory {
             )
         }
     }
+
+    fun generateBoardFromUsedCauldron(usedCauldron: List<FieldEntity>): List<Field>{
+        val board = generateEmptyBoard().toMutableList()
+        usedCauldron.forEach { fieldEntity ->
+            val field = board[fieldEntity.fieldNumber]
+            board[fieldEntity.fieldNumber] = field.copy(ingredient = IngredientConverter.createIngredient(fieldEntity.ingredient.type, fieldEntity.ingredient.value))
+        }
+        return board
+    }
+
 }

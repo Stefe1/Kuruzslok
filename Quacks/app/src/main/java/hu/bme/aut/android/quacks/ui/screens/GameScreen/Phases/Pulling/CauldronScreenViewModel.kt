@@ -1,10 +1,12 @@
 package hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Pulling
 
+import android.R.attr.data
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.firebase.Firebase
 import com.google.firebase.auth.auth
 import hu.bme.aut.android.quacks.converters.IngredientConverter
+import hu.bme.aut.android.quacks.data.database.entity.FieldEntity
 import hu.bme.aut.android.quacks.data.database.entity.IngredientEntity
 import hu.bme.aut.android.quacks.data.database.repository.GameRepository
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Butterfly
@@ -14,13 +16,18 @@ import hu.bme.aut.android.quacks.data.gamemodel.ingredients.IngredientRule
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Mandrake
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Skull
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.MushroomBank
+import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.PlayerBoardState
+import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.PlayerIdentifier
+import hu.bme.aut.android.quacks.factory.BoardFactory
 import hu.bme.aut.android.quacks.factory.BoardFactory.generateEmptyBoard
 import hu.bme.aut.android.quacks.factory.RuleFactory
+import hu.bme.aut.android.quacks.ui.components.Board
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlin.collections.emptyList
 import kotlin.collections.map
 import kotlin.reflect.KClass
 
@@ -46,6 +53,19 @@ class CauldronScreenViewModel(
 
     val _uiIsReady = isReady.asStateFlow()
 
+    private val players= MutableStateFlow(emptyList<PlayerBoardState>())
+
+    private val _currentPlayer = MutableStateFlow(PlayerBoardState())
+
+    val uiCurrentPlayer = _currentPlayer.asStateFlow()
+
+    private val localPlayer = MutableStateFlow(false)
+
+    val uiLocalPlayer = localPlayer.asStateFlow()
+
+    private var currentPlayerIndex = 0
+
+
     init {
 
         _uiState.update { it.copy(cauldron = generateEmptyBoard()) }
@@ -60,6 +80,11 @@ class CauldronScreenViewModel(
                         activeRules= RuleFactory.buildRules(room.gameConfig)
                     }
                     if (myPlayerData != null) {
+                        players.update { room.players.map { (string, data) -> PlayerBoardState(cauldron = BoardFactory.generateBoardFromUsedCauldron(data.cauldron), startingPosition = data.startingPosition, ratBonus = data.ratBonus, playerIdentifier = PlayerIdentifier(firebaseId = string, name = data.name)) } }
+                        if (players.value.isNotEmpty()) {
+                            _currentPlayer.update { players.value[currentPlayerIndex] }
+                        }
+
                         _uiState.update { it.copy(remotePlayerData = myPlayerData) }
                         isReady.update { myPlayerData.ready }
 
@@ -67,7 +92,7 @@ class CauldronScreenViewModel(
 
                         if (isEveryoneReady && room.hostId==playerId&&room.status=="PULLING") {
                             roomObserverJob?.cancel()
-                            room.players.forEach { string, data ->  repository.updatePlayerStatus(roomId, string, false)}
+                            room.players.forEach { string, data -> repository.updatePlayerStatus(roomId, string, false)}
 
                             repository.updateRoomStatus(roomId, "REWARDS")
                         }
@@ -85,7 +110,9 @@ class CauldronScreenViewModel(
                                     mushroomBank = previousPullState.mushroomBank
                                 )
                             }
-
+                            currentPlayerIndex = players.value.indexOfFirst { it.playerIdentifier.firebaseId == playerId }
+                            _currentPlayer.update { players.value[currentPlayerIndex] }
+                            localPlayer.update { players.value[currentPlayerIndex].playerIdentifier.firebaseId == playerId }
                             repository.updatePlayerPosition(
                                 roomId = roomId,
                                 playerId = playerId,
@@ -94,6 +121,7 @@ class CauldronScreenViewModel(
                             startRound()
                             isBagInitialized = true
                         }
+
                     }
                 }
             }
@@ -106,6 +134,18 @@ class CauldronScreenViewModel(
                 currentBag = initBag(currentState.remotePlayerData.masterBag)
             )
         }
+    }
+
+    fun changePlayerToRight(){
+        currentPlayerIndex = (currentPlayerIndex + 1) % players.value.size
+        _currentPlayer.update { players.value[currentPlayerIndex] }
+        localPlayer.update { players.value[currentPlayerIndex].playerIdentifier.firebaseId == playerId }
+    }
+
+    fun changePlayerToLeft(){
+        currentPlayerIndex = (currentPlayerIndex - 1 + players.value.size) % players.value.size
+        _currentPlayer.update { players.value[currentPlayerIndex] }
+        localPlayer.update { players.value[currentPlayerIndex].playerIdentifier.firebaseId == playerId }
     }
 
     fun drawIngredient() {
@@ -191,6 +231,15 @@ class CauldronScreenViewModel(
                 playerId = playerId,
                 newPosition = newState.currentPosition
             )
+            val currentCauldron = newState.cauldron.mapIndexedNotNull { index, field ->
+                field.ingredient?.let { ingredient ->
+                    FieldEntity(
+                        fieldNumber = index,
+                        ingredient = IngredientConverter.createIngredientEntity(ingredient, ingredient.value)
+                    )
+                }
+            }
+            repository.updatePlayerCauldron(roomId, playerId, currentCauldron)
             if (newState.exploded || newState.currentBag.isEmpty()&& newState.pendingChoices==null) {
                 changePlayerToReady()
             }

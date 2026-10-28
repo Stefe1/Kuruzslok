@@ -1,6 +1,5 @@
 package hu.bme.aut.android.quacks.data.database.repository
 
-import android.R
 import com.google.firebase.Firebase
 import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
@@ -14,13 +13,13 @@ import hu.bme.aut.android.quacks.data.database.entity.GameConfig
 import hu.bme.aut.android.quacks.data.database.entity.IngredientEntity
 import hu.bme.aut.android.quacks.data.database.entity.PlayerData
 import hu.bme.aut.android.quacks.data.database.entity.Room
-import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Ingredient
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.tasks.await
 import kotlin.jvm.java
 import kotlin.random.Random
+import hu.bme.aut.android.quacks.data.database.entity.FieldEntity
 
 class GameRepository {
     private val database = Firebase.database.reference
@@ -245,6 +244,24 @@ class GameRepository {
                 }
             }
         })
+    }
+
+    fun updatePlayerCauldron(roomId: String, playerId: String, occupiedFields: List<FieldEntity>) {
+        val cauldronRef = database.child("rooms").child(roomId).child("players").child(playerId).child("cauldron")
+
+        cauldronRef.runTransaction(object : Transaction.Handler {
+            override fun doTransaction(mutableData: MutableData): Transaction.Result {
+                mutableData.value = occupiedFields
+                return Transaction.success(mutableData)
+            }
+
+            override fun onComplete(error: DatabaseError?, committed: Boolean, currentData: DataSnapshot?) {
+                if (error != null) {
+                    println("Error while purchasing ingredient: ${error.message}")
+                }
+            }
+        })
+
     }
 
     fun removeIngredientFromMasterBag(roomId: String, playerId: String, removeable: IngredientEntity) {

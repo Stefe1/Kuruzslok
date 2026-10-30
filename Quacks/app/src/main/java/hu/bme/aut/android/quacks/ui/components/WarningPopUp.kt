@@ -21,7 +21,7 @@ import androidx.compose.ui.unit.dp
 import hu.bme.aut.android.quacks.R
 
 @Composable
-fun WarningPopUp(modifier: Modifier = Modifier, warningContents: @Composable ()-> Unit
+fun WarningPopUp(modifier: Modifier = Modifier,onClicked: (()-> Unit)? = null, warningContents: @Composable ()-> Unit
 ){
 
     Column(modifier = modifier) {
@@ -38,6 +38,13 @@ fun WarningPopUp(modifier: Modifier = Modifier, warningContents: @Composable ()-
                     warningContents()
                 }
             }
+            if (onClicked != null){
+                Row(modifier = Modifier.fillMaxWidth().fillMaxHeight().padding( bottom = 20.dp),
+                    horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.Bottom)
+                {
+                    MedievalButton(modifier = Modifier.fillMaxWidth(0.4f).fillMaxHeight(0.2f), onClick = onClicked, inputString = "OK")
+                }
+            }
 
         }
 
@@ -47,8 +54,8 @@ fun WarningPopUp(modifier: Modifier = Modifier, warningContents: @Composable ()-
 @Preview
 @Composable
 fun WarningPopUpPreview(){
-    WarningPopUp(){
-        Column(modifier = Modifier.fillMaxWidth().fillMaxHeight(), horizontalAlignment = Alignment.CenterHorizontally) {
+    WarningPopUp(onClicked = {}){
+        Column(modifier = Modifier.fillMaxWidth().fillMaxHeight(),  horizontalAlignment = Alignment.CenterHorizontally) {
             MedievalText(inputString = "valami")
             Spacer(modifier = Modifier.height(20.dp))
             MedievalText(inputString = "valami")

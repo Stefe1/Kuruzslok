@@ -6,7 +6,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -29,15 +31,18 @@ import hu.bme.aut.android.quacks.R
 import hu.bme.aut.android.quacks.data.database.entity.GameConfig
 import hu.bme.aut.android.quacks.ui.components.MedievalBoard
 import hu.bme.aut.android.quacks.ui.components.MedievalButton
+import hu.bme.aut.android.quacks.ui.components.MedievalText
 import hu.bme.aut.android.quacks.ui.components.MedievalTextField
+import hu.bme.aut.android.quacks.ui.components.WarningPopUp
 
 
 @Composable
-fun LobbyScreen(backButton: ()-> Unit, continueButton: (String)-> Unit, isHost: Boolean = false, config: GameConfig? = null, viewModel: LobbyScreenViewModel = viewModel(key = "${isHost}_${config?.hashCode()}") {
-    LobbyScreenViewModel(config)}    ){
+fun LobbyScreen(backButton: ()-> Unit, continueButton: (String)-> Unit={}, isHost: Boolean = false, config: GameConfig? = null, viewModel: LobbyScreenViewModel = viewModel(key = "${isHost}_${config?.hashCode()}") {
+    LobbyScreenViewModel(config, continueButton = continueButton)}    ){
 
     val userName by viewModel.uiUsername.collectAsState()
     val lobbyCode by viewModel.uiLobbyCode.collectAsState()
+    val errorCode by viewModel.uiErrorCode.collectAsState()
 
     LaunchedEffect(Unit) {
         viewModel.clearFields()
@@ -89,15 +94,20 @@ fun LobbyScreen(backButton: ()-> Unit, continueButton: (String)-> Unit, isHost: 
                 .height(80.dp) , fontSize=40, onClick = {
                     if (isHost){
 
-                        val roomId= viewModel.createLobby()
-                        continueButton(roomId)
+                        viewModel.createLobby()
                     }
                     else {
                         viewModel.joinLobby()
-                        continueButton(lobbyCode)
                     }
 
                 })
+        }
+        errorCode?.let {
+            Row(modifier = Modifier.fillMaxSize().padding(start = 10.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
+                WarningPopUp ( modifier = Modifier.fillMaxWidth(0.7f).fillMaxHeight(0.7f), onClicked = {viewModel.dismissPopUp()}){
+                    MedievalText(inputString = errorCode!!.message)
+                }
+            }
         }
     }
 

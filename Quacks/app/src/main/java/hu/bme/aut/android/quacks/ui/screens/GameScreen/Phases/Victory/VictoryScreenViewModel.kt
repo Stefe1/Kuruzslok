@@ -29,12 +29,12 @@ import kotlinx.coroutines.launch
 class VictoryScreenViewModel(
     private val repository: GameRepository = GameRepository(),
     private val roomId: String,
+    private val playerId: String
 ) : ViewModel() {
 
     private var roomObserverJob: Job? = null
 
     private var isInitialized = false
-    private val playerId = Firebase.auth.currentUser?.uid ?: throw Exception("No user logged in")
 
     private val _players = mutableStateOf<Map<String, PlayerVictoryData>>(emptyMap())
 

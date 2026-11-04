@@ -29,49 +29,49 @@ fun GameScreen( continueButton: ()-> Unit, roomId: String, viewModel: GameViewMo
     when(state.status){
         "PULLING" -> {
              val cauldronViewModel = viewModel(key = state.round.toString()) {
-                CauldronScreenViewModel(roomId = roomId, onScreenSwitch = {viewModel.gameState=it}, previousPullState = viewModel.gameState)
+                CauldronScreenViewModel(roomId = roomId, onScreenSwitch = {viewModel.gameState=it}, previousPullState = viewModel.gameState, playerId = viewModel.playerId)
             }
             CauldronScreen(viewModel = cauldronViewModel)
         }
         "REWARDS" -> {
             val rewardsViewModel: RewardsScreenViewModel = viewModel(key = state.round.toString()) {
-                RewardsScreenViewModel(roomId = roomId, gameState = viewModel.gameState)
+                RewardsScreenViewModel(roomId = roomId, gameState = viewModel.gameState, playerId = viewModel.playerId)
             }
             RewardsScreen(viewModel = rewardsViewModel)
         }
         "DEATH" -> {
             val deathScreenViewModel: DeathScreenViewModel = viewModel(key = state.round.toString()) {
-                DeathScreenViewModel(roomId = roomId, localGameState = viewModel.gameState)
+                DeathScreenViewModel(roomId = roomId, localGameState = viewModel.gameState, playerId = viewModel.playerId)
             }
             DeathScreen(viewModel= deathScreenViewModel)
         }
         "SHOP" -> {
             val shopViewModel: ShopScreenViewModel = viewModel(key = state.round.toString()) {
-                ShopScreenViewModel(roomId = roomId, gameState = viewModel.gameState)
+                ShopScreenViewModel(roomId = roomId, gameState = viewModel.gameState, playerId = viewModel.playerId)
             }
             ShopScreen(viewModel = shopViewModel)
         }
         "VICTORY" -> {
             val victoryScreenViewModel: VictoryScreenViewModel = viewModel(key = state.round.toString()) {
-                VictoryScreenViewModel(roomId = roomId)
+                VictoryScreenViewModel(roomId = roomId, playerId = viewModel.playerId)
             }
                 VictoryScreen(viewModel = victoryScreenViewModel)
         }
         "RUBIESHOP" -> {
             val rubieShopViewModel: RubieShopScreenViewModel = viewModel(key = state.round.toString()) {
-                RubieShopScreenViewModel(roomId = roomId)
+                RubieShopScreenViewModel(roomId = roomId, playerId = viewModel.playerId)
             }
             RubieShopScreen(rubieShopViewModel)
         }
         "VICTORYSHOP" -> {
             val victoryShopViewModel: VictoryShopScreenViewModel = viewModel(key = state.round.toString()) {
-                VictoryShopScreenViewModel(roomId = roomId, localGameState = viewModel.gameState)
+                VictoryShopScreenViewModel(roomId = roomId, localGameState = viewModel.gameState, playerId = viewModel.playerId)
             }
             VictoryShopScreen(victoryShopViewModel)
         }
         "PODIUM" -> {
             val viewModel: PodiumScreenViewModel = viewModel(key = state.round.toString()) {
-                PodiumScreenViewModel(roomId = roomId)
+                PodiumScreenViewModel(roomId = roomId, playerId = viewModel.playerId)
             }
             PodiumScreen(viewModel = viewModel, continueButton = continueButton)
         }

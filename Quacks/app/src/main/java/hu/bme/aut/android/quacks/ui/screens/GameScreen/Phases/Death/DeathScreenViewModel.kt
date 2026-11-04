@@ -15,8 +15,9 @@ import kotlinx.coroutines.launch
 class DeathScreenViewModel(
     private val repository: GameRepository = GameRepository(),
     private val roomId: String,
-    private val localGameState: LocalGameState
-    ) : ViewModel() {
+    private val localGameState: LocalGameState,
+    private val playerId: String
+) : ViewModel() {
 
 
     private var roomObserverJob: Job? = null
@@ -26,7 +27,7 @@ class DeathScreenViewModel(
 
     val _uiIsReady = isReady.asStateFlow()
 
-    private val playerId = Firebase.auth.currentUser?.uid ?: throw Exception("No user logged in")
+
 
     init {
         val explosionProtection = localGameState.optionalVariables["PROTECTION"] ?: 0

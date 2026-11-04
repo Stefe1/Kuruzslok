@@ -2,6 +2,8 @@ package hu.bme.aut.android.quacks.ui.screens.GameScreen
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.google.firebase.Firebase
+import com.google.firebase.auth.auth
 import hu.bme.aut.android.quacks.data.database.entity.Room
 import hu.bme.aut.android.quacks.data.database.repository.GameRepository
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
@@ -19,6 +21,8 @@ class GameViewModel(
     val _uiRoomState = roomState.asStateFlow()
 
     var gameState: LocalGameState = LocalGameState()
+
+    val playerId: String = Firebase.auth.currentUser?.uid ?: throw IllegalStateException("User not authenticated")
 
 
 

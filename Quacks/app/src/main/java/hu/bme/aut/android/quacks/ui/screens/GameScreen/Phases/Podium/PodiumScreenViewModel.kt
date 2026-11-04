@@ -18,11 +18,12 @@ import kotlinx.coroutines.launch
 class PodiumScreenViewModel(
     private val repository: GameRepository = GameRepository(),
     private val roomId: String,
+    private val playerId: String
 ) : ViewModel() {
 
     private var roomObserverJob: Job? = null
 
-    private val playerId = Firebase.auth.currentUser?.uid ?: throw Exception("No user logged in")
+
 
     private val isReady = MutableStateFlow(false)
 

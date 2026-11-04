@@ -27,6 +27,7 @@ class RewardsScreenViewModel(
     private val repository: GameRepository = GameRepository(),
     private val gameState: LocalGameState,
     private val roomId: String,
+    private val playerId: String
 ) : ViewModel() {
 
     private var roomObserverJob: Job? = null
@@ -36,7 +37,7 @@ class RewardsScreenViewModel(
 
     private var activeRules: Map<KClass<out Ingredient>, IngredientRule<out Ingredient>> = emptyMap()
 
-    private val playerId = Firebase.auth.currentUser?.uid ?: throw Exception("No user logged in")
+
 
     private var isEvaluated = false
 

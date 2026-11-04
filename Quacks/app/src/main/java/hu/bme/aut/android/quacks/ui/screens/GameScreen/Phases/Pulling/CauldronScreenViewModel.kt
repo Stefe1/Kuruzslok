@@ -34,6 +34,7 @@ import kotlin.reflect.KClass
 class CauldronScreenViewModel(
     private val repository: GameRepository = GameRepository(),
     private val roomId: String,
+    private val playerId: String,
     private val onScreenSwitch: (LocalGameState)-> Unit,
     val previousPullState: LocalGameState
 ) : ViewModel() {
@@ -43,10 +44,6 @@ class CauldronScreenViewModel(
     private val _uiState = MutableStateFlow(LocalGameState())
     private var activeRules: Map<KClass<out Ingredient>, IngredientRule<out Ingredient>> = emptyMap()
     val uiState = _uiState.asStateFlow()
-
-
-    private val playerId = Firebase.auth.currentUser?.uid ?: throw Exception("No user logged in")
-
     private var isBagInitialized = false
 
     private val isReady = MutableStateFlow(false)

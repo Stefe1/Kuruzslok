@@ -135,6 +135,34 @@ class ShopScreenViewModelTest {
             )
 
         }
+    }
 
+    @Test
+    fun skipIfOnVictoryEvalPath() = runTest {
+        val fakePlayerData = PlayerData(
+            name = "Teszt Játékos",
+            ready = false,
+            masterBag = listOf(),
+            cauldron = listOf(),
+            evalRoute = "VICTORY"
+        )
+
+        val fakeRoom = Room(
+            status = "REWARDS",
+            players = mapOf(testPlayerId to fakePlayerData),
+            hostId = testPlayerId,
+            gameConfig = GameConfig()
+        )
+
+        every { mockRepository.observeRoom(testRoomId) } returns flowOf(fakeRoom)
+
+        val localGameState = LocalGameState(
+            cauldron = BoardFactory.generateBoardFromUsedCauldron(fakePlayerData.cauldron),
+            currentPosition = 4
+        )
+        viewModel= ShopScreenViewModel(repository = mockRepository, gameState = localGameState, roomId = testRoomId, playerId = testPlayerId)
+        verify(exactly = 1) {
+            mockRepository.updatePlayerStatus(testRoomId, testPlayerId, true)
+        }
     }
 }

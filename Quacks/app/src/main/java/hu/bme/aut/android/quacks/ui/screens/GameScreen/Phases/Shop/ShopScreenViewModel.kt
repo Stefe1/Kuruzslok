@@ -48,10 +48,11 @@ class ShopScreenViewModel(
                     if (myPlayerData != null) {
                         if (activeRules.isEmpty()){
                             activeRules = RuleFactory.buildRules(room.gameConfig)
+                            val currentPosition = if (gameState.currentPosition !=gameState.cauldron.lastIndex) gameState.currentPosition+1 else gameState.currentPosition
 
                             generateShopInventory(room.round)
                             _uiState.update {
-                                it.copy(budget = gameState.cauldron[gameState.currentPosition].score)
+                                it.copy(budget = gameState.cauldron[currentPosition].score)
                             }
 
                             if (myPlayerData.evalRoute == "VICTORY" && !_uiState.value.isReady){

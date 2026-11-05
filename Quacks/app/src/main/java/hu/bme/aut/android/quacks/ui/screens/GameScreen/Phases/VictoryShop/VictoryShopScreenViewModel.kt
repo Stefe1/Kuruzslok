@@ -36,7 +36,8 @@ class VictoryShopScreenViewModel(
     val _uiScoreCount = scoreCount.asStateFlow()
 
     init {
-        scoreCount.update { localGameState.cauldron[localGameState.currentPosition].score  }
+        val currentPosition = if (localGameState.currentPosition !=localGameState.cauldron.lastIndex) localGameState.currentPosition+1 else localGameState.currentPosition
+        scoreCount.update { localGameState.cauldron[currentPosition].score  }
 
         roomObserverJob = viewModelScope.launch {
 

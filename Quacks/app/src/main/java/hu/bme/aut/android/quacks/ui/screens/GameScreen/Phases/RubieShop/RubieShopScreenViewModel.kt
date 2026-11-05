@@ -60,11 +60,15 @@ class RubieShopScreenViewModel(
     }
 
     fun buyStartingPosition(){
+        if (rubieCount.value <2)
+            return
         repository.addStartingPosition(roomId, playerId, 1)
         repository.addRubies(roomId, playerId, -2)
     }
 
     fun fillFlask(){
+        if (isFlaskFilled.value||rubieCount.value <2)
+            return
         repository.updatePlayerFlask(roomId, playerId, true)
         repository.addRubies(roomId, playerId, -2)
     }

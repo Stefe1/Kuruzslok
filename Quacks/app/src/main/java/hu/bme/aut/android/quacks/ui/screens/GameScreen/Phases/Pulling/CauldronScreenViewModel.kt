@@ -160,8 +160,10 @@ class CauldronScreenViewModel(
     }
 
     fun putBackIngredient(){
-        val currentState = _uiState.value
 
+        val currentState = _uiState.value
+        if (!currentState.hasFlask)
+            return
         val drawnChip = currentState.selectedIngredient ?: return
 
         val newBag = (currentState.currentBag + drawnChip).shuffled()

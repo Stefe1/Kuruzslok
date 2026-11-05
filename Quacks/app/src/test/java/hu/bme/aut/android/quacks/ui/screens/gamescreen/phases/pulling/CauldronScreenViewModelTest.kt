@@ -232,6 +232,50 @@ class CauldronScreenViewModelTest {
     }
 
     @Test
+    fun useEmptyFlaskTest() = runTest{
+        val fakePlayerData = PlayerData(
+            name = "Teszt Játékos",
+            ready = false,
+            masterBag = listOf(
+                IngredientEntity(type = "White", value = 3),
+            )
+        )
+
+        val fakeRoom = Room(
+            status = "PULLING",
+            players = mapOf(testPlayerId to fakePlayerData),
+            hostId = "some_other_id",
+            gameConfig = GameConfig()
+        )
+
+        every { mockRepository.observeRoom(testRoomId) } returns flowOf(fakeRoom)
+
+        viewModel = CauldronScreenViewModel(
+            repository = mockRepository,
+            roomId = testRoomId,
+            playerId = testPlayerId,
+            onScreenSwitch = {},
+            previousPullState = LocalGameState()
+        )
+        viewModel.drawIngredient()
+        assertNotNull(viewModel.uiState.value.selectedIngredient)
+        viewModel.putBackIngredient()
+        var currentState = viewModel.uiState.value
+        assertEquals(1, currentState.currentBag.size)
+        assertEquals(false, currentState.hasFlask)
+        assertEquals(null, currentState.selectedIngredient)
+
+        viewModel.drawIngredient()
+        assertNotNull(viewModel.uiState.value.selectedIngredient)
+        viewModel.putBackIngredient()
+        currentState = viewModel.uiState.value
+        assertEquals(0, currentState.currentBag.size)
+        assertEquals(false, currentState.hasFlask)
+        assertNotNull(null, currentState.selectedIngredient)
+
+    }
+
+    @Test
     fun endRoundTest() = runTest{
         val fakePlayerData = PlayerData(
             name = "Teszt Játékos",

@@ -52,8 +52,8 @@ class PodiumScreenViewModel(
                             }
 
                             val rankedPlayers = initialPlayers.map { player ->
-                                val strictlyLowerCount = initialPlayers.count { it.totalVictoryPoint < player.totalVictoryPoint }
-                                val calculatedPlacement = 4 - strictlyLowerCount
+                                val strictlyLowerCount = initialPlayers.count { it.totalVictoryPoint <= player.totalVictoryPoint && it!=player }
+                                val calculatedPlacement = initialPlayers.size - strictlyLowerCount
                                 player.copy(placement = calculatedPlacement)
                             }
                             val finalSortedPlayers = rankedPlayers.sortedBy { it.placement }

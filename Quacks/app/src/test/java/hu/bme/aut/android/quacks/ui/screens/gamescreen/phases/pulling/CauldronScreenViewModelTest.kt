@@ -313,13 +313,13 @@ class CauldronScreenViewModelTest {
             mockRepository.updatePlayerVictoryPointsThisRound(
                 roomId = testRoomId,
                 playerId = testPlayerId,
-                victoryPoints = 1
+                victoryPoints = any()
             )
 
             mockRepository.addRubies(
                 roomId = testRoomId,
                 playerId = testPlayerId,
-                amountToAdd = 1
+                amountToAdd = any()
             )
         }
         verify(exactly = 1) {

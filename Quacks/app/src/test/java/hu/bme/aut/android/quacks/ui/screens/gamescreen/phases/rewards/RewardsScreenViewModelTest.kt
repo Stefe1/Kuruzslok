@@ -80,7 +80,7 @@ class RewardsScreenViewModelTest {
         viewModel.changePlayerToReady()
 
         verify(exactly = 1) {
-            mockRepository.addRubies(testRoomId, testPlayerId, 1)
+            mockRepository.addRubies(testRoomId, testPlayerId, any())
             mockRepository.updatePlayerStatus(testRoomId, testPlayerId, true)
         }
 

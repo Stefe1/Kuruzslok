@@ -61,11 +61,15 @@ class VictoryShopScreenViewModel(
     }
 
     fun buyVictoryPointsFromRubies(){
+        if (rubieCount.value<2)
+            return
         repository.addVictoryPoints(roomId, playerId, 1)
         repository.addRubies(roomId, playerId, -2)
     }
 
     fun buyVictoryPointsFromScore(){
+        if (scoreCount.value<5)
+            return
         repository.addVictoryPoints(roomId, playerId, 1)
         scoreCount.update { it - 5 }
     }

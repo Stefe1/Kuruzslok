@@ -6,6 +6,7 @@ import hu.bme.aut.android.quacks.data.database.entity.IngredientEntity
 import hu.bme.aut.android.quacks.data.database.entity.PlayerData
 import hu.bme.aut.android.quacks.data.database.entity.Room
 import hu.bme.aut.android.quacks.data.database.repository.GameRepository
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Mushroom
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
 import hu.bme.aut.android.quacks.ui.screens.GameScreen.Phases.Pulling.CauldronScreenViewModel
 import io.mockk.every
@@ -13,6 +14,7 @@ import io.mockk.mockk
 import io.mockk.verify
 import junit.framework.TestCase.assertEquals
 import junit.framework.TestCase.assertNotNull
+import junit.framework.TestCase.assertTrue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.flowOf
@@ -87,8 +89,8 @@ class CauldronScreenViewModelTest {
 
         assertNotNull(currentState.selectedIngredient)
 
-        assertEquals("Mushroom", IngredientConverter.createIngredientEntity(currentState.selectedIngredient!!, value = currentState.selectedIngredient.value).type)
-        assertEquals(1, currentState.selectedIngredient.value)
+        assertTrue(currentState.selectedIngredient is Mushroom)
+        assertEquals(1, currentState.selectedIngredient!!.value)
     }
 
     @Test
@@ -123,9 +125,8 @@ class CauldronScreenViewModelTest {
         val lastField = currentState.cauldron[1]
         assertNotNull(lastField.ingredient)
         val ingredient = lastField.ingredient
-        val ingredientEntity = IngredientConverter.createIngredientEntity(ingredient!!, value = ingredient.value)
-        assertEquals("Mushroom", ingredientEntity.type)
-        assertEquals(1, ingredientEntity.value)
+        assertTrue(ingredient is Mushroom)
+        assertEquals(1, ingredient!!.value)
         assertEquals(true, currentState.pendingChoices.isNullOrEmpty())
     }
 

@@ -136,9 +136,11 @@ class ShopScreenViewModel(
     }
 
     fun purchaseIngredient() {
+
         val currentState = _uiState.value
         val shopItem = currentState.shopInventory[currentState.uiIndex].shoppingItems[currentState.uiVarietyIndex]
-
+        if (_uiState.value.budget < shopItem.cost)
+            return
 
         val newIngredientEntity = IngredientEntity(
             type = shopItem.ingredient::class.simpleName ?: "",

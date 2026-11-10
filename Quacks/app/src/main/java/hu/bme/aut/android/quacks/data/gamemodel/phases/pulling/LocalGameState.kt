@@ -10,7 +10,7 @@ data class LocalGameState(
     val evalFunctions: List<Ingredient> = emptyList(),
     val cauldron: List<Field> = emptyList(),
     val startingPosition: Int =0,
-    val ratBonus: Int = 1,
+    val ratBonus: Int = 0,
     val currentPosition: Int = startingPosition+ratBonus,
     val exploded: Boolean = false,
     val whitePoints: Int = 0,

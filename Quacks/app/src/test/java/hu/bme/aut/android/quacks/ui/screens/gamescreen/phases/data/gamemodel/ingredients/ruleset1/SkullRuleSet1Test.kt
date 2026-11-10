@@ -99,6 +99,22 @@ class SkullRuleSet1Test {
     }
 
     @Test
+    fun placeAndChoosePutBackIngredientTest() = runTest {
+        viewModel.placeIngredient(testIngredient)
+        val updatedGameState = viewModel.uiState.value
+        assertEquals(1, updatedGameState.currentPosition)
+        val cauldron = updatedGameState.cauldron
+        assert( cauldron[updatedGameState.currentPosition].ingredient is Skull)
+        assertNotNull(updatedGameState.pendingChoices)
+        val placeIngredientChoice = updatedGameState.pendingChoices!!.get(1)
+        viewModel.applyPopUpChoice(placeIngredientChoice.onClick)
+        val finalState = viewModel.uiState.value
+
+        assertEquals(1, finalState.currentBag.size)
+        assertEquals(1, finalState.currentPosition)
+    }
+
+    @Test
     fun placeWithoutAnymoreIngredientsTest() = runTest {
         viewModel.drawIngredient()
         viewModel.placeIngredient()

@@ -25,13 +25,15 @@ class MandrakeRuleSet1 : IngredientRule<Mandrake> {
             choices.add(DisplayChoice(content = ChoiceContent.Text("Put back the last white in the cauldron"), onClick = {
                 localGameState ->
                 localGameState.copy(whitePoints =localGameState.whitePoints - currentState.cauldron.get(whiteIndex).ingredient!!.value,
+                    currentBag = localGameState.currentBag + currentState.cauldron.get(whiteIndex).ingredient!!,
                     cauldron = localGameState.cauldron.mapIndexed { index, field ->
                         if (index == whiteIndex) {
                             field.copy(ingredient = null)
                         } else {
                             field
                         }
-                    })
+                    }
+                )
             }))
             choices.add(DisplayChoice(content = ChoiceContent.Text("Keep the last white in the cauldron"), onClick = {
                 localGameState ->

@@ -215,7 +215,7 @@ class CauldronScreenViewModel(
                 } else {
                     if (currentProtection > 0) currentProtection - 1 else 0
                 }
-                optionalVariables + ("PROTECTION" to protectionVal)
+                optionalVariables = optionalVariables + ("PROTECTION" to protectionVal)
             }
 
             val nextMultiplier = if (currentState.multiplier > 1 && ingredientToPlace !is Mandrake) {

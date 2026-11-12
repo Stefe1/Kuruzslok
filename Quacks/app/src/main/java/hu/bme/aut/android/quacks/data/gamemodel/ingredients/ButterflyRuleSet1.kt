@@ -44,7 +44,7 @@ class ButterflyRuleSet1 : EvaluateRule<Butterfly> {
         currentRewards: RewardsState
     ): RewardsState {
 
-        val myButterflyCount = state.cauldron.mapNotNull { it.ingredient }.count { it is Butterfly }
+        val myButterflyCount = allPlayers[playerId]?.blackChips ?: 0
 
         if (myButterflyCount == 0) return currentRewards // Nincs lepke, nincs jutalom
 

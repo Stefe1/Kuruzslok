@@ -113,7 +113,7 @@ class SpiderRuleSet2Test {
         assertNotNull( cauldron[updatedGameState.currentPosition].ingredient)
         assertNotNull(updatedGameState.evalFunctions)
 
-        val viewModel = RewardsScreenViewModel(repository = mockRepository, roomId = testRoomId, playerId = testPlayerId, gameState = updatedGameState)
+        val viewModel = RewardsScreenViewModel(repository = mockRepository, roomId = testRoomId, playerId = testPlayerId, gameState = updatedGameState, onScreenSwitch = {})
         val rewardState= viewModel.uiState.value
         assertNotNull(rewardState.pendingChoices)
         assertEquals(1, rewardState.pendingChoices!!.size)
@@ -144,7 +144,7 @@ class SpiderRuleSet2Test {
         assertNotNull( cauldron[updatedGameState.currentPosition].ingredient)
         assertNotNull(updatedGameState.evalFunctions)
 
-        val viewModel = RewardsScreenViewModel(repository = mockRepository, roomId = testRoomId, playerId = testPlayerId, gameState = updatedGameState)
+        val viewModel = RewardsScreenViewModel(repository = mockRepository, roomId = testRoomId, playerId = testPlayerId, gameState = updatedGameState, onScreenSwitch = {})
         val rewardState= viewModel.uiState.value
         assertNotNull(rewardState.pendingChoices)
         assertEquals(1, rewardState.pendingChoices!!.size)
@@ -175,7 +175,7 @@ class SpiderRuleSet2Test {
         assertNotNull( cauldron[updatedGameState.currentPosition].ingredient)
         assertNotNull(updatedGameState.evalFunctions)
 
-        val viewModel = RewardsScreenViewModel(repository = mockRepository, roomId = testRoomId, playerId = testPlayerId, gameState = updatedGameState)
+        val viewModel = RewardsScreenViewModel(repository = mockRepository, roomId = testRoomId, playerId = testPlayerId, gameState = updatedGameState, onScreenSwitch = {})
         val rewardState= viewModel.uiState.value
         assertNotNull(rewardState.pendingChoices)
         assertEquals(1, rewardState.pendingChoices!!.size)
@@ -206,7 +206,7 @@ class SpiderRuleSet2Test {
         assertNotNull( cauldron[updatedGameState.currentPosition].ingredient)
         assertNotNull(updatedGameState.evalFunctions)
 
-        val viewModel = RewardsScreenViewModel(repository = mockRepository, roomId = testRoomId, playerId = testPlayerId, gameState = updatedGameState)
+        val viewModel = RewardsScreenViewModel(repository = mockRepository, roomId = testRoomId, playerId = testPlayerId, gameState = updatedGameState, onScreenSwitch = {})
         val rewardState= viewModel.uiState.value
         assertNotNull(rewardState.pendingChoices)
         assertEquals(1, rewardState.pendingChoices!!.size)

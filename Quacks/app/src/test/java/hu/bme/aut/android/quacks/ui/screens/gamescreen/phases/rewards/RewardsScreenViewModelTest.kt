@@ -74,7 +74,7 @@ class RewardsScreenViewModelTest {
 
         val localGameState = LocalGameState(cauldron= BoardFactory.generateBoardFromUsedCauldron(cauldron), currentPosition = 4)
 
-        viewModel = RewardsScreenViewModel(repository = mockRepository, gameState = localGameState, roomId = testRoomId, playerId = testPlayerId)
+        viewModel = RewardsScreenViewModel(repository = mockRepository, gameState = localGameState, roomId = testRoomId, playerId = testPlayerId, onScreenSwitch = {})
         advanceUntilIdle()
 
         viewModel.changePlayerToReady()

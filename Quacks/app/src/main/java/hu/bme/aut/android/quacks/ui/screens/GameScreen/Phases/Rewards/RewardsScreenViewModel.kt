@@ -4,6 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.firebase.Firebase
 import com.google.firebase.auth.auth
+import hu.bme.aut.android.quacks.converters.IngredientConverter
+import hu.bme.aut.android.quacks.data.database.entity.FieldEntity
 import hu.bme.aut.android.quacks.data.database.entity.IngredientEntity
 import hu.bme.aut.android.quacks.data.database.entity.PlayerData
 import hu.bme.aut.android.quacks.data.database.repository.GameRepository
@@ -27,7 +29,8 @@ class RewardsScreenViewModel(
     private val repository: GameRepository = GameRepository(),
     private val gameState: LocalGameState,
     private val roomId: String,
-    private val playerId: String
+    private val playerId: String,
+    private val onScreenSwitch: (LocalGameState)-> Unit
 ) : ViewModel() {
 
     private var roomObserverJob: Job? = null
@@ -104,6 +107,19 @@ class RewardsScreenViewModel(
             }
         }
 
+        if (accumulatedRewards.localGameState.cauldron != uiState.value.localGameState.cauldron){
+            onScreenSwitch(accumulatedRewards.localGameState)
+            val newState = accumulatedRewards.localGameState
+            val currentCauldron = newState.cauldron.mapIndexedNotNull { index, field ->
+                field.ingredient?.let { ingredient ->
+                    FieldEntity(
+                        fieldNumber = index,
+                        ingredient = IngredientConverter.createIngredientEntity(ingredient, ingredient.value)
+                    )
+                }
+            }
+            repository.updatePlayerCauldron(roomId, playerId, currentCauldron)
+        }
 
         _uiState.value = accumulatedRewards
     }

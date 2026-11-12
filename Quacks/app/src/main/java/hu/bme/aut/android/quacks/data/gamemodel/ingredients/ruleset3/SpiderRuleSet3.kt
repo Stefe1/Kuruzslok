@@ -44,21 +44,26 @@ class SpiderRuleSet3 : EvaluateRule<Spider> {
         allPlayers: Map<String, PlayerData>,
         currentRewards: RewardsState
     ): RewardsState {
+        val whitePoints = state.whitePoints
+        if (whitePoints == 7) {
+            val spiderValues = state.cauldron.filter { it.ingredient is Spider }.sumOf { it.ingredient!!.value }
 
-        val spiderValues = state.cauldron.filter { it.ingredient is Spider }.sumOf { it.ingredient!!.value }
+            val rewards = mutableListOf<EvaluationReward>()
+            var newState = state
+            val moveableIngredient =newState.cauldron[newState.currentPosition].ingredient
+            newState.cauldron[newState.currentPosition].ingredient=null
 
-        var rewards = mutableListOf<EvaluationReward>()
-        var newState = state
-        val moveableIngredient =newState.cauldron[newState.currentPosition].ingredient
-        newState.cauldron[newState.currentPosition].ingredient=null
+            val newPosition = min(newState.currentPosition + spiderValues, newState.cauldron.lastIndex)
+            val newCauldron = newState.cauldron.mapIndexed { index, field ->
+                if (index == newPosition) field.copy(ingredient = moveableIngredient) else field
+            }
 
-        val newPosition = min(newState.currentPosition + spiderValues, newState.cauldron.lastIndex)
-        val newCauldron = newState.cauldron.mapIndexed { index, field ->
-            if (index == newPosition) field.copy(ingredient = moveableIngredient) else field
+
+            return currentRewards.copy( spiderRewards = rewards, localGameState = newState.copy(cauldron = newCauldron, currentPosition = newPosition) )
         }
-
-
-        return currentRewards.copy( spiderRewards = rewards, localGameState = newState.copy(cauldron = newCauldron, currentPosition = newPosition) )
+        else {
+            return currentRewards
+        }
     }
 
 

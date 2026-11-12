@@ -35,7 +35,7 @@ fun GameScreen( continueButton: ()-> Unit, roomId: String, viewModel: GameViewMo
         }
         "REWARDS" -> {
             val rewardsViewModel: RewardsScreenViewModel = viewModel(key = state.round.toString()) {
-                RewardsScreenViewModel(roomId = roomId, gameState = viewModel.gameState, playerId = viewModel.playerId)
+                RewardsScreenViewModel(roomId = roomId, gameState = viewModel.gameState, playerId = viewModel.playerId, onScreenSwitch = {viewModel.gameState=it})
             }
             RewardsScreen(viewModel = rewardsViewModel)
         }

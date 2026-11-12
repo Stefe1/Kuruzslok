@@ -11,6 +11,8 @@ import hu.bme.aut.android.quacks.data.gamemodel.phases.rewards.EvaluationReward
 import hu.bme.aut.android.quacks.data.gamemodel.phases.rewards.RewardsState
 import hu.bme.aut.android.quacks.data.gamemodel.phases.shopping.ShopItem
 import hu.bme.aut.android.quacks.data.gamemodel.phases.shopping.ShoppingList
+import hu.bme.aut.android.quacks.data.gamemodel.popup.ChoiceContent
+import hu.bme.aut.android.quacks.data.gamemodel.popup.DisplayChoice
 import kotlin.math.min
 
 class GhostRuleSet2 : EvaluateRule<Ghost> {
@@ -46,123 +48,135 @@ class GhostRuleSet2 : EvaluateRule<Ghost> {
         val ghostCount = state.cauldron.mapNotNull { it.ingredient }.count { it is Ghost }
 
         if (ghostCount == 0) return currentRewards
+        var rewardsChoices = mutableListOf<List<DisplayChoice<RewardsState>>>()
+        var rewardsList = mutableListOf<DisplayChoice<RewardsState>>()
+        if (ghostCount >= 1) {
+            rewardsList.add(
+                DisplayChoice<RewardsState>(
+                    content = ChoiceContent.ResourceExchange(R.drawable.ghost_2_exchange_price_1,R.drawable.ghost_2_exchange_reward_1),
+                    onClick = { latestState ->
+                        repository.addRubies(roomId, playerId, 1)
+                        repository.addVictoryPoints(roomId, playerId, 1)
+                        repository.addIngredientToMasterBag(roomId, playerId, IngredientEntity(type = "Butterfly", value = 1))
+                        repository.removeIngredientFromMasterBag(roomId, playerId, IngredientEntity(type = "Ghost", value = 1))
+                        val ghostRewards = listOf(
+                            EvaluationReward(
+                                count = 1,
+                                iconId = R.drawable.ingredient_butterfly,
+                                ingredientValue = 1
+                            ),
+                            EvaluationReward(
+                                count = 1,
+                                iconId = R.drawable.rewards_victory_point
+                            ),
+                            EvaluationReward(
+                                count = 1,
+                                iconId = R.drawable.rubint_nagy
+                            )
+                        )
+                        latestState.copy(
+                            pendingChoices = latestState.pendingChoices?.drop(1),
+                            ghostRewards = latestState.ghostRewards + ghostRewards
+                        )
 
-        var scoreToAdd = 0
-        var rubiesToAdd = 0
-        var dropletToAdd = 0
+                    }
+                )
+            )
+        }
+        if (ghostCount >= 2) {
+            rewardsList.add(
+                DisplayChoice<RewardsState>(
+                    content = ChoiceContent.ResourceExchange(R.drawable.ghost_2_exchange_price_2,R.drawable.ghost_2_exchange_reward_2),
+                    onClick = { latestState ->
+                        repository.addStartingPosition(roomId, playerId, 1)
+                        repository.addVictoryPoints(roomId, playerId, 3)
+                        repository.addIngredientToMasterBag(roomId, playerId, IngredientEntity(type = "Spider", value = 1))
+                        repository.addIngredientToMasterBag(roomId, playerId, IngredientEntity(type = "Skull", value = 2))
+                        for (i in 1..2){
+                            repository.removeIngredientFromMasterBag(roomId, playerId, IngredientEntity(type = "Ghost", value = 1))
+                        }
+                        val ghostRewards = listOf(
+                            EvaluationReward(
+                                count = 1,
+                                iconId = R.drawable.ingredient_spider,
+                                ingredientValue = 1
+                            ),
+                            EvaluationReward(
+                                count = 1,
+                                iconId = R.drawable.ingredient_skull,
+                                ingredientValue = 2
+                            ),
+                            EvaluationReward(
+                                count = 3,
+                                iconId = R.drawable.rewards_victory_point
+                            ),
+                            EvaluationReward(
+                                count = 1,
+                                iconId = R.drawable.rewards_starting_position
+                            )
+                        )
+                        latestState.copy(
+                            pendingChoices = latestState.pendingChoices?.drop(1),
+                            ghostRewards = latestState.ghostRewards + ghostRewards
+                        )
 
-        var butterfliesToAdd = 0
-        var spidersToAdd = 0
-        var skullsToAdd = 0
-        var mandrakesToAdd = 0
+                    }
+                )
+            )
+        }
+        if (ghostCount >= 3) {
+            rewardsList.add(
+                DisplayChoice<RewardsState>(
+                    content = ChoiceContent.ResourceExchange(R.drawable.ghost_2_exchange_price_3,R.drawable.ghost_2_exchange_reward_3),
+                    onClick = { latestState ->
+                        repository.addStartingPosition(roomId, playerId, 2)
+                        repository.addVictoryPoints(roomId, playerId, 6)
+                        repository.addIngredientToMasterBag(roomId, playerId, IngredientEntity(type = "Mandrake", value = 4))
+                        repository.addRubies(roomId, playerId, 1)
+                        for (i in 1..3){
+                            repository.removeIngredientFromMasterBag(roomId, playerId, IngredientEntity(type = "Ghost", value = 1))
+                        }
+                        val ghostRewards = listOf(
+                            EvaluationReward(
+                                count = 1,
+                                iconId = R.drawable.ingredient_mandrake,
+                                ingredientValue = 4
+                            ),
+                            EvaluationReward(
+                                count = 6,
+                                iconId = R.drawable.rewards_victory_point
+                            ),
+                            EvaluationReward(
+                                count = 1,
+                                iconId = R.drawable.rubint_nagy
+                            ),
+                            EvaluationReward(
+                                count = 2,
+                                iconId = R.drawable.rewards_starting_position
+                            )
+                        )
+                        latestState.copy(
+                            pendingChoices = latestState.pendingChoices?.drop(1),
+                            ghostRewards = latestState.ghostRewards + ghostRewards
+                        )
 
-        when {
-            ghostCount >= 3 -> {
-                mandrakesToAdd = 1
-                scoreToAdd = 6
-                dropletToAdd = 2
-                rubiesToAdd = 1
-            }
-            ghostCount == 2 -> {
-                spidersToAdd = 1
-                skullsToAdd = 1
-                scoreToAdd = 3
-                dropletToAdd = 1
-            }
-            ghostCount == 1 -> {
-                butterfliesToAdd = 1
-                scoreToAdd = 1
-                rubiesToAdd = 1
-            }
+                    }
+                )
+            )
         }
-
-        if (scoreToAdd > 0) {
-            repository.addVictoryPoints(roomId, playerId, scoreToAdd)
-        }
-        if (rubiesToAdd > 0) {
-            repository.addRubies(roomId, playerId, rubiesToAdd)
-        }
-        if (dropletToAdd > 0) {
-            repository.addStartingPosition(roomId, playerId, dropletToAdd)
-        }
-
-        if (butterfliesToAdd > 0){
-            for (num in 1..butterfliesToAdd){
-                val butterflyEntity = IngredientEntity("Butterfly", value = 1)
-                repository.addIngredientToMasterBag(roomId, playerId, butterflyEntity)
-            }
-        }
-        if (spidersToAdd > 0){
-            for (num in 1..spidersToAdd){
-                val spiderEntity = IngredientEntity("Spider", value = 1)
-                repository.addIngredientToMasterBag(roomId, playerId, spiderEntity)
-            }
-        }
-        if (skullsToAdd > 0){
-            for (num in 1..skullsToAdd){
-                val skullEntity = IngredientEntity("Skull", value = 2)
-                repository.addIngredientToMasterBag(roomId, playerId, skullEntity)
-            }
-        }
-        if (mandrakesToAdd > 0){
-            for (num in 1..mandrakesToAdd){
-                val mandrakeEntity = IngredientEntity("Mandrake", value = 4)
-                repository.addIngredientToMasterBag(roomId, playerId, mandrakeEntity)
-            }
-        }
-
-        val newRewards = mutableListOf<EvaluationReward>()
-
-        if (scoreToAdd > 0) newRewards.add(
-            EvaluationReward(
-                count = scoreToAdd,
-                iconId = R.drawable.rewards_victory_point
+        rewardsList.add(
+            DisplayChoice<RewardsState>(
+                content = ChoiceContent.Text("Keep ghosts"),
+                onClick = { latestState ->
+                    latestState.copy(
+                        pendingChoices = latestState.pendingChoices?.drop(1)
+                    )
+                }
             )
         )
-        if (rubiesToAdd > 0) newRewards.add(
-            EvaluationReward(
-                count = rubiesToAdd,
-                iconId = R.drawable.rubint_nagy
-            )
-        )
-        if (dropletToAdd > 0) newRewards.add(
-            EvaluationReward(
-                count = dropletToAdd,
-                iconId = R.drawable.rewards_starting_position
-            )
-        )
-        if (butterfliesToAdd > 0) newRewards.add(
-            EvaluationReward(
-                count = butterfliesToAdd,
-                iconId = R.drawable.ingredient_butterfly,
-                ingredientValue = 1
-            )
-        )
-        if (spidersToAdd > 0)newRewards.add(
-            EvaluationReward(
-                count = spidersToAdd,
-                iconId = R.drawable.ingredient_spider,
-                ingredientValue = 1
-            )
-        )
-        if (skullsToAdd > 0)newRewards.add(
-            EvaluationReward(
-                count = skullsToAdd,
-                iconId = R.drawable.ingredient_skull,
-                ingredientValue = 2
-            )
-        )
-        if (mandrakesToAdd > 0)newRewards.add(
-            EvaluationReward(
-                count = mandrakesToAdd,
-                iconId = R.drawable.ingredient_mandrake,
-                ingredientValue = 4
-            )
-        )
-
-
+        rewardsChoices.add(rewardsList)
         return currentRewards.copy(
-            ghostRewards = currentRewards.ghostRewards + newRewards
+            pendingChoices = if (rewardsList.isEmpty()) null else currentRewards.pendingChoices?.plus(rewardsChoices) ?: rewardsChoices
         )
     }
     override fun getShopItems(): ShoppingList {

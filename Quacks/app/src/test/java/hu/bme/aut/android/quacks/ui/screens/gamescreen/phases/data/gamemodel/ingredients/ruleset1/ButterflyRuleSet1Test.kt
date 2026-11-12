@@ -172,6 +172,7 @@ class ButterflyRuleSet1Test {
         }
         verify(exactly = 0){
             mockRepository.addStartingPosition(testRoomId, "test_player2", any())
+            mockRepository.addRubies(testRoomId, "test_player2", any())
         }
 
     }

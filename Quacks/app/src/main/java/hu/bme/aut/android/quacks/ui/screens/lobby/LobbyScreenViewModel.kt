@@ -68,6 +68,7 @@ class LobbyScreenViewModel(private val config: GameConfig?,
                         val availableColours = playerColours.filter { !takenPlayerColours.contains(it) }
                         val playerColour = availableColours.random()
                         repository.joinRoom(_lobbyCode.value, uuid, _username.value, playerColour=playerColour)
+                        continueButton(_lobbyCode.value)
                     }
                     else {
                         errorCode.update { LobbyErrorCodes.NAME_TAKEN }

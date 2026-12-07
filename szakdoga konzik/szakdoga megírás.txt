@@ -1,0 +1,49 @@
+Milyen fejezetek:
+diplomaterv portál sablon
+
+előfeltétel az fix kell nem pontozás
+Összefoglalóval indúl, mi volt a feladat mivel oldottam meg, miról szól
+Abtract az ugyan az csak angolul. Mind a kettőnek fix max egy oldal lehet
+Bevezetés ugyan az csak részletesebben téma jelentősége motiváció
+Bevezetés végén. A dolgozat felépítése milyen ebben a fejeztetben ezt mutatom be stb
+Pl van egy játék amit szeretek és hogy megvalósítása nincs 
+
+Irodalom kutatás rész:
+Mivel egy játékot készítettem ide kéne a szabályok bemutatása, ha van más megvalósítása akkor az ide jöhet, legjobb tudásom szerint nem létezik szoftveres megvalósítása
+
+Felhasznált technológia:
+Minden nem triviális megoldásról egy picit írni. Mire hogy fontos hogy miértet ki kell emelni, és hogy milyen más alternatíva lenne. Érdemes a hivatalos doksikat behivatkozni ide. space és zárójelek között a számot hogy pl melyik fejezetben van benne ez az adott dolog.
+Lehet de nem muszáj szét szedni két részre, hogy kliens oldal meg utána db
+
+Tervezés:
+3 fő dolog:
+-Követelmény elemzés: use case-ekre szedjük az alkalmazást és akár azokat ábrázolni is lehet use case-ekel ábrázolni
+-Architectúra: ANdroid Mvvm erre pl rövid bemutatás, és utána miért, db-nél lehet ábrázolni a db-t LEhet mondani, hogy code first megvalósítást alkalmaztam.
+-Akár Ui terveket is bele lehet rakni: amit még önlabra csináltam a figmában
+
+Implementáció:
+Featureönként bemutatni. Ide kódot is bele lehet rakni. Nem szaBAD hogy a kód túl hosszú legyen az ismétlődő elemeket nem kell darabjára bemutatni, hanem csak egyszer bemutatod. A feature-öknek lehet akár képpel is ábrázolni. Ez mehet pl úgy hogy kép a képernyőről és akkor ott minden feature-t bemutat.
+
+Tesztelés:
+Milyen teszteket csináltam.
+Megmutatok egyet és mivel nagyon sok az átfedés akkor olyanokat megmutatom hogy mennyi teszt eset milyenek mekkora lefedestég stb
+
+Összefoglaló:
+kb 2 oldalos hogy miről olvastunk
+
+
+Ai összefoglalónál egy ilyen overall összegzést kell adni a promptokra.
+
+
+védés
+szakdolgozat bírálatot megkapom a védés előtt szóval azokban lesznek a kérdések de helyben is lehetnek kérdések
+
+review-ra legjobb lenne majd google docs-ra felrakni. Lehet fog kommentelni arra hogy a google docs-ban szét van csúszva, de ha a pdf jó akkor nem gáz.
+
+Valszeg nem lesz több konzi, csak aszinkron dolgozunk majd.
+
+MOst barátkozzunk meg a sablonnal és a sablon és absztrakt legyen meg.
+
+Meghíváshoz: somogyi.norbert.zsolt@gmail.com
+
+Ha valami review-ozható akkor szoljak majd róla.

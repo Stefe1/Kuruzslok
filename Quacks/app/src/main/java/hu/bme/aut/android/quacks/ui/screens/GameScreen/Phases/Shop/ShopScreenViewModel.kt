@@ -6,9 +6,12 @@ import com.google.firebase.Firebase
 import com.google.firebase.auth.auth
 import hu.bme.aut.android.quacks.data.database.entity.IngredientEntity
 import hu.bme.aut.android.quacks.data.database.repository.GameRepository
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Ghost
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset1.GhostRuleSet1
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Ingredient
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.IngredientRule
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.Mandrake
+import hu.bme.aut.android.quacks.data.gamemodel.ingredients.White
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.ruleset1.MandrakeRuleSet1
 import hu.bme.aut.android.quacks.data.gamemodel.ingredients.WhiteSet1Rule
 import hu.bme.aut.android.quacks.data.gamemodel.phases.pulling.LocalGameState
@@ -111,10 +114,14 @@ class ShopScreenViewModel(
     private fun generateShopInventory(round: Int) {
         val allItems = mutableListOf<ShoppingList>()
 
-        activeRules.values.forEach { rule ->
-            if ((isMandrake(rule) && round>=2) || (isGhost(rule) && round>=3) || (!isMandrake(rule)&&!isGhost(rule)&& rule !is WhiteSet1Rule)){
-                allItems.add(rule.getShopItems())
+        activeRules.forEach { (type, rule) ->
+            val available = when (type) {
+                Mandrake::class -> round >= 2
+                Ghost::class -> round >= 3
+                White::class -> false
+                else -> true
             }
+            if (available) allItems.add(rule.getShopItems())
         }
 
         _uiState.update { it.copy(shopInventory = allItems) }

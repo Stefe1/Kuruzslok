@@ -127,16 +127,6 @@ class ShopScreenViewModel(
         _uiState.update { it.copy(shopInventory = allItems) }
     }
 
-    private fun isMandrake(rule: IngredientRule<out Ingredient>): Boolean{
-
-        return rule is MandrakeRuleSet1
-    }
-
-    private fun isGhost(rule: IngredientRule<out Ingredient>): Boolean{
-
-        return rule is GhostRuleSet1
-    }
-
     fun changePlayerToReady(){
         _uiState.update { it.copy(isReady = true) }
         repository.updatePlayerStatus(roomId, playerId, true)

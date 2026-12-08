@@ -90,6 +90,7 @@ class RubieShopScreenViewModel(
                 val bonusWhite = IngredientEntity(type = "White", value = 1)
                 repository.addIngredientToMasterBag(roomId,string, bonusWhite)
             }
+            repository.updatePlayerCauldron(roomId, string, emptyList())
         }
 
         repository.updateRoomStatus(roomId, "PULLING")

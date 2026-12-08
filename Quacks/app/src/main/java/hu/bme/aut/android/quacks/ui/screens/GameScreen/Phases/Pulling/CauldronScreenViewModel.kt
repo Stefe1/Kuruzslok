@@ -239,7 +239,8 @@ class CauldronScreenViewModel(
                 }
             }
             repository.updatePlayerCauldron(roomId, playerId, currentCauldron)
-            if (newState.exploded || newState.currentBag.isEmpty()&& newState.pendingChoices==null) {
+            val onLastField = newState.cauldron.last().ingredient != null
+            if (newState.exploded || newState.currentBag.isEmpty() || onLastField && newState.pendingChoices==null) {
                 changePlayerToReady()
             }
         }
